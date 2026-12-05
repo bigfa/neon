@@ -27,6 +27,12 @@ function neon_default_options(): array {
 		'show_excerpts'   => true,
 		'show_thumbs'          => true,
 		'fallback_first_image' => true,
+		'thumb_cdn_provider'    => 'none',
+		'thumb_cdn_hosts'       => '',
+		'thumb_cdn_upyun_sep'   => '!',
+		'thumb_cdn_custom_rule' => '',
+		'thumb_cdn_quality'     => 82,
+		'thumb_cdn_webp'        => true,
 		'show_serial_num'      => true,
 		'show_toc'             => true,
 		'show_author_box'      => true,
@@ -82,8 +88,8 @@ function neon_paper_palettes(): array {
 			'rule_soft' => '#e8e4dc',
 			'ink'       => '#22211e',
 			'ink_soft'  => '#45433e',
-			'muted'     => '#6e6b64',
-			'faint'     => '#99958c',
+			'muted'     => '#5b5851',
+			'faint'     => '#6e6a62',
 		),
 		'shiro' => array(
 			'label'     => __( 'Shiro White', 'neon' ),
@@ -94,8 +100,8 @@ function neon_paper_palettes(): array {
 			'rule_soft' => '#eceae5',
 			'ink'       => '#1d1d1b',
 			'ink_soft'  => '#40403c',
-			'muted'     => '#6a6963',
-			'faint'     => '#9a9891',
+			'muted'     => '#595852',
+			'faint'     => '#6e6c65',
 		),
 		'asagi' => array(
 			'label'     => __( 'Asagi Mist', 'neon' ),
@@ -106,8 +112,8 @@ function neon_paper_palettes(): array {
 			'rule_soft' => '#e1e7e4',
 			'ink'       => '#1f2422',
 			'ink_soft'  => '#3f4744',
-			'muted'     => '#636c68',
-			'faint'     => '#8f9894',
+			'muted'     => '#525b57',
+			'faint'     => '#616a66',
 		),
 	);
 }
@@ -155,6 +161,66 @@ function neon_sanitize_home_layout( string $value ): string {
 
 function neon_sanitize_checkbox( $value ): bool {
 	return (bool) $value;
+}
+
+/**
+ * Supported CDN providers for dynamic thumbnail resizing and format conversion.
+ *
+ * @return array<string, string>
+ */
+function neon_thumb_cdn_providers(): array {
+	return array(
+		'none'   => __( 'Disabled (use original image URL)', 'neon' ),
+		'upyun'  => __( 'Upyun (USS · !/both/…)', 'neon' ),
+		'qiniu'  => __( 'Qiniu Cloud (imageView2)', 'neon' ),
+		'oss'    => __( 'Alibaba Cloud OSS (x-oss-process)', 'neon' ),
+		'cos'    => __( 'Tencent Cloud COS (imageView2)', 'neon' ),
+		'custom' => __( 'Custom URL template', 'neon' ),
+	);
+}
+
+function neon_sanitize_thumb_cdn_provider( string $value ): string {
+	$allowed = array( 'none', 'upyun', 'qiniu', 'oss', 'cos', 'custom' );
+	return in_array( $value, $allowed, true ) ? $value : 'none';
+}
+
+/**
+ * Sanitize comma/newline-separated CDN hostnames (supports optional *. wildcard prefix).
+ */
+function neon_sanitize_thumb_cdn_hosts( string $value ): string {
+	$parts = preg_split( '/[\s,;]+/', trim( $value ) );
+	if ( ! is_array( $parts ) || empty( $parts ) ) {
+		return '';
+	}
+
+	$clean = array();
+	foreach ( $parts as $raw ) {
+		$host = strtolower( trim( $raw ) );
+		if ( '' === $host ) {
+			continue;
+		}
+		$host = (string) preg_replace( '#^(?:https?:)?//+#i', '', $host );
+		$host = (string) preg_replace( '#[/\?\#:].*$#', '', $host );
+		$host = rtrim( $host, '.' );
+		if ( 1 === preg_match( '/^(?:\*\.)?[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/', $host ) ) {
+			$clean[ $host ] = $host;
+		}
+	}
+
+	return implode( "\n", array_values( $clean ) );
+}
+
+function neon_sanitize_thumb_cdn_upyun_sep( string $value ): string {
+	return in_array( $value, array( '!', '-', '_' ), true ) ? $value : '!';
+}
+
+function neon_sanitize_thumb_cdn_quality( $value ): int {
+	return max( 40, min( 100, (int) $value ) );
+}
+
+function neon_sanitize_thumb_cdn_custom_rule( string $value ): string {
+	$clean = trim( (string) preg_replace( '/[\x00-\x20\x7f<>"\'`]/', '', $value ) );
+	return $clean;
 }
 
 /**
@@ -351,6 +417,141 @@ function neon_customize_register( WP_Customize_Manager $wp_customize ): void {
 		}
 		$wp_customize->add_control( 'neon_' . $key, $control_args );
 	}
+
+	// 2b. Thumbnail CDN section.
+	$wp_customize->add_section(
+		'neon_thumb_cdn',
+		array(
+			'title'       => __( 'Thumbnail CDN', 'neon' ),
+			'description' => __( 'Append dynamic resize, crop and WebP parameters to list thumbnails hosted on matching CDN domains (supports Upyun, Qiniu, Aliyun OSS, Tencent COS and custom templates).', 'neon' ),
+			'panel'       => 'neon_theme_panel',
+			'priority'    => 25,
+		)
+	);
+
+	$is_cdn_enabled = static fn(): bool => 'none' !== (string) neon_get_option( 'thumb_cdn_provider' );
+
+	$wp_customize->add_setting(
+		'neon_thumb_cdn_provider',
+		array(
+			'default'           => $defaults['thumb_cdn_provider'],
+			'sanitize_callback' => 'neon_sanitize_thumb_cdn_provider',
+		)
+	);
+	$wp_customize->add_control(
+		'neon_thumb_cdn_provider',
+		array(
+			'label'   => __( 'CDN Image Provider', 'neon' ),
+			'section' => 'neon_thumb_cdn',
+			'type'    => 'select',
+			'choices' => neon_thumb_cdn_providers(),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'neon_thumb_cdn_hosts',
+		array(
+			'default'           => $defaults['thumb_cdn_hosts'],
+			'sanitize_callback' => 'neon_sanitize_thumb_cdn_hosts',
+		)
+	);
+	$wp_customize->add_control(
+		'neon_thumb_cdn_hosts',
+		array(
+			'label'           => __( 'CDN Domain Allowlist (Required)', 'neon' ),
+			'description'     => __( 'Enter image hostnames separated by commas or new lines (e.g. static.example.com or *.example.com). Only matching hosts are rewritten so local uploads and other external images stay safe.', 'neon' ),
+			'section'         => 'neon_thumb_cdn',
+			'type'            => 'textarea',
+			'input_attrs'     => array(
+				'placeholder' => 'static.example.com',
+				'rows'        => 3,
+			),
+			'active_callback' => $is_cdn_enabled,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'neon_thumb_cdn_upyun_sep',
+		array(
+			'default'           => $defaults['thumb_cdn_upyun_sep'],
+			'sanitize_callback' => 'neon_sanitize_thumb_cdn_upyun_sep',
+		)
+	);
+	$wp_customize->add_control(
+		'neon_thumb_cdn_upyun_sep',
+		array(
+			'label'           => __( 'Upyun Delimiter', 'neon' ),
+			'description'     => __( 'Must match the version delimiter configured in your Upyun bucket (default: !).', 'neon' ),
+			'section'         => 'neon_thumb_cdn',
+			'type'            => 'select',
+			'choices'         => array(
+				'!' => __( '! (Default)', 'neon' ),
+				'-' => '-',
+				'_' => '_',
+			),
+			'active_callback' => static fn(): bool => 'upyun' === (string) neon_get_option( 'thumb_cdn_provider' ),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'neon_thumb_cdn_custom_rule',
+		array(
+			'default'           => $defaults['thumb_cdn_custom_rule'],
+			'sanitize_callback' => 'neon_sanitize_thumb_cdn_custom_rule',
+		)
+	);
+	$wp_customize->add_control(
+		'neon_thumb_cdn_custom_rule',
+		array(
+			'label'           => __( 'Custom Thumbnail URL Template', 'neon' ),
+			'description'     => __( 'Must include {url}. Optional placeholders: {w}, {h}, {q}. Example: {url}?w={w}&h={h}&q={q}&format=webp or {url}!thumb', 'neon' ),
+			'section'         => 'neon_thumb_cdn',
+			'type'            => 'text',
+			'input_attrs'     => array(
+				'placeholder' => '{url}?w={w}&h={h}&q={q}&format=webp',
+			),
+			'active_callback' => static fn(): bool => 'custom' === (string) neon_get_option( 'thumb_cdn_provider' ),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'neon_thumb_cdn_quality',
+		array(
+			'default'           => $defaults['thumb_cdn_quality'],
+			'sanitize_callback' => 'neon_sanitize_thumb_cdn_quality',
+		)
+	);
+	$wp_customize->add_control(
+		'neon_thumb_cdn_quality',
+		array(
+			'label'           => __( 'Thumbnail Quality (40–100)', 'neon' ),
+			'section'         => 'neon_thumb_cdn',
+			'type'            => 'number',
+			'input_attrs'     => array(
+				'min'  => 40,
+				'max'  => 100,
+				'step' => 1,
+			),
+			'active_callback' => $is_cdn_enabled,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'neon_thumb_cdn_webp',
+		array(
+			'default'           => $defaults['thumb_cdn_webp'],
+			'sanitize_callback' => 'neon_sanitize_checkbox',
+		)
+	);
+	$wp_customize->add_control(
+		'neon_thumb_cdn_webp',
+		array(
+			'label'           => __( 'Convert CDN thumbnails to WebP', 'neon' ),
+			'section'         => 'neon_thumb_cdn',
+			'type'            => 'checkbox',
+			'active_callback' => static fn(): bool => in_array( (string) neon_get_option( 'thumb_cdn_provider' ), array( 'upyun', 'qiniu', 'oss', 'cos' ), true ),
+		)
+	);
 
 	// 3. Footer Colophon section.
 	$wp_customize->add_section(

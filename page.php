@@ -44,7 +44,16 @@ while ( have_posts() ) :
 			<?php if ( has_post_thumbnail() ) : ?>
 				<?php $neon_caption = wp_get_attachment_caption( (int) get_post_thumbnail_id() ); ?>
 				<figure class="single-plate">
-					<?php the_post_thumbnail( 'neon-lead-plate' ); ?>
+					<?php
+					the_post_thumbnail(
+						'neon-lead-plate',
+						array(
+							'loading'       => 'eager',
+							'fetchpriority' => 'high',
+							'decoding'      => 'async',
+						)
+					);
+					?>
 					<?php if ( is_string( $neon_caption ) && '' !== trim( $neon_caption ) ) : ?>
 						<figcaption><?php echo esc_html( $neon_caption ); ?></figcaption>
 					<?php endif; ?>

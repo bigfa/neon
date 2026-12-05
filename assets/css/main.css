@@ -16,8 +16,8 @@
 	--neon-rule-soft: #e8e4dc;
 	--neon-ink: #22211e;
 	--neon-ink-soft: #45433e;
-	--neon-muted: #6e6b64;
-	--neon-faint: #99958c;
+	--neon-muted: #5b5851;
+	--neon-faint: #6e6a62;
 	--neon-accent: #9e3b33;
 
 	--neon-font-display: "Open Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", STHeiti, "WenQuanYi Micro Hei", Helvetica, Arial, sans-serif;
@@ -415,7 +415,26 @@ p {
 }
 
 .site-nav.is-measuring {
-	overflow: hidden;
+	overflow: clip;
+}
+
+@media (scripting: enabled) {
+	.site-nav:not(.is-priority-ready) {
+		overflow: clip;
+	}
+
+	.site-nav:not(.is-priority-ready) .site-nav-list {
+		flex-wrap: nowrap;
+		flex-shrink: 0;
+	}
+
+	.site-nav:not(.is-priority-ready) .site-nav-list > li {
+		flex-shrink: 0;
+	}
+
+	.site-nav:not(.is-priority-ready) .site-nav-list > li > a {
+		white-space: nowrap;
+	}
 }
 
 .site-nav-list {
@@ -1842,8 +1861,7 @@ p {
 	content: "＊　　＊　　＊";
 	display: inline-block;
 	font-size: 0.72rem;
-	color: var(--neon-muted);
-	opacity: 0.72;
+	color: var(--neon-faint);
 	letter-spacing: 0.2em;
 }
 
@@ -1865,6 +1883,14 @@ p {
 .neon-prose .wp-block-image img {
 	border: 1px solid var(--neon-rule-soft);
 	background-color: var(--neon-paper-alt);
+}
+
+/* Reserve fallback 3:2 box while unsized figure images load; auto switches to intrinsic ratio once decoded. */
+.neon-prose figure > img:not([width]):not([height]),
+.neon-prose .wp-block-image > img:not([width]):not([height]) {
+	width: 100%;
+	aspect-ratio: auto 3 / 2;
+	height: auto;
 }
 
 .neon-prose figcaption,

@@ -4,13 +4,12 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Neon 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/Neon\n"
-"Last-Translator: Rich\n"
-"Language-Team: Japanese\n"
-"Language: ja\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T08:13:23+00:00\n"
+"POT-Creation-Date: 2026-12-05T10:56:58+00:00\n"
 "PO-Revision-Date: 2026-12-04 16:45+0800\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: neon\n"
@@ -107,46 +106,46 @@ msgstr "新しい反響"
 msgid "Comments are closed for this essay."
 msgstr "この記事へのコメントは締め切っています。"
 
-#: comments.php:91
+#: comments.php:93
 msgid "Leave a response"
 msgstr "反響を残す"
 
 #. translators: %s: author name being replied to
-#: comments.php:93
+#: comments.php:95
 #, php-format
 msgid "Reply to %s"
 msgstr "%s へ返信"
 
-#: comments.php:96
+#: comments.php:98
 msgid "Cancel reply"
 msgstr "返信を取り消す"
 
-#: comments.php:97
+#: comments.php:99
 msgid "Post response"
 msgstr "送信する"
 
-#: comments.php:98
+#: comments.php:100
 msgid "Your email address will not be published. Required fields are marked *."
 msgstr "メールアドレスは公開されません。* 印は必須項目です。"
 
-#: comments.php:101
+#: comments.php:103
 msgid "Comment"
 msgstr "本文"
 
-#: comments.php:102
+#: comments.php:104
 msgid "Write your thoughts…"
 msgstr "感想やメモをどうぞ……"
 
-#: comments.php:107
+#: comments.php:109
 msgid "Name"
 msgstr "お名前"
 
-#: comments.php:114
-#: inc/template-tags.php:840
+#: comments.php:116
+#: inc/template-tags.php:1081
 msgid "Email"
 msgstr "メールアドレス"
 
-#: comments.php:121
+#: comments.php:123
 msgid "Website (optional)"
 msgstr "ウェブサイト（任意）"
 
@@ -166,198 +165,271 @@ msgstr "メインナビゲーション（ヘッダー）"
 msgid "Footer Navigation (Colophon)"
 msgstr "フッターナビゲーション（奥付）"
 
-#: functions.php:192
-#: functions.php:211
+#: functions.php:201
+#: functions.php:395
+#: functions.php:414
 #: inc/template-tags.php:180
 #: inc/template-tags.php:270
 msgctxt "excerpt truncation ellipsis"
 msgid "…"
 msgstr "……"
 
-#: functions.php:294
+#: functions.php:497
 msgid "Home"
 msgstr "ホーム"
 
-#: header.php:30
+#: header.php:29
 msgid "Skip to content"
 msgstr "本文へスキップ"
 
-#: header.php:68
+#: header.php:67
 msgid "Primary navigation"
 msgstr "メインナビゲーション"
 
-#: header.php:69
+#: header.php:68
 msgctxt "desktop overflow navigation toggle"
 msgid "More"
 msgstr "その他"
 
-#: header.php:70
+#: header.php:69
 msgid "More navigation items"
 msgstr "その他のナビゲーション項目"
 
-#: header.php:86
+#: header.php:85
 msgid "Open site search"
 msgstr "サイト内検索を開く"
 
-#: header.php:86
+#: header.php:85
 #: search.php:49
 msgid "Search"
 msgstr "検索"
 
-#: header.php:95
+#: header.php:94
 msgid "Menu"
 msgstr "目次"
 
-#: header.php:96
+#: header.php:95
 msgid "Close"
 msgstr "閉じる"
 
-#: header.php:99
+#: header.php:98
 msgid "Mobile navigation"
 msgstr "モバイルナビゲーション"
 
-#: inc/customizer.php:63
-#: inc/customizer.php:264
+#: inc/customizer.php:69
+#: inc/customizer.php:330
 msgid "Essay Notes"
 msgstr "随筆ノート"
 
-#: inc/customizer.php:77
+#: inc/customizer.php:83
 msgid "Washi Cream (Default)"
 msgstr "和紙生成り（Washi・既定）"
 
-#: inc/customizer.php:89
+#: inc/customizer.php:95
 msgid "Shiro White"
 msgstr "素白（Shiro）"
 
-#: inc/customizer.php:101
+#: inc/customizer.php:107
 msgid "Asagi Mist"
 msgstr "浅葱灰（Asagi）"
 
-#: inc/customizer.php:125
+#: inc/customizer.php:131
 msgid "Standard Sans (Open Sans / PingFang · Default)"
 msgstr "標準ゴシック（Open Sans / 既定）"
 
-#: inc/customizer.php:131
+#: inc/customizer.php:137
 msgid "Standard Sans + Monospace Dates & Index"
 msgstr "標準ゴシック + 等幅の日付・番号"
 
-#: inc/customizer.php:181
+#: inc/customizer.php:173
+msgid "Disabled (use original image URL)"
+msgstr "無効（元画像 URL を使用）"
+
+#: inc/customizer.php:174
+msgid "Upyun (USS · !/both/…)"
+msgstr "Upyun / 又拍雲（USS · !/both/…）"
+
+#: inc/customizer.php:175
+msgid "Qiniu Cloud (imageView2)"
+msgstr "Qiniu / 七牛雲（imageView2）"
+
+#: inc/customizer.php:176
+msgid "Alibaba Cloud OSS (x-oss-process)"
+msgstr "Alibaba Cloud OSS（x-oss-process）"
+
+#: inc/customizer.php:177
+msgid "Tencent Cloud COS (imageView2)"
+msgstr "Tencent Cloud COS（imageView2）"
+
+#: inc/customizer.php:178
+msgid "Custom URL template"
+msgstr "カスタム URL テンプレート"
+
+#: inc/customizer.php:247
 msgid "Neon Editorial Settings"
 msgstr "Neon 誌面・組版設定"
 
-#: inc/customizer.php:182
+#: inc/customizer.php:248
 msgid "Adjust paper tone, accent colour, typography, homepage layout and footer colophon."
 msgstr "紙色、差し色、書体、トップページの構成、奥付フッターを設定します。"
 
-#: inc/customizer.php:191
+#: inc/customizer.php:257
 msgid "Paper & Typography"
 msgstr "紙色と書体"
 
-#: inc/customizer.php:212
+#: inc/customizer.php:278
 msgid "Paper Tone"
 msgstr "紙色"
 
-#: inc/customizer.php:231
+#: inc/customizer.php:297
 msgid "Accent Colour (Seal / Rules / Links)"
 msgstr "差し色（朱印 / 罫線 / リンク）"
 
-#: inc/customizer.php:232
+#: inc/customizer.php:298
 msgid "Suggestions: Vermilion #9e3b33, Indigo #2b4c6f, Moss #465c47, Umber #6b4f3b."
 msgstr "推奨：朱墨 #9e3b33、群青 #2b4c6f、苔色 #465c47、焦茶 #6b4f3b。"
 
-#: inc/customizer.php:253
+#: inc/customizer.php:319
 msgid "Font Pairing"
 msgstr "書体の組み合わせ"
 
-#: inc/customizer.php:254
+#: inc/customizer.php:320
 msgid "Uses local web sans-serif stacks with zero external font CDN calls."
 msgstr "外部フォント CDN を読み込まず、ローカルのサンセリフ体を使用します。"
 
-#: inc/customizer.php:271
+#: inc/customizer.php:337
 msgid "Vertical Margin Mark (Leave empty to hide)"
 msgstr "余白の縦書き銘（空欄で非表示）"
 
-#: inc/customizer.php:272
+#: inc/customizer.php:338
 msgid "Subtle vertical publication text along the outer page margin on wide screens."
 msgstr "ワイド画面の右余白に淡く表示される縦書きの文字です（例：随筆ノート）。"
 
-#: inc/customizer.php:282
+#: inc/customizer.php:348
 msgid "Homepage & Reading Layout"
 msgstr "トップと記事レイアウト"
 
-#: inc/customizer.php:298
+#: inc/customizer.php:364
 msgid "Homepage List Style"
 msgstr "トップの記事一覧形式"
 
-#: inc/customizer.php:302
+#: inc/customizer.php:368
 msgid "Editorial Stream (dates, issue numbers, excerpts & optional thumbnails)"
 msgstr "エッセイ一覧（日付・番号・抜粋・任意のサムネイル）"
 
-#: inc/customizer.php:303
+#: inc/customizer.php:369
 msgid "Pure Index Table (single-line catalogue grouped by year)"
 msgstr "索引テーブル（年別の1行目録）"
 
-#: inc/customizer.php:318
+#: inc/customizer.php:384
 msgid "Homepage Opening Note (Optional)"
 msgstr "巻頭のことば（任意）"
 
-#: inc/customizer.php:319
+#: inc/customizer.php:385
 msgid "A brief one- or two-sentence note displayed at the top of page 1."
 msgstr "トップ1ページ目の冒頭に表示される1〜2文の短い案内です。"
 
-#: inc/customizer.php:326
+#: inc/customizer.php:392
 msgid "Feature the first post as an opening spread in Editorial Stream mode"
 msgstr "エッセイ一覧で先頭記事を巻頭記事として大きく表示する"
 
-#: inc/customizer.php:327
+#: inc/customizer.php:393
 msgid "Show post excerpts in Editorial Stream"
 msgstr "エッセイ一覧に抜粋を表示する"
 
-#: inc/customizer.php:328
+#: inc/customizer.php:394
 msgid "Show compact featured images in Editorial Stream"
 msgstr "エッセイ一覧にアイキャッチ画像を表示する"
 
-#: inc/customizer.php:329
+#: inc/customizer.php:395
 msgid "Use the first post image when no featured image is set"
 msgstr "アイキャッチ未設定時は本文の最初の画像をサムネイルに使う"
 
-#: inc/customizer.php:330
+#: inc/customizer.php:396
 msgid "Show sequential issue numbers (e.g. No. 012)"
 msgstr "通し番号（No. 012 など）を表示する"
 
-#: inc/customizer.php:331
+#: inc/customizer.php:397
 msgid "Generate Table of Contents (TOC) automatically on single posts"
 msgstr "記事ページで目次（TOC）を自動生成する"
 
-#: inc/customizer.php:332
+#: inc/customizer.php:398
 msgid "Show author bio box on single posts"
 msgstr "記事ページに著者プロフィールを表示する"
 
-#: inc/customizer.php:333
+#: inc/customizer.php:399
 msgid "Show related essays on single posts"
 msgstr "記事ページに関連記事を表示する"
 
-#: inc/customizer.php:359
+#: inc/customizer.php:425
+msgid "Thumbnail CDN"
+msgstr "サムネイル CDN"
+
+#: inc/customizer.php:426
+msgid "Append dynamic resize, crop and WebP parameters to list thumbnails hosted on matching CDN domains (supports Upyun, Qiniu, Aliyun OSS, Tencent COS and custom templates)."
+msgstr "許可ドメインに一致する一覧サムネイルへ動的リサイズ・トリミング・WebP 変換パラメータを自動付与します（Upyun / Qiniu / Aliyun OSS / Tencent COS / カスタム対応）。"
+
+#: inc/customizer.php:444
+msgid "CDN Image Provider"
+msgstr "CDN 画像プロバイダー"
+
+#: inc/customizer.php:461
+msgid "CDN Domain Allowlist (Required)"
+msgstr "CDN ドメイン許可リスト（必須）"
+
+#: inc/customizer.php:462
+msgid "Enter image hostnames separated by commas or new lines (e.g. static.example.com or *.example.com). Only matching hosts are rewritten so local uploads and other external images stay safe."
+msgstr "画像ホスト名をカンマまたは改行区切りで入力してください（例: static.example.com / *.example.com）。一致するホストのみ変換し、ローカル画像や外部画像を保護します。"
+
+#: inc/customizer.php:483
+msgid "Upyun Delimiter"
+msgstr "Upyun 区切り文字"
+
+#: inc/customizer.php:484
+msgid "Must match the version delimiter configured in your Upyun bucket (default: !)."
+msgstr "Upyun バケット設定の区切り文字と一致させてください（初期値: !）。"
+
+#: inc/customizer.php:488
+msgid "! (Default)"
+msgstr "!（初期値）"
+
+#: inc/customizer.php:506
+msgid "Custom Thumbnail URL Template"
+msgstr "カスタムサムネイル URL テンプレート"
+
+#: inc/customizer.php:507
+msgid "Must include {url}. Optional placeholders: {w}, {h}, {q}. Example: {url}?w={w}&h={h}&q={q}&format=webp or {url}!thumb"
+msgstr "{url} は必須です。任意プレースホルダー: {w} / {h} / {q}。例: {url}?w={w}&h={h}&q={q}&format=webp または {url}!thumb"
+
+#: inc/customizer.php:527
+msgid "Thumbnail Quality (40–100)"
+msgstr "サムネイル画質（40–100）"
+
+#: inc/customizer.php:549
+msgid "Convert CDN thumbnails to WebP"
+msgstr "CDN サムネイルを WebP に変換する"
+
+#: inc/customizer.php:560
 msgid "Footer Colophon"
 msgstr "奥付（フッター）"
 
-#: inc/customizer.php:375
+#: inc/customizer.php:576
 msgid "Colophon Note / Licence / Imprint"
 msgstr "奥付の注記・ライセンス"
 
-#: inc/customizer.php:376
+#: inc/customizer.php:577
 msgid "Supports basic HTML links (e.g. Creative Commons licence or imprint)."
 msgstr "基本的な HTML リンク（CC ライセンスなど）が使えます。"
 
-#: inc/customizer.php:392
+#: inc/customizer.php:593
 msgid "Show RSS feed link in footer"
 msgstr "フッターに RSS リンクを表示する"
 
-#: inc/customizer.php:402
+#: inc/customizer.php:603
 msgid "Social Links"
 msgstr "SNS リンク"
 
-#: inc/customizer.php:403
+#: inc/customizer.php:604
 msgid "Enter full URLs (or an email address for Email). Leave blank to hide an icon in the footer."
 msgstr "完全な URL（メールはアドレスのみ）を入力してください。空欄のアイコンはフッターに表示されません。"
 
@@ -406,8 +478,8 @@ msgstr "%sk"
 #: page-templates/template-archives.php:194
 #: page-templates/template-archives.php:259
 #: page-templates/template-archives.php:334
-#: single.php:66
-#: single.php:69
+#: single.php:74
+#: single.php:77
 #: template-parts/content-index-row.php:22
 #: template-parts/content-status.php:43
 #: template-parts/content-status.php:48
@@ -416,7 +488,7 @@ msgid "Status"
 msgstr "短記"
 
 #: inc/template-tags.php:277
-#: inc/template-tags.php:1021
+#: inc/template-tags.php:1262
 #: single.php:33
 msgctxt "comment date and time format"
 msgid "Y.m.d H:i"
@@ -429,128 +501,128 @@ msgctxt "post serial number"
 msgid "No. %03d"
 msgstr "No. %03d"
 
-#: inc/template-tags.php:730
+#: inc/template-tags.php:971
 msgctxt "previous page"
 msgid "Previous"
 msgstr "前のページ"
 
-#: inc/template-tags.php:731
+#: inc/template-tags.php:972
 msgctxt "next page"
 msgid "Next"
 msgstr "次のページ"
 
-#: inc/template-tags.php:739
+#: inc/template-tags.php:980
 msgid "Posts pagination"
 msgstr "記事のページ送り"
 
-#: inc/template-tags.php:758
+#: inc/template-tags.php:999
 msgctxt "post format archive eyebrow"
 msgid "Status"
 msgstr "短記 / STATUS"
 
-#: inc/template-tags.php:761
+#: inc/template-tags.php:1002
 msgid "Category"
 msgstr "カテゴリー / CATEGORY"
 
-#: inc/template-tags.php:764
+#: inc/template-tags.php:1005
 msgid "Tag"
 msgstr "タグ / TAG"
 
-#: inc/template-tags.php:767
-#: inc/template-tags.php:1006
-#: page-templates/template-about.php:58
+#: inc/template-tags.php:1008
+#: inc/template-tags.php:1247
+#: page-templates/template-about.php:67
 #: template-parts/author-card.php:83
 msgid "Author"
 msgstr "著者"
 
-#: inc/template-tags.php:770
+#: inc/template-tags.php:1011
 #: page-templates/template-archives.php:299
 msgid "Year"
 msgstr "年"
 
-#: inc/template-tags.php:773
+#: inc/template-tags.php:1014
 msgid "Month"
 msgstr "月別 / MONTH"
 
-#: inc/template-tags.php:776
+#: inc/template-tags.php:1017
 msgid "Day"
 msgstr "日別 / DAY"
 
-#: inc/template-tags.php:779
+#: inc/template-tags.php:1020
 msgid "Archive"
 msgstr "アーカイブ / ARCHIVE"
 
-#: inc/template-tags.php:790
+#: inc/template-tags.php:1031
 msgid "GitHub"
 msgstr "GitHub"
 
-#: inc/template-tags.php:795
+#: inc/template-tags.php:1036
 msgid "X (Twitter)"
 msgstr "X (Twitter)"
 
-#: inc/template-tags.php:800
+#: inc/template-tags.php:1041
 msgid "Instagram"
 msgstr "Instagram"
 
-#: inc/template-tags.php:805
+#: inc/template-tags.php:1046
 msgid "Threads"
 msgstr "Threads"
 
-#: inc/template-tags.php:810
+#: inc/template-tags.php:1051
 msgid "Telegram"
 msgstr "Telegram"
 
-#: inc/template-tags.php:815
+#: inc/template-tags.php:1056
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: inc/template-tags.php:820
+#: inc/template-tags.php:1061
 msgid "Bluesky"
 msgstr "Bluesky"
 
-#: inc/template-tags.php:825
+#: inc/template-tags.php:1066
 msgid "Weibo"
 msgstr "Weibo"
 
-#: inc/template-tags.php:830
+#: inc/template-tags.php:1071
 msgid "Douban"
 msgstr "豆瓣"
 
-#: inc/template-tags.php:835
+#: inc/template-tags.php:1076
 msgid "Bilibili"
 msgstr "Bilibili"
 
 #. translators: %s: linked site name
-#: inc/template-tags.php:885
+#: inc/template-tags.php:1126
 #: page-templates/template-links.php:309
 msgid "RSS Feed"
 msgstr "RSS フィード"
 
-#: inc/template-tags.php:902
+#: inc/template-tags.php:1143
 msgid "Social links"
 msgstr "SNS リンク"
 
-#: inc/template-tags.php:922
+#: inc/template-tags.php:1163
 msgid "Pingback"
 msgstr "ピンバック"
 
-#: inc/template-tags.php:924
-#: inc/template-tags.php:1041
-#: single.php:139
+#: inc/template-tags.php:1165
+#: inc/template-tags.php:1282
+#: single.php:147
 msgid "Edit"
 msgstr "編集"
 
-#: inc/template-tags.php:974
+#: inc/template-tags.php:1215
 msgid "Reply"
 msgstr "返信"
 
 #. translators: %s: parent comment author name
-#: inc/template-tags.php:1012
+#: inc/template-tags.php:1253
 #, php-format
 msgid "In reply to %s"
 msgstr "%s への返信"
 
-#: inc/template-tags.php:1027
+#: inc/template-tags.php:1268
 msgid "Your comment is awaiting moderation and will appear once approved."
 msgstr "コメントは承認待ちです。確認後に表示されます。"
 
@@ -594,48 +666,48 @@ msgid "Essays · Page %02d"
 msgstr "随筆 · 第 %02d 頁"
 
 #. Template Name of the theme
-#: page-templates/template-about.php:42
+#: page-templates/template-about.php:51
 msgid "About"
 msgstr "このサイトについて"
 
-#: page-templates/template-about.php:54
+#: page-templates/template-about.php:63
 msgctxt "publication name label"
 msgid "Title"
 msgstr "誌名"
 
-#: page-templates/template-about.php:63
+#: page-templates/template-about.php:72
 msgid "Since"
 msgstr "創刊"
 
 #. translators: 1: first publication year, 2: formatted total post count
-#: page-templates/template-about.php:68
+#: page-templates/template-about.php:77
 #, php-format
 msgid "%1$d · %2$s essay"
 msgid_plural "%1$d · %2$s essays"
 msgstr[0] "%1$d 年 · %2$s 篇収録"
 
-#: page-templates/template-about.php:76
+#: page-templates/template-about.php:85
 msgid "Feed"
 msgstr "購読"
 
-#: page-templates/template-about.php:82
+#: page-templates/template-about.php:91
 msgid "What I’m doing now"
 msgstr "最近の近況"
 
-#: page-templates/template-about.php:97
+#: page-templates/template-about.php:106
 #: page-templates/template-archives.php:131
 #: page-templates/template-links.php:343
 #: page-templates/template-now.php:79
-#: page.php:62
+#: page.php:71
 msgid "Page pagination"
 msgstr "ページの分割送り"
 
-#: page-templates/template-about.php:97
+#: page-templates/template-about.php:106
 #: page-templates/template-archives.php:131
 #: page-templates/template-links.php:343
 #: page-templates/template-now.php:79
-#: page.php:62
-#: single.php:173
+#: page.php:71
+#: single.php:181
 msgid "Pages:"
 msgstr "頁："
 
@@ -678,7 +750,7 @@ msgstr "カテゴリー・タグ一覧"
 
 #: page-templates/template-archives.php:206
 #: page-templates/template-archives.php:348
-#: single.php:201
+#: single.php:209
 msgid "Tags"
 msgstr "タグ"
 
@@ -829,65 +901,65 @@ msgctxt "compact search submit button"
 msgid "Go"
 msgstr "探す"
 
-#: single.php:82
+#: single.php:90
 msgid "Essay"
 msgstr "随筆 / ESSAY"
 
 #. translators: %s: formatted modified date
-#: single.php:115
+#: single.php:123
 #, php-format
 msgid "Updated %s"
 msgstr "%s 改稿"
 
 #. translators: %s: formatted comment count
-#: single.php:131
+#: single.php:139
 #: template-parts/content-entry.php:88
-#: template-parts/content-status.php:95
+#: template-parts/content-status.php:96
 #, php-format
 msgid "%s comment"
 msgid_plural "%s comments"
 msgstr[0] "反響 %s 件"
 
-#: single.php:173
+#: single.php:181
 msgid "Post pages"
 msgstr "記事のページ送り"
 
-#: single.php:184
+#: single.php:192
 msgctxt "single-word end of article colophon mark"
 msgid "Fin"
 msgstr "了"
 
-#: single.php:214
+#: single.php:222
 msgid "Link copied"
 msgstr "コピーしました"
 
-#: single.php:215
+#: single.php:223
 msgid "Could not copy link"
 msgstr "リンクをコピーできませんでした"
 
-#: single.php:216
+#: single.php:224
 msgid "Copy link"
 msgstr "リンクをコピー"
 
-#: single.php:229
+#: single.php:237
 msgid "Adjacent posts navigation"
 msgstr "前後の記事"
 
-#: single.php:234
+#: single.php:242
 msgctxt "previous post"
 msgid "Previous"
 msgstr "前の記事"
 
-#: single.php:241
+#: single.php:249
 msgid "First essay in archive"
 msgstr "最初の記事です"
 
-#: single.php:251
+#: single.php:259
 msgctxt "next post"
 msgid "Next"
 msgstr "次の記事"
 
-#: single.php:256
+#: single.php:264
 msgid "Latest essay"
 msgstr "最新の記事です"
 
@@ -957,7 +1029,7 @@ msgctxt "short time format for status notes"
 msgid "H:i"
 msgstr "H:i"
 
-#: template-parts/content-status.php:86
+#: template-parts/content-status.php:87
 msgid "Read more"
 msgstr "続きを読む"
 

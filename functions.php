@@ -90,10 +90,14 @@ add_action( 'after_setup_theme', 'neon_content_width', 0 );
  * Enqueue handcrafted stylesheets and minimal progressive-enhancement script.
  */
 function neon_enqueue_assets(): void {
-	$css_path = NEON_DIR . '/assets/css/main.css';
+	$css_src  = NEON_DIR . '/assets/css/main.css';
+	$css_min  = NEON_DIR . '/assets/css/main.min.css';
+	$use_min  = file_exists( $css_min ) && ( ! file_exists( $css_src ) || filemtime( $css_min ) >= filemtime( $css_src ) );
+	$css_file = $use_min ? 'main.min.css' : 'main.css';
+	$css_path = $use_min ? $css_min : $css_src;
 	$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : NEON_VERSION;
 
-	wp_enqueue_style( 'neon-main', NEON_URI . '/assets/css/main.css', array(), $css_ver );
+	wp_enqueue_style( 'neon-main', NEON_URI . '/assets/css/' . $css_file, array(), $css_ver );
 
 	$inline_vars = neon_get_customizer_css();
 	if ( '' !== $inline_vars ) {
@@ -125,6 +129,205 @@ function neon_enqueue_assets(): void {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'neon_enqueue_assets' );
+
+/**
+ * Disable legacy WordPress frontend emoji polyfill scripts; modern browsers render Unicode emoji natively.
+ */
+function neon_disable_frontend_emojis(): void {
+	if ( is_admin() ) {
+		return;
+	}
+
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+	add_filter( 'emoji_svg_url', '__return_false' );
+}
+add_action( 'init', 'neon_disable_frontend_emojis' );
+
+/**
+ * Output a concise meta description for SEO unless a dedicated SEO plugin manages it.
+ */
+function neon_output_meta_description(): void {
+	if (
+		defined( 'WPSEO_VERSION' ) ||
+		defined( 'RANK_MATH_VERSION' ) ||
+		defined( 'AIOSEO_VERSION' ) ||
+		defined( 'SEOPRESS_VERSION' ) ||
+		defined( 'THE_SEO_FRAMEWORK_PRESENT' )
+	) {
+		return;
+	}
+
+	$site_name = trim( html_entity_decode( get_bloginfo( 'name', 'display' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	$site_desc = trim( html_entity_decode( get_bloginfo( 'description', 'display' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	$raw       = '';
+
+	if ( is_front_page() || is_home() ) {
+		$intro = trim( (string) neon_get_option( 'home_intro' ) );
+		$raw   = '' !== $intro ? $intro : ( '' !== $site_desc ? $site_desc : $site_name );
+	} elseif ( is_singular() ) {
+		$post_obj = get_queried_object();
+		if ( $post_obj instanceof WP_Post && ! post_password_required( $post_obj ) ) {
+			if ( '' !== trim( $post_obj->post_excerpt ) ) {
+				$raw = $post_obj->post_excerpt;
+			} else {
+				$body = strip_shortcodes( $post_obj->post_content );
+				$body = (string) preg_replace( '#</(p|div|li|blockquote|h[1-6]|figcaption)>|<br\s*/?>#i', ' ', $body );
+				$body = (string) preg_replace( '#https?://\S+#i', ' ', $body );
+				$raw  = trim( wp_strip_all_tags( $body ) );
+			}
+			if ( '' === $raw ) {
+				$raw = '' !== $site_desc ? $site_desc : get_the_title( $post_obj );
+			}
+		} elseif ( '' !== $site_desc ) {
+			$raw = $site_desc;
+		}
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$term_desc = trim( wp_strip_all_tags( term_description() ) );
+		$raw       = '' !== $term_desc ? $term_desc : trim( single_term_title( '', false ) . ( '' !== $site_name ? ' — ' . $site_name : '' ) );
+	} elseif ( is_author() ) {
+		$author_id  = (int) get_queried_object_id();
+		$author_bio = $author_id > 0 ? trim( wp_strip_all_tags( (string) get_the_author_meta( 'description', $author_id ) ) ) : '';
+		$raw        = '' !== $author_bio ? $author_bio : trim( (string) get_the_author_meta( 'display_name', $author_id ) . ( '' !== $site_name ? ' — ' . $site_name : '' ) );
+	} else {
+		$raw = '' !== $site_desc ? $site_desc : wp_get_document_title();
+	}
+
+	$plain = html_entity_decode( wp_strip_all_tags( $raw ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$plain = trim( (string) preg_replace( '/\s+/u', ' ', $plain ) );
+	if ( '' !== $plain ) {
+		$trimmed = neon_trim_by_width( $plain, 240 );
+		$plain   = $trimmed['trimmed'] ? $trimmed['text'] . _x( '…', 'excerpt truncation ellipsis', 'neon' ) : $trimmed['text'];
+	}
+
+	$desc = trim( (string) apply_filters( 'neon_meta_description', $plain ) );
+	if ( '' === $desc ) {
+		return;
+	}
+
+	printf( '<meta name="description" content="%s">' . "\n", esc_attr( $desc ) );
+}
+add_action( 'wp_head', 'neon_output_meta_description', 2 );
+
+/**
+ * Emit preconnect and preload hints for the primary above-the-fold LCP image when present.
+ */
+function neon_output_lcp_hints(): void {
+	$lcp_url     = '';
+	$lcp_srcset  = '';
+	$can_preload = false;
+
+	if ( is_home() && ! is_paged() && (bool) neon_get_option( 'show_lead_post' ) && (bool) neon_get_option( 'show_thumbs' ) && 'index' !== (string) neon_get_option( 'home_layout' ) ) {
+		global $wp_query;
+		$first_post = $wp_query->posts[0] ?? null;
+		if ( $first_post instanceof WP_Post && ! has_post_format( 'status', $first_post ) && ! post_password_required( $first_post ) ) {
+			$lead_raw  = '';
+			$is_direct = false;
+			if ( has_post_thumbnail( $first_post ) ) {
+				$lead_raw = (string) get_the_post_thumbnail_url( $first_post, 'full' );
+				$lcp_url  = (string) get_the_post_thumbnail_url( $first_post, 'neon-lead-plate' );
+			} elseif ( (bool) neon_get_option( 'fallback_first_image' ) ) {
+				$img = neon_get_first_content_image( $first_post->post_content );
+				if ( $img['attachment_id'] > 0 ) {
+					$lead_raw = (string) wp_get_attachment_image_url( $img['attachment_id'], 'full' );
+					$lcp_url  = (string) wp_get_attachment_image_url( $img['attachment_id'], 'neon-lead-plate' );
+				} elseif ( '' !== $img['url'] ) {
+					$lead_raw  = $img['url'];
+					$lcp_url   = $img['url'];
+					$is_direct = true;
+				}
+			}
+
+			if ( '' !== $lead_raw ) {
+				$spec   = neon_get_cdn_thumb_spec( 'neon-lead-plate' );
+				$cdn_1x = neon_build_cdn_image_url( $lead_raw, $spec['width'], $spec['height'], $spec['crop'] );
+				if ( $cdn_1x !== $lead_raw ) {
+					$lcp_url     = $cdn_1x;
+					$cdn_2x      = neon_build_cdn_image_url( $lead_raw, $spec['width'] * 2, $spec['height'] * 2, $spec['crop'] );
+					$safe_1x     = esc_url( $cdn_1x );
+					$safe_2x     = $cdn_2x !== $cdn_1x ? esc_url( $cdn_2x ) : '';
+					$lcp_srcset  = '' !== $safe_2x ? sprintf( '%s 1x, %s 2x', $safe_1x, $safe_2x ) : '';
+					$can_preload = true;
+				} elseif ( $is_direct ) {
+					$can_preload = true;
+				}
+			}
+		}
+	} elseif ( is_singular() ) {
+		$post_obj = get_queried_object();
+		if ( $post_obj instanceof WP_Post && ! post_password_required( $post_obj ) ) {
+			if ( has_post_thumbnail( $post_obj ) ) {
+				$lcp_url = (string) get_the_post_thumbnail_url( $post_obj, 'neon-lead-plate' );
+			} else {
+				$img = neon_get_first_content_image( $post_obj->post_content );
+				if ( $img['attachment_id'] > 0 ) {
+					$lcp_url = (string) wp_get_attachment_image_url( $img['attachment_id'], 'large' );
+				} elseif ( '' !== $img['url'] ) {
+					$lcp_url     = $img['url'];
+					$can_preload = true;
+				}
+			}
+		}
+	}
+
+	if ( '' === $lcp_url ) {
+		return;
+	}
+
+	$resolved_url = str_starts_with( $lcp_url, '//' ) ? ( is_ssl() ? 'https:' : 'http:' ) . $lcp_url : $lcp_url;
+	$img_host     = strtolower( (string) wp_parse_url( $resolved_url, PHP_URL_HOST ) );
+	$site_host    = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	$img_scheme   = strtolower( (string) wp_parse_url( $resolved_url, PHP_URL_SCHEME ) );
+
+	if ( '' !== $img_host && $img_host !== $site_host && in_array( $img_scheme, array( 'http', 'https' ), true ) ) {
+		printf( '<link rel="preconnect" href="%s">' . "\n", esc_url( $img_scheme . '://' . $img_host ) );
+	}
+
+	if ( $can_preload ) {
+		$srcset_attr = '' !== $lcp_srcset ? ' imagesrcset="' . $lcp_srcset . '"' : '';
+		printf( '<link rel="preload" as="image" href="%s"%s fetchpriority="high">' . "\n", esc_url( $lcp_url ), $srcset_attr ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- URLs inside $lcp_srcset already escaped with esc_url().
+	}
+}
+add_action( 'wp_head', 'neon_output_lcp_hints', 3 );
+
+/**
+ * Prioritize the first singular prose image for LCP and lazily load subsequent external/unsized images.
+ */
+function neon_optimize_content_images( string $content ): string {
+	if ( is_admin() || is_feed() || ! is_singular() || ! in_the_loop() || ! is_main_query() || ! str_contains( $content, '<img' ) ) {
+		return $content;
+	}
+
+	$post_id   = (int) get_the_ID();
+	$img_index = ( $post_id > 0 && has_post_thumbnail( $post_id ) ) ? 1 : 0;
+	$processor = new WP_HTML_Tag_Processor( $content );
+
+	while ( $processor->next_tag( 'img' ) ) {
+		$class = (string) $processor->get_attribute( 'class' );
+		if ( str_contains( $class, 'wp-smiley' ) || str_contains( $class, 'emoji' ) ) {
+			continue;
+		}
+
+		if ( null === $processor->get_attribute( 'decoding' ) ) {
+			$processor->set_attribute( 'decoding', 'async' );
+		}
+
+		if ( 0 === $img_index ) {
+			$processor->set_attribute( 'fetchpriority', 'high' );
+			if ( 'lazy' === strtolower( (string) $processor->get_attribute( 'loading' ) ) ) {
+				$processor->remove_attribute( 'loading' );
+			}
+		} elseif ( null === $processor->get_attribute( 'loading' ) ) {
+			$processor->set_attribute( 'loading', 'lazy' );
+		}
+
+		++$img_index;
+	}
+
+	return $processor->get_updated_html();
+}
+add_filter( 'the_content', 'neon_optimize_content_images', 20 );
 
 /**
  * Output minimalist paper-and-seal fallback favicons when no WordPress Site Icon is configured.

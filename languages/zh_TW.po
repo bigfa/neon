@@ -4,13 +4,12 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Neon 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/Neon\n"
-"Last-Translator: Rich\n"
-"Language-Team: Chinese (Traditional)\n"
-"Language: zh_TW\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T08:13:23+00:00\n"
+"POT-Creation-Date: 2026-12-05T10:56:58+00:00\n"
 "PO-Revision-Date: 2026-12-04 16:45+0800\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: neon\n"
@@ -107,46 +106,46 @@ msgstr "較新迴響"
 msgid "Comments are closed for this essay."
 msgstr "此篇已暫停新的迴響。"
 
-#: comments.php:91
+#: comments.php:93
 msgid "Leave a response"
 msgstr "留下一則迴響"
 
 #. translators: %s: author name being replied to
-#: comments.php:93
+#: comments.php:95
 #, php-format
 msgid "Reply to %s"
 msgstr "回覆 %s"
 
-#: comments.php:96
+#: comments.php:98
 msgid "Cancel reply"
 msgstr "取消回覆"
 
-#: comments.php:97
+#: comments.php:99
 msgid "Post response"
 msgstr "送出迴響"
 
-#: comments.php:98
+#: comments.php:100
 msgid "Your email address will not be published. Required fields are marked *."
 msgstr "電子郵件不會公開顯示。標有 * 的為必填項目。"
 
-#: comments.php:101
+#: comments.php:103
 msgid "Comment"
 msgstr "內容"
 
-#: comments.php:102
+#: comments.php:104
 msgid "Write your thoughts…"
 msgstr "寫下你的想法……"
 
-#: comments.php:107
+#: comments.php:109
 msgid "Name"
 msgstr "稱呼"
 
-#: comments.php:114
-#: inc/template-tags.php:840
+#: comments.php:116
+#: inc/template-tags.php:1081
 msgid "Email"
 msgstr "電子郵件"
 
-#: comments.php:121
+#: comments.php:123
 msgid "Website (optional)"
 msgstr "網站（選填）"
 
@@ -166,198 +165,271 @@ msgstr "主導覽（頁首）"
 msgid "Footer Navigation (Colophon)"
 msgstr "頁尾導覽（奧付）"
 
-#: functions.php:192
-#: functions.php:211
+#: functions.php:201
+#: functions.php:395
+#: functions.php:414
 #: inc/template-tags.php:180
 #: inc/template-tags.php:270
 msgctxt "excerpt truncation ellipsis"
 msgid "…"
 msgstr "……"
 
-#: functions.php:294
+#: functions.php:497
 msgid "Home"
 msgstr "首頁"
 
-#: header.php:30
+#: header.php:29
 msgid "Skip to content"
 msgstr "跳至正文"
 
-#: header.php:68
+#: header.php:67
 msgid "Primary navigation"
 msgstr "主導覽"
 
-#: header.php:69
+#: header.php:68
 msgctxt "desktop overflow navigation toggle"
 msgid "More"
 msgstr "更多"
 
-#: header.php:70
+#: header.php:69
 msgid "More navigation items"
 msgstr "更多導覽項目"
 
-#: header.php:86
+#: header.php:85
 msgid "Open site search"
 msgstr "開啟站內檢索"
 
-#: header.php:86
+#: header.php:85
 #: search.php:49
 msgid "Search"
 msgstr "檢索"
 
-#: header.php:95
+#: header.php:94
 msgid "Menu"
 msgstr "選單"
 
-#: header.php:96
+#: header.php:95
 msgid "Close"
 msgstr "關閉"
 
-#: header.php:99
+#: header.php:98
 msgid "Mobile navigation"
 msgstr "行動裝置導覽"
 
-#: inc/customizer.php:63
-#: inc/customizer.php:264
+#: inc/customizer.php:69
+#: inc/customizer.php:330
 msgid "Essay Notes"
 msgstr "隨筆手帖"
 
-#: inc/customizer.php:77
+#: inc/customizer.php:83
 msgid "Washi Cream (Default)"
 msgstr "和紙米白（Washi · 預設）"
 
-#: inc/customizer.php:89
+#: inc/customizer.php:95
 msgid "Shiro White"
 msgstr "素白刊紙（Shiro）"
 
-#: inc/customizer.php:101
+#: inc/customizer.php:107
 msgid "Asagi Mist"
 msgstr "微青道林（Asagi）"
 
-#: inc/customizer.php:125
+#: inc/customizer.php:131
 msgid "Standard Sans (Open Sans / PingFang · Default)"
 msgstr "標準無襯線（Open Sans / 蘋方 · 預設）"
 
-#: inc/customizer.php:131
+#: inc/customizer.php:137
 msgid "Standard Sans + Monospace Dates & Index"
 msgstr "標準無襯線 + 等寬日期編號"
 
-#: inc/customizer.php:181
+#: inc/customizer.php:173
+msgid "Disabled (use original image URL)"
+msgstr "關閉（使用原圖連結）"
+
+#: inc/customizer.php:174
+msgid "Upyun (USS · !/both/…)"
+msgstr "又拍雲（USS · !/both/…）"
+
+#: inc/customizer.php:175
+msgid "Qiniu Cloud (imageView2)"
+msgstr "七牛雲（imageView2）"
+
+#: inc/customizer.php:176
+msgid "Alibaba Cloud OSS (x-oss-process)"
+msgstr "阿里雲 OSS（x-oss-process）"
+
+#: inc/customizer.php:177
+msgid "Tencent Cloud COS (imageView2)"
+msgstr "騰訊雲 COS（imageView2）"
+
+#: inc/customizer.php:178
+msgid "Custom URL template"
+msgstr "自訂 URL 範本"
+
+#: inc/customizer.php:247
 msgid "Neon Editorial Settings"
 msgstr "Neon 刊物排版設定"
 
-#: inc/customizer.php:182
+#: inc/customizer.php:248
 msgid "Adjust paper tone, accent colour, typography, homepage layout and footer colophon."
 msgstr "調整紙張底色、點綴色、字體風格、首頁版式與頁尾版權資訊。"
 
-#: inc/customizer.php:191
+#: inc/customizer.php:257
 msgid "Paper & Typography"
 msgstr "紙色與字體"
 
-#: inc/customizer.php:212
+#: inc/customizer.php:278
 msgid "Paper Tone"
 msgstr "紙張底色"
 
-#: inc/customizer.php:231
+#: inc/customizer.php:297
 msgid "Accent Colour (Seal / Rules / Links)"
 msgstr "點綴色（印章 / 標線 / 連結）"
 
-#: inc/customizer.php:232
+#: inc/customizer.php:298
 msgid "Suggestions: Vermilion #9e3b33, Indigo #2b4c6f, Moss #465c47, Umber #6b4f3b."
 msgstr "建議：朱墨 #9e3b33、群青 #2b4c6f、苔綠 #465c47、焦茶 #6b4f3b。"
 
-#: inc/customizer.php:253
+#: inc/customizer.php:319
 msgid "Font Pairing"
 msgstr "字體搭配"
 
-#: inc/customizer.php:254
+#: inc/customizer.php:320
 msgid "Uses local web sans-serif stacks with zero external font CDN calls."
 msgstr "皆呼叫本機無襯線字體堆疊，不載入任何外部字體 CDN。"
 
-#: inc/customizer.php:271
+#: inc/customizer.php:337
 msgid "Vertical Margin Mark (Leave empty to hide)"
 msgstr "側邊直排刊銘（留空隱藏）"
 
-#: inc/customizer.php:272
+#: inc/customizer.php:338
 msgid "Subtle vertical publication text along the outer page margin on wide screens."
 msgstr "寬螢幕下顯示於頁面邊緣的極淡直排字樣，例如「隨筆手帖」「季刊手記」。"
 
-#: inc/customizer.php:282
+#: inc/customizer.php:348
 msgid "Homepage & Reading Layout"
 msgstr "首頁與閱讀版式"
 
-#: inc/customizer.php:298
+#: inc/customizer.php:364
 msgid "Homepage List Style"
 msgstr "首頁文章列表形式"
 
-#: inc/customizer.php:302
+#: inc/customizer.php:368
 msgid "Editorial Stream (dates, issue numbers, excerpts & optional thumbnails)"
 msgstr "雜誌隨筆流（日期、編號、摘要與選用配圖）"
 
-#: inc/customizer.php:303
+#: inc/customizer.php:369
 msgid "Pure Index Table (single-line catalogue grouped by year)"
 msgstr "純粹目錄表（依年份分組的單行書目索引）"
 
-#: inc/customizer.php:318
+#: inc/customizer.php:384
 msgid "Homepage Opening Note (Optional)"
 msgstr "首頁卷首語（選填）"
 
-#: inc/customizer.php:319
+#: inc/customizer.php:385
 msgid "A brief one- or two-sentence note displayed at the top of page 1."
 msgstr "顯示於首頁第一頁頂端的簡短寄語，一至兩句最為合適。"
 
-#: inc/customizer.php:326
+#: inc/customizer.php:392
 msgid "Feature the first post as an opening spread in Editorial Stream mode"
 msgstr "隨筆流模式下展開首頁第一篇作為卷首主文"
 
-#: inc/customizer.php:327
+#: inc/customizer.php:393
 msgid "Show post excerpts in Editorial Stream"
 msgstr "在隨筆流中顯示文章摘要"
 
-#: inc/customizer.php:328
+#: inc/customizer.php:394
 msgid "Show compact featured images in Editorial Stream"
 msgstr "在隨筆流中顯示小幅精選配圖"
 
-#: inc/customizer.php:329
+#: inc/customizer.php:395
 msgid "Use the first post image when no featured image is set"
 msgstr "未設定精選圖片時自動使用正文第一張圖片"
 
-#: inc/customizer.php:330
+#: inc/customizer.php:396
 msgid "Show sequential issue numbers (e.g. No. 012)"
 msgstr "顯示文章刊號編號（如 No. 012）"
 
-#: inc/customizer.php:331
+#: inc/customizer.php:397
 msgid "Generate Table of Contents (TOC) automatically on single posts"
 msgstr "文章內頁自動產生目次（TOC）"
 
-#: inc/customizer.php:332
+#: inc/customizer.php:398
 msgid "Show author bio box on single posts"
 msgstr "文章內頁顯示作者資訊"
 
-#: inc/customizer.php:333
+#: inc/customizer.php:399
 msgid "Show related essays on single posts"
 msgstr "文章內頁顯示相關文章"
 
-#: inc/customizer.php:359
+#: inc/customizer.php:425
+msgid "Thumbnail CDN"
+msgstr "縮圖 CDN"
+
+#: inc/customizer.php:426
+msgid "Append dynamic resize, crop and WebP parameters to list thumbnails hosted on matching CDN domains (supports Upyun, Qiniu, Aliyun OSS, Tencent COS and custom templates)."
+msgstr "為符合網域白名單的列表縮圖自動附加動態縮放、裁切與 WebP 參數（支援又拍雲、七牛雲、阿里雲 OSS、騰訊雲 COS 及自訂範本）。"
+
+#: inc/customizer.php:444
+msgid "CDN Image Provider"
+msgstr "CDN 圖床服務商"
+
+#: inc/customizer.php:461
+msgid "CDN Domain Allowlist (Required)"
+msgstr "CDN 網域白名單（必填）"
+
+#: inc/customizer.php:462
+msgid "Enter image hostnames separated by commas or new lines (e.g. static.example.com or *.example.com). Only matching hosts are rewritten so local uploads and other external images stay safe."
+msgstr "填寫圖床網域，以逗號或換行分隔（如 static.example.com 或 *.example.com）。僅重寫符合網域的圖片，避免破壞本站原圖或其他外連。"
+
+#: inc/customizer.php:483
+msgid "Upyun Delimiter"
+msgstr "又拍雲間隔識別符"
+
+#: inc/customizer.php:484
+msgid "Must match the version delimiter configured in your Upyun bucket (default: !)."
+msgstr "須與又拍雲服務中設定的間隔識別符一致（預設為 !）。"
+
+#: inc/customizer.php:488
+msgid "! (Default)"
+msgstr "!（預設）"
+
+#: inc/customizer.php:506
+msgid "Custom Thumbnail URL Template"
+msgstr "自訂縮圖 URL 範本"
+
+#: inc/customizer.php:507
+msgid "Must include {url}. Optional placeholders: {w}, {h}, {q}. Example: {url}?w={w}&h={h}&q={q}&format=webp or {url}!thumb"
+msgstr "必須包含 {url}，可選佔位符：{w}、{h}、{q}。範例：{url}?w={w}&h={h}&q={q}&format=webp 或 {url}!thumb"
+
+#: inc/customizer.php:527
+msgid "Thumbnail Quality (40–100)"
+msgstr "縮圖畫質（40–100）"
+
+#: inc/customizer.php:549
+msgid "Convert CDN thumbnails to WebP"
+msgstr "將 CDN 縮圖轉為 WebP 格式"
+
+#: inc/customizer.php:560
 msgid "Footer Colophon"
 msgstr "頁尾奧付（版權資訊）"
 
-#: inc/customizer.php:375
+#: inc/customizer.php:576
 msgid "Colophon Note / Licence / Imprint"
 msgstr "頁尾附註 / 授權 / 刊印說明"
 
-#: inc/customizer.php:376
+#: inc/customizer.php:577
 msgid "Supports basic HTML links (e.g. Creative Commons licence or imprint)."
 msgstr "支援基礎 HTML 連結（例如創用 CC 授權條款）。"
 
-#: inc/customizer.php:392
+#: inc/customizer.php:593
 msgid "Show RSS feed link in footer"
 msgstr "在頁尾顯示 RSS 訂閱連結"
 
-#: inc/customizer.php:402
+#: inc/customizer.php:603
 msgid "Social Links"
 msgstr "社群連結"
 
-#: inc/customizer.php:403
+#: inc/customizer.php:604
 msgid "Enter full URLs (or an email address for Email). Leave blank to hide an icon in the footer."
 msgstr "填寫完整連結位址（電子郵件直接填寫信箱即可）。留空的平台不會在頁尾顯示圖示。"
 
@@ -406,8 +478,8 @@ msgstr "%sk"
 #: page-templates/template-archives.php:194
 #: page-templates/template-archives.php:259
 #: page-templates/template-archives.php:334
-#: single.php:66
-#: single.php:69
+#: single.php:74
+#: single.php:77
 #: template-parts/content-index-row.php:22
 #: template-parts/content-status.php:43
 #: template-parts/content-status.php:48
@@ -416,7 +488,7 @@ msgid "Status"
 msgstr "短記"
 
 #: inc/template-tags.php:277
-#: inc/template-tags.php:1021
+#: inc/template-tags.php:1262
 #: single.php:33
 msgctxt "comment date and time format"
 msgid "Y.m.d H:i"
@@ -429,128 +501,128 @@ msgctxt "post serial number"
 msgid "No. %03d"
 msgstr "No. %03d"
 
-#: inc/template-tags.php:730
+#: inc/template-tags.php:971
 msgctxt "previous page"
 msgid "Previous"
 msgstr "上一頁"
 
-#: inc/template-tags.php:731
+#: inc/template-tags.php:972
 msgctxt "next page"
 msgid "Next"
 msgstr "下一頁"
 
-#: inc/template-tags.php:739
+#: inc/template-tags.php:980
 msgid "Posts pagination"
 msgstr "文章分頁"
 
-#: inc/template-tags.php:758
+#: inc/template-tags.php:999
 msgctxt "post format archive eyebrow"
 msgid "Status"
 msgstr "短記 / STATUS"
 
-#: inc/template-tags.php:761
+#: inc/template-tags.php:1002
 msgid "Category"
 msgstr "分類 / CATEGORY"
 
-#: inc/template-tags.php:764
+#: inc/template-tags.php:1005
 msgid "Tag"
 msgstr "標籤 / TAG"
 
-#: inc/template-tags.php:767
-#: inc/template-tags.php:1006
-#: page-templates/template-about.php:58
+#: inc/template-tags.php:1008
+#: inc/template-tags.php:1247
+#: page-templates/template-about.php:67
 #: template-parts/author-card.php:83
 msgid "Author"
 msgstr "作者"
 
-#: inc/template-tags.php:770
+#: inc/template-tags.php:1011
 #: page-templates/template-archives.php:299
 msgid "Year"
 msgstr "年份"
 
-#: inc/template-tags.php:773
+#: inc/template-tags.php:1014
 msgid "Month"
 msgstr "月刊 / MONTH"
 
-#: inc/template-tags.php:776
+#: inc/template-tags.php:1017
 msgid "Day"
 msgstr "日錄 / DAY"
 
-#: inc/template-tags.php:779
+#: inc/template-tags.php:1020
 msgid "Archive"
 msgstr "歸檔 / ARCHIVE"
 
-#: inc/template-tags.php:790
+#: inc/template-tags.php:1031
 msgid "GitHub"
 msgstr "GitHub"
 
-#: inc/template-tags.php:795
+#: inc/template-tags.php:1036
 msgid "X (Twitter)"
 msgstr "X (Twitter)"
 
-#: inc/template-tags.php:800
+#: inc/template-tags.php:1041
 msgid "Instagram"
 msgstr "Instagram"
 
-#: inc/template-tags.php:805
+#: inc/template-tags.php:1046
 msgid "Threads"
 msgstr "Threads"
 
-#: inc/template-tags.php:810
+#: inc/template-tags.php:1051
 msgid "Telegram"
 msgstr "Telegram"
 
-#: inc/template-tags.php:815
+#: inc/template-tags.php:1056
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: inc/template-tags.php:820
+#: inc/template-tags.php:1061
 msgid "Bluesky"
 msgstr "Bluesky"
 
-#: inc/template-tags.php:825
+#: inc/template-tags.php:1066
 msgid "Weibo"
 msgstr "微博"
 
-#: inc/template-tags.php:830
+#: inc/template-tags.php:1071
 msgid "Douban"
 msgstr "豆瓣"
 
-#: inc/template-tags.php:835
+#: inc/template-tags.php:1076
 msgid "Bilibili"
 msgstr "Bilibili"
 
 #. translators: %s: linked site name
-#: inc/template-tags.php:885
+#: inc/template-tags.php:1126
 #: page-templates/template-links.php:309
 msgid "RSS Feed"
 msgstr "RSS 訂閱"
 
-#: inc/template-tags.php:902
+#: inc/template-tags.php:1143
 msgid "Social links"
 msgstr "社群連結"
 
-#: inc/template-tags.php:922
+#: inc/template-tags.php:1163
 msgid "Pingback"
 msgstr "引用通告"
 
-#: inc/template-tags.php:924
-#: inc/template-tags.php:1041
-#: single.php:139
+#: inc/template-tags.php:1165
+#: inc/template-tags.php:1282
+#: single.php:147
 msgid "Edit"
 msgstr "編輯"
 
-#: inc/template-tags.php:974
+#: inc/template-tags.php:1215
 msgid "Reply"
 msgstr "回覆"
 
 #. translators: %s: parent comment author name
-#: inc/template-tags.php:1012
+#: inc/template-tags.php:1253
 #, php-format
 msgid "In reply to %s"
 msgstr "回覆 %s"
 
-#: inc/template-tags.php:1027
+#: inc/template-tags.php:1268
 msgid "Your comment is awaiting moderation and will appear once approved."
 msgstr "此則迴響正在等待審核，通過後將在此顯現。"
 
@@ -594,48 +666,48 @@ msgid "Essays · Page %02d"
 msgstr "隨筆續頁 · 第 %02d 頁"
 
 #. Template Name of the theme
-#: page-templates/template-about.php:42
+#: page-templates/template-about.php:51
 msgid "About"
 msgstr "關於"
 
-#: page-templates/template-about.php:54
+#: page-templates/template-about.php:63
 msgctxt "publication name label"
 msgid "Title"
 msgstr "刊名"
 
-#: page-templates/template-about.php:63
+#: page-templates/template-about.php:72
 msgid "Since"
 msgstr "創刊"
 
 #. translators: 1: first publication year, 2: formatted total post count
-#: page-templates/template-about.php:68
+#: page-templates/template-about.php:77
 #, php-format
 msgid "%1$d · %2$s essay"
 msgid_plural "%1$d · %2$s essays"
 msgstr[0] "%1$d 年 · 已錄 %2$s 篇"
 
-#: page-templates/template-about.php:76
+#: page-templates/template-about.php:85
 msgid "Feed"
 msgstr "訂閱"
 
-#: page-templates/template-about.php:82
+#: page-templates/template-about.php:91
 msgid "What I’m doing now"
 msgstr "近期在做什麼"
 
-#: page-templates/template-about.php:97
+#: page-templates/template-about.php:106
 #: page-templates/template-archives.php:131
 #: page-templates/template-links.php:343
 #: page-templates/template-now.php:79
-#: page.php:62
+#: page.php:71
 msgid "Page pagination"
 msgstr "頁面分頁"
 
-#: page-templates/template-about.php:97
+#: page-templates/template-about.php:106
 #: page-templates/template-archives.php:131
 #: page-templates/template-links.php:343
 #: page-templates/template-now.php:79
-#: page.php:62
-#: single.php:173
+#: page.php:71
+#: single.php:181
 msgid "Pages:"
 msgstr "頁次："
 
@@ -678,7 +750,7 @@ msgstr "分類與標籤索引"
 
 #: page-templates/template-archives.php:206
 #: page-templates/template-archives.php:348
-#: single.php:201
+#: single.php:209
 msgid "Tags"
 msgstr "標籤"
 
@@ -829,65 +901,65 @@ msgctxt "compact search submit button"
 msgid "Go"
 msgstr "尋"
 
-#: single.php:82
+#: single.php:90
 msgid "Essay"
 msgstr "隨筆 / ESSAY"
 
 #. translators: %s: formatted modified date
-#: single.php:115
+#: single.php:123
 #, php-format
 msgid "Updated %s"
 msgstr "修訂於 %s"
 
 #. translators: %s: formatted comment count
-#: single.php:131
+#: single.php:139
 #: template-parts/content-entry.php:88
-#: template-parts/content-status.php:95
+#: template-parts/content-status.php:96
 #, php-format
 msgid "%s comment"
 msgid_plural "%s comments"
 msgstr[0] "%s 則迴響"
 
-#: single.php:173
+#: single.php:181
 msgid "Post pages"
 msgstr "文章分頁"
 
-#: single.php:184
+#: single.php:192
 msgctxt "single-word end of article colophon mark"
 msgid "Fin"
 msgstr "了"
 
-#: single.php:214
+#: single.php:222
 msgid "Link copied"
 msgstr "已複製連結"
 
-#: single.php:215
+#: single.php:223
 msgid "Could not copy link"
 msgstr "無法複製連結"
 
-#: single.php:216
+#: single.php:224
 msgid "Copy link"
 msgstr "複製本文連結"
 
-#: single.php:229
+#: single.php:237
 msgid "Adjacent posts navigation"
 msgstr "上下篇導覽"
 
-#: single.php:234
+#: single.php:242
 msgctxt "previous post"
 msgid "Previous"
 msgstr "上一篇"
 
-#: single.php:241
+#: single.php:249
 msgid "First essay in archive"
 msgstr "已是最初一篇"
 
-#: single.php:251
+#: single.php:259
 msgctxt "next post"
 msgid "Next"
 msgstr "下一篇"
 
-#: single.php:256
+#: single.php:264
 msgid "Latest essay"
 msgstr "已是最新一篇"
 
@@ -957,7 +1029,7 @@ msgctxt "short time format for status notes"
 msgid "H:i"
 msgstr "H:i"
 
-#: template-parts/content-status.php:86
+#: template-parts/content-status.php:87
 msgid "Read more"
 msgstr "查看全文"
 

@@ -75,10 +75,11 @@ $neon_mark_allowed = array( 'mark' => array( 'class' => true ) );
 			</div>
 
 			<div class="entry-meta-line">
-				<a href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( neon_get_post_label() ); ?>">
+				<a href="<?php the_permalink(); ?>">
 					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
 						<?php echo esc_html( get_the_date( _x( 'H:i', 'short time format for status notes', 'neon' ) ) ); ?>
 					</time>
+					<span class="screen-reader-text"> — <?php echo esc_html( neon_get_post_label() ); ?></span>
 				</a>
 				<?php if ( $neon_is_collapsed ) : ?>
 					<span class="neon-meta-sep" aria-hidden="true">·</span>

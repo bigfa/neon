@@ -426,8 +426,208 @@ function neon_get_first_content_image( string $content ): array {
 }
 
 /**
+ * Return target 1x display dimensions for Neon list thumbnail slots.
+ *
+ * @return array{width: int, height: int, crop: bool, wp_size: string}
+ */
+function neon_get_cdn_thumb_spec( string $size ): array {
+	if ( 'neon-lead-plate' === $size ) {
+		return array(
+			'width'   => 480,
+			'height'  => 330,
+			'crop'    => true,
+			'wp_size' => 'neon-lead-plate',
+		);
+	}
+
+	if ( 'neon-related-thumb' === $size ) {
+		return array(
+			'width'   => 180,
+			'height'  => 135,
+			'crop'    => true,
+			'wp_size' => 'neon-entry-thumb',
+		);
+	}
+
+	return array(
+		'width'   => 360,
+		'height'  => 270,
+		'crop'    => true,
+		'wp_size' => 'neon-entry-thumb',
+	);
+}
+
+/**
+ * Rewrite an image URL with the configured CDN image-processing rule (Upyun, Qiniu,
+ * Aliyun OSS, Tencent COS or custom template) when its host matches the allowlist.
+ * Preserves protocol-relative URLs, query parameters, fragments, animated GIFs, SVGs
+ * and already-processed or signed private-bucket URLs.
+ */
+function neon_build_cdn_image_url( string $url, int $width, int $height = 0, bool $crop = true ): string {
+	$url      = trim( $url );
+	$provider = (string) neon_get_option( 'thumb_cdn_provider' );
+	if ( '' === $url || $width <= 0 || 'none' === $provider ) {
+		return $url;
+	}
+
+	if ( 1 !== preg_match( '#^(https?://|//)#i', $url ) ) {
+		return $url;
+	}
+
+	$raw_hosts = trim( (string) neon_get_option( 'thumb_cdn_hosts' ) );
+	if ( '' === $raw_hosts ) {
+		return $url;
+	}
+
+	$frag_pos  = strpos( $url, '#' );
+	$frag_part = false !== $frag_pos ? substr( $url, $frag_pos ) : '';
+	$no_frag   = false !== $frag_pos ? substr( $url, 0, $frag_pos ) : $url;
+
+	$query_pos  = strpos( $no_frag, '?' );
+	$query_part = false !== $query_pos ? substr( $no_frag, $query_pos ) : '';
+	$base_part  = false !== $query_pos ? substr( $no_frag, 0, $query_pos ) : $no_frag;
+
+	$probe  = str_starts_with( $base_part, '//' ) ? 'https:' . $base_part : $base_part;
+	$host   = strtolower( (string) wp_parse_url( $probe, PHP_URL_HOST ) );
+	$path   = (string) wp_parse_url( $probe, PHP_URL_PATH );
+	if ( '' === $host || '' === $path || '/' === $path ) {
+		return $url;
+	}
+
+	$allowed_hosts = preg_split( '/[\s,;]+/', strtolower( $raw_hosts ) );
+	$matched       = false;
+	if ( is_array( $allowed_hosts ) ) {
+		foreach ( $allowed_hosts as $pattern ) {
+			$pattern = trim( $pattern );
+			if ( '' === $pattern ) {
+				continue;
+			}
+			if ( str_starts_with( $pattern, '*.' ) ) {
+				$suffix = substr( $pattern, 1 ); // Includes leading dot.
+				if ( strlen( $host ) > strlen( $suffix ) && str_ends_with( $host, $suffix ) ) {
+					$matched = true;
+					break;
+				}
+			} elseif ( $host === $pattern ) {
+				$matched = true;
+				break;
+			}
+		}
+	}
+
+	if ( ! $matched ) {
+		return $url;
+	}
+
+	// Avoid mangling vector icons or animated GIFs.
+	$ext = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
+	if ( in_array( $ext, array( 'svg', 'ico', 'gif' ), true ) ) {
+		return $url;
+	}
+
+	// Never mutate signed private-bucket URLs (would break HMAC signatures with 403).
+	if ( '' !== $query_part ) {
+		$is_signed = 1 === preg_match( '/[?&](?:q-sign-algorithm|OSSAccessKeyId|Signature|X-Oss-Signature|X-Amz-Signature)=/i', $query_part )
+			|| ( 1 === preg_match( '/[?&]e=\d+/i', $query_part ) && 1 === preg_match( '/[?&]token=/i', $query_part ) );
+		if ( $is_signed ) {
+			return $url;
+		}
+	}
+
+	$quality = max( 40, min( 100, (int) neon_get_option( 'thumb_cdn_quality' ) ) );
+	$webp    = (bool) neon_get_option( 'thumb_cdn_webp' );
+	$built   = $url;
+
+	switch ( $provider ) {
+		case 'upyun':
+			$sep = (string) neon_get_option( 'thumb_cdn_upyun_sep' );
+			if ( ! in_array( $sep, array( '!', '-', '_' ), true ) ) {
+				$sep = '!';
+			}
+			$already_upyun = '!' === $sep ? str_contains( $path, '!' ) : str_contains( $path, $sep . '/' );
+			if ( ! $already_upyun ) {
+				$ops   = ( $crop && $height > 0 ) ? "/both/{$width}x{$height}" : "/fw/{$width}";
+				$ops  .= "/quality/{$quality}/strip/true";
+				if ( $webp ) {
+					$ops .= '/format/webp';
+				}
+				$built = $base_part . $sep . $ops . $query_part . $frag_part;
+			}
+			break;
+
+		case 'qiniu':
+			if ( 1 !== preg_match( '/[?&|](?:imageView2|imageMogr2)\b/i', $query_part ) ) {
+				$ops   = ( $crop && $height > 0 ) ? "imageView2/1/w/{$width}/h/{$height}" : "imageView2/2/w/{$width}";
+				if ( $webp ) {
+					$ops .= '/format/webp';
+				}
+				$ops  .= "/q/{$quality}/ignore-error/1";
+				$join  = '' === $query_part ? '?' : '&';
+				$built = $base_part . $query_part . $join . $ops . $frag_part;
+			}
+			break;
+
+		case 'oss':
+			if ( 1 !== preg_match( '/[?&]x-oss-process=/i', $query_part ) ) {
+				$resize = ( $crop && $height > 0 )
+					? "m_fill,w_{$width},h_{$height},limit_1"
+					: "m_lfit,w_{$width},limit_1";
+				$ops    = "x-oss-process=image/auto-orient,1/resize,{$resize}/quality,q_{$quality}";
+				if ( $webp ) {
+					$ops .= '/format,webp';
+				}
+				$join   = '' === $query_part ? '?' : '&';
+				$built  = $base_part . $query_part . $join . $ops . $frag_part;
+			}
+			break;
+
+		case 'cos':
+			if ( 1 !== preg_match( '/[?&|](?:imageView2|imageMogr2)\b/i', $query_part ) ) {
+				$ops   = ( $crop && $height > 0 ) ? "imageView2/1/w/{$width}/h/{$height}" : "imageView2/2/w/{$width}";
+				if ( $webp ) {
+					$ops .= '/format/webp';
+				}
+				$ops  .= "/q/{$quality}";
+				$join  = '' === $query_part ? '?' : '&';
+				$built = $base_part . $query_part . $join . $ops . $frag_part;
+			}
+			break;
+
+		case 'custom':
+			$template = trim( (string) neon_get_option( 'thumb_cdn_custom_rule' ) );
+			if ( '' !== $template && str_contains( $template, '{url}' ) ) {
+				$candidate = strtr(
+					$template,
+					array(
+						'{url}' => $no_frag,
+						'{w}'   => (string) $width,
+						'{h}'   => (string) max( 0, $height ),
+						'{q}'   => (string) $quality,
+					)
+				) . $frag_part;
+				if ( 1 === preg_match( '#^(https?://|//)#i', $candidate ) ) {
+					$built = $candidate;
+				}
+			}
+			break;
+	}
+
+	/**
+	 * Filter the CDN-transformed thumbnail image URL.
+	 *
+	 * @param string $built    Rewritten URL (or original when skipped).
+	 * @param string $url      Original image URL.
+	 * @param int    $width    Target width in pixels.
+	 * @param int    $height   Target height in pixels (0 for width-only).
+	 * @param bool   $crop     Whether exact box fill/crop was requested.
+	 * @param string $provider Active CDN provider slug.
+	 */
+	return (string) apply_filters( 'neon_cdn_image_url', $built, $url, $width, $height, $crop, $provider );
+}
+
+/**
  * Return escaped decorative <img> HTML for list views (featured image, with optional
- * fallback to the first image in post content controlled by Customizer).
+ * fallback to the first image in post content controlled by Customizer, plus CDN resizing).
  */
 function neon_get_list_thumbnail_html( string $size = 'neon-entry-thumb', string $loading = 'lazy', ?int $post_id = null ): string {
 	if ( ! (bool) neon_get_option( 'show_thumbs' ) ) {
@@ -439,13 +639,50 @@ function neon_get_list_thumbnail_html( string $size = 'neon-entry-thumb', string
 		return '';
 	}
 
+	$spec      = neon_get_cdn_thumb_spec( $size );
 	$img_attrs = array(
-		'loading' => $loading,
-		'alt'     => '',
+		'loading'  => $loading,
+		'decoding' => 'async',
+		'alt'      => '',
 	);
+	if ( 'eager' === $loading ) {
+		$img_attrs['fetchpriority'] = 'high';
+	}
+
+	$render_cdn_img = static function ( string $raw_url ) use ( $spec, $loading ): string {
+		$src_1x = neon_build_cdn_image_url( $raw_url, $spec['width'], $spec['height'], $spec['crop'] );
+		if ( $src_1x === $raw_url ) {
+			return '';
+		}
+		$safe_1x = esc_url( $src_1x );
+		if ( '' === $safe_1x ) {
+			return '';
+		}
+		$src_2x      = neon_build_cdn_image_url( $raw_url, $spec['width'] * 2, $spec['height'] * 2, $spec['crop'] );
+		$safe_2x     = $src_2x !== $src_1x ? esc_url( $src_2x ) : '';
+		$srcset_attr = '' !== $safe_2x ? sprintf( ' srcset="%s 1x, %s 2x"', $safe_1x, $safe_2x ) : '';
+		$prio_attr   = 'eager' === $loading ? ' fetchpriority="high"' : '';
+
+		return sprintf(
+			'<img src="%s"%s width="%d" height="%d" alt="" loading="%s"%s decoding="async">',
+			$safe_1x,
+			$srcset_attr,
+			$spec['width'],
+			$spec['height'],
+			esc_attr( $loading ),
+			$prio_attr
+		);
+	};
 
 	if ( has_post_thumbnail( $post_obj ) ) {
-		return get_the_post_thumbnail( $post_obj, $size, $img_attrs );
+		$thumb_url = (string) get_the_post_thumbnail_url( $post_obj, 'full' );
+		if ( '' !== $thumb_url ) {
+			$cdn_html = $render_cdn_img( $thumb_url );
+			if ( '' !== $cdn_html ) {
+				return $cdn_html;
+			}
+		}
+		return get_the_post_thumbnail( $post_obj, $spec['wp_size'], $img_attrs );
 	}
 
 	if ( ! (bool) neon_get_option( 'fallback_first_image' ) ) {
@@ -454,19 +691,32 @@ function neon_get_list_thumbnail_html( string $size = 'neon-entry-thumb', string
 
 	$first = neon_get_first_content_image( $post_obj->post_content );
 	if ( $first['attachment_id'] > 0 && wp_attachment_is_image( $first['attachment_id'] ) ) {
-		$html = wp_get_attachment_image( $first['attachment_id'], $size, false, $img_attrs );
+		$att_url = (string) wp_get_attachment_image_url( $first['attachment_id'], 'full' );
+		if ( '' !== $att_url ) {
+			$cdn_html = $render_cdn_img( $att_url );
+			if ( '' !== $cdn_html ) {
+				return $cdn_html;
+			}
+		}
+		$html = wp_get_attachment_image( $first['attachment_id'], $spec['wp_size'], false, $img_attrs );
 		if ( '' !== $html ) {
 			return $html;
 		}
 	}
 
 	if ( '' !== $first['url'] ) {
+		$cdn_html = $render_cdn_img( $first['url'] );
+		if ( '' !== $cdn_html ) {
+			return $cdn_html;
+		}
 		$safe_url = esc_url( $first['url'] );
 		if ( '' !== $safe_url ) {
+			$priority_attr = 'eager' === $loading ? ' fetchpriority="high"' : '';
 			return sprintf(
-				'<img src="%s" alt="" loading="%s" decoding="async">',
+				'<img src="%s" alt="" loading="%s"%s decoding="async">',
 				$safe_url,
-				esc_attr( $loading )
+				esc_attr( $loading ),
+				$priority_attr
 			);
 		}
 	}

@@ -29,7 +29,16 @@ while ( have_posts() ) :
 			<header class="about-hero<?php echo $neon_has_portrait ? ' has-portrait' : ''; ?>">
 				<?php if ( $neon_has_portrait ) : ?>
 					<figure class="about-portrait">
-						<?php the_post_thumbnail( 'medium_large', array( 'loading' => 'eager' ) ); ?>
+						<?php
+						the_post_thumbnail(
+							'medium_large',
+							array(
+								'loading'       => 'eager',
+								'fetchpriority' => 'high',
+								'decoding'      => 'async',
+							)
+						);
+						?>
 						<?php if ( is_string( $neon_caption ) && '' !== trim( $neon_caption ) ) : ?>
 							<figcaption><?php echo esc_html( $neon_caption ); ?></figcaption>
 						<?php endif; ?>

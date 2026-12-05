@@ -47,7 +47,7 @@ $neon_original_post = $post;
 			++$neon_seq;
 			$neon_rel_cat   = neon_get_primary_category();
 			$neon_rel_min   = neon_reading_time();
-			$neon_rel_thumb = neon_get_list_thumbnail_html( 'neon-entry-thumb', 'lazy' );
+			$neon_rel_thumb = neon_get_list_thumbnail_html( 'neon-related-thumb', 'lazy' );
 			$neon_has_thumb = '' !== $neon_rel_thumb;
 			?>
 			<li class="related-item">

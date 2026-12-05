@@ -36,7 +36,15 @@ while ( have_posts() ) :
 	// Process the cover first so WordPress sees images in their display order.
 	$neon_has_thumbnail = has_post_thumbnail();
 	$neon_thumb_caption = $neon_has_thumbnail ? wp_get_attachment_caption( (int) get_post_thumbnail_id() ) : '';
-	$neon_thumb_html    = $neon_has_thumbnail ? get_the_post_thumbnail( null, 'neon-lead-plate', array( 'loading' => 'eager' ) ) : '';
+	$neon_thumb_html    = $neon_has_thumbnail ? get_the_post_thumbnail(
+		null,
+		'neon-lead-plate',
+		array(
+			'loading'       => 'eager',
+			'fetchpriority' => 'high',
+			'decoding'      => 'async',
+		)
+	) : '';
 
 	$neon_toc = null;
 	if ( is_singular( 'post' ) && ! $neon_is_status && neon_get_option( 'show_toc' ) && ! post_password_required() ) {

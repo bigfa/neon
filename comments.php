@@ -86,13 +86,15 @@ $neon_next_arrow    = is_rtl() ? '←' : '→';
 		add_action( 'comment_form_before_fields', $neon_open_row );
 		add_action( 'comment_form_after_fields', $neon_close_row );
 
+		$neon_reply_tag = have_comments() ? 'h3' : 'h2';
+
 		comment_form(
 			array(
 				'title_reply'          => __( 'Leave a response', 'neon' ),
 				/* translators: %s: author name being replied to */
 				'title_reply_to'       => __( 'Reply to %s', 'neon' ),
-				'title_reply_before'   => '<h3 id="reply-title" class="comment-reply-title">',
-				'title_reply_after'    => '</h3>',
+				'title_reply_before'   => '<' . $neon_reply_tag . ' id="reply-title" class="comment-reply-title">',
+				'title_reply_after'    => '</' . $neon_reply_tag . '>',
 				'cancel_reply_link'    => __( 'Cancel reply', 'neon' ),
 				'label_submit'         => __( 'Post response', 'neon' ),
 				'comment_notes_before' => '<p class="comment-notes">' . esc_html__( 'Your email address will not be published. Required fields are marked *.', 'neon' ) . '</p>',
