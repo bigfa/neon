@@ -1,0 +1,64 @@
+/**
+ * Neon — Block Editor Stylesheet
+ * Echoes the front-end Japanese book-page paper, clean sans-serif typography and calm rules.
+ */
+
+body {
+	background-color: #f7f5f0;
+	color: #22211e;
+	font-family: "Open Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", STHeiti, "WenQuanYi Micro Hei", Helvetica, Arial, sans-serif;
+	font-size: 15.5px;
+	line-height: 1.92;
+	letter-spacing: 0.015em;
+}
+
+.editor-styles-wrapper .wp-block {
+	max-width: 650px;
+}
+
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+	max-width: 820px;
+}
+
+.editor-styles-wrapper .editor-post-title__input,
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3 {
+	font-family: "Open Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", STHeiti, "WenQuanYi Micro Hei", Helvetica, Arial, sans-serif;
+	font-weight: 500;
+	line-height: 1.44;
+	color: #22211e;
+}
+
+.editor-styles-wrapper h2 {
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid #e8e4dc;
+}
+
+.editor-styles-wrapper blockquote,
+.editor-styles-wrapper .wp-block-quote {
+	border-left: 1px solid #9e3b33;
+	padding-left: 1.35rem;
+	color: #45433e;
+}
+
+.editor-styles-wrapper pre,
+.editor-styles-wrapper .wp-block-code {
+	background-color: #efece5;
+	border: 1px solid #dcd8ce;
+	border-top-color: #45433e;
+	border-radius: 0;
+	padding: 1.15rem 1.3rem;
+}
+
+.editor-styles-wrapper a {
+	color: #22211e;
+	text-decoration: none;
+	border-bottom: 1px solid #dcd8ce;
+}
+
+.editor-styles-wrapper hr,
+.editor-styles-wrapper .wp-block-separator {
+	border: 0;
+	border-top: 1px solid #dcd8ce;
+}

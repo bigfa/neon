@@ -1,0 +1,9 @@
+<wpml-config>
+	<admin-texts>
+		<key name="theme_mods_Neon">
+			<key name="neon_vertical_mark" />
+			<key name="neon_home_intro" />
+			<key name="neon_footer_note" />
+		</key>
+	</admin-texts>
+</wpml-config>

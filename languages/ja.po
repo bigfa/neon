@@ -1,0 +1,800 @@
+# Copyright (C) 2026 Rich
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Neon 1.0.0\n"
+"Report-Msgid-Bugs-To: https://example.com/neon\n"
+"Last-Translator: Rich\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T02:27:17+00:00\n"
+"PO-Revision-Date: 2026-12-04 16:45+0800\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: neon\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Neon"
+msgstr "Neon"
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://example.com/neon"
+msgstr "https://example.com/neon"
+
+#. Description of the theme
+#: style.css
+msgid "A minimalist classic WordPress theme inspired by Japanese magazines and calm book-page layouts. Zero frontend frameworks, zero build tools, crafted for unhurried long-form essay reading with hairline rules, quiet numbering and paper tones."
+msgstr "日本の雑誌と書籍の余白に着想を得た、ミニマルな WordPress クラシックテーマ。フロントエンドフレームワークやビルドツールを一切使わず、細い罫線・控えめな番号・紙色のトーンで長文エッセイを穏やかに読ませます。"
+
+#. Author of the theme
+#: style.css
+msgid "Rich"
+msgstr "Rich"
+
+#: 404.php:34
+msgid "Not Found"
+msgstr "欠頁 / NOT FOUND"
+
+#: 404.php:37
+msgid "This page has not been printed, or has been removed"
+msgstr "このページはまだ綴じられていないか、取り下げられました"
+
+#: 404.php:40
+msgid "The address may have changed. Try searching below, or pick up from a recent essay."
+msgstr "URL が変更された可能性があります。サイト内検索をお試しいただくか、最近の文章からご覧ください。"
+
+#: 404.php:48
+#: template-parts/content-none.php:35
+msgid "Return home"
+msgstr "ホームへ戻る"
+
+#: 404.php:54
+msgid "Recent essays"
+msgstr "最近の文章"
+
+#: 404.php:55
+msgid "Recent"
+msgstr "最近の文章 / RECENT"
+
+#. translators: %s: formatted count of matching posts
+#: archive.php:43
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "全 %s 篇"
+
+#: archive.php:51
+msgid "Browse all archives"
+msgstr "すべてのアーカイブを見る"
+
+#: comments.php:23
+msgid "Comments"
+msgstr "コメント"
+
+#: comments.php:26
+msgid "Responses"
+msgstr "反響"
+
+#. translators: %s: formatted comment count
+#: comments.php:31
+#, php-format
+msgid "%s response"
+msgid_plural "%s responses"
+msgstr[0] "%s 件"
+
+#: comments.php:52
+msgid "Comments pagination"
+msgstr "コメントのページ送り"
+
+#: comments.php:53
+msgid "Older responses"
+msgstr "以前の反響"
+
+#: comments.php:54
+msgid "Newer responses"
+msgstr "新しい反響"
+
+#: comments.php:60
+msgid "Comments are closed for this essay."
+msgstr "この記事へのコメントは締め切っています。"
+
+#: comments.php:82
+msgid "Leave a response"
+msgstr "反響を残す"
+
+#. translators: %s: author name being replied to
+#: comments.php:84
+#, php-format
+msgid "Reply to %s"
+msgstr "%s へ返信"
+
+#: comments.php:87
+msgid "Cancel reply"
+msgstr "返信を取り消す"
+
+#: comments.php:88
+msgid "Post response"
+msgstr "送信する"
+
+#: comments.php:89
+msgid "Your email address will not be published. Required fields are marked *."
+msgstr "メールアドレスは公開されません。* 印は必須項目です。"
+
+#: comments.php:92
+msgid "Comment"
+msgstr "本文"
+
+#: comments.php:93
+msgid "Write your thoughts…"
+msgstr "感想やメモをどうぞ……"
+
+#: comments.php:98
+msgid "Name"
+msgstr "お名前"
+
+#: comments.php:105
+msgid "Email"
+msgstr "メールアドレス"
+
+#: comments.php:112
+msgid "Website (optional)"
+msgstr "ウェブサイト（任意）"
+
+#: footer.php:30
+msgid "Typeset with Neon"
+msgstr "Neon 組版"
+
+#: footer.php:55
+msgid "↑ Top"
+msgstr "↑ 先頭へ"
+
+#: functions.php:68
+msgid "Primary Navigation (Header)"
+msgstr "メインナビゲーション（ヘッダー）"
+
+#: functions.php:69
+msgid "Footer Navigation (Colophon)"
+msgstr "フッターナビゲーション（奥付）"
+
+#: functions.php:196
+#: functions.php:215
+#: inc/template-tags.php:177
+#: inc/template-tags.php:267
+msgctxt "excerpt truncation ellipsis"
+msgid "…"
+msgstr "……"
+
+#: functions.php:298
+msgid "Home"
+msgstr "ホーム"
+
+#: header.php:29
+msgid "Skip to content"
+msgstr "本文へスキップ"
+
+#: header.php:65
+msgid "Primary navigation"
+msgstr "メインナビゲーション"
+
+#: header.php:80
+msgid "Open site search"
+msgstr "サイト内検索を開く"
+
+#: header.php:80
+#: search.php:51
+msgid "Search"
+msgstr "検索"
+
+#: header.php:89
+msgid "Menu"
+msgstr "目次"
+
+#: header.php:90
+msgid "Close"
+msgstr "閉じる"
+
+#: header.php:93
+msgid "Mobile navigation"
+msgstr "モバイルナビゲーション"
+
+#: inc/customizer.php:50
+#: inc/customizer.php:239
+msgid "Essay Notes"
+msgstr "随筆ノート"
+
+#: inc/customizer.php:64
+msgid "Washi Cream (Default)"
+msgstr "和紙生成り（Washi・既定）"
+
+#: inc/customizer.php:76
+msgid "Shiro White"
+msgstr "素白（Shiro）"
+
+#: inc/customizer.php:88
+msgid "Asagi Mist"
+msgstr "浅葱灰（Asagi）"
+
+#: inc/customizer.php:112
+msgid "Standard Sans (Open Sans / PingFang · Default)"
+msgstr "標準ゴシック（Open Sans / 既定）"
+
+#: inc/customizer.php:118
+msgid "Standard Sans + Monospace Dates & Index"
+msgstr "標準ゴシック + 等幅の日付・番号"
+
+#: inc/customizer.php:156
+msgid "Neon Editorial Settings"
+msgstr "Neon 誌面・組版設定"
+
+#: inc/customizer.php:157
+msgid "Adjust paper tone, accent colour, typography, homepage layout and footer colophon."
+msgstr "紙色、差し色、書体、トップページの構成、奥付フッターを設定します。"
+
+#: inc/customizer.php:166
+msgid "Paper & Typography"
+msgstr "紙色と書体"
+
+#: inc/customizer.php:187
+msgid "Paper Tone"
+msgstr "紙色"
+
+#: inc/customizer.php:206
+msgid "Accent Colour (Seal / Rules / Links)"
+msgstr "差し色（朱印 / 罫線 / リンク）"
+
+#: inc/customizer.php:207
+msgid "Suggestions: Vermilion #9e3b33, Indigo #2b4c6f, Moss #465c47, Umber #6b4f3b."
+msgstr "推奨：朱墨 #9e3b33、群青 #2b4c6f、苔色 #465c47、焦茶 #6b4f3b。"
+
+#: inc/customizer.php:228
+msgid "Font Pairing"
+msgstr "書体の組み合わせ"
+
+#: inc/customizer.php:229
+msgid "Uses local web sans-serif stacks with zero external font CDN calls."
+msgstr "外部フォント CDN を読み込まず、ローカルのサンセリフ体を使用します。"
+
+#: inc/customizer.php:246
+msgid "Vertical Margin Mark (Leave empty to hide)"
+msgstr "余白の縦書き銘（空欄で非表示）"
+
+#: inc/customizer.php:247
+msgid "Subtle vertical publication text along the outer page margin on wide screens."
+msgstr "ワイド画面の右余白に淡く表示される縦書きの文字です（例：随筆ノート）。"
+
+#: inc/customizer.php:257
+msgid "Homepage & Reading Layout"
+msgstr "トップと記事レイアウト"
+
+#: inc/customizer.php:273
+msgid "Homepage List Style"
+msgstr "トップの記事一覧形式"
+
+#: inc/customizer.php:277
+msgid "Editorial Stream (dates, issue numbers, excerpts & optional thumbnails)"
+msgstr "エッセイ一覧（日付・番号・抜粋・任意のサムネイル）"
+
+#: inc/customizer.php:278
+msgid "Pure Index Table (single-line catalogue grouped by year)"
+msgstr "索引テーブル（年別の1行目録）"
+
+#: inc/customizer.php:293
+msgid "Homepage Opening Note (Optional)"
+msgstr "巻頭のことば（任意）"
+
+#: inc/customizer.php:294
+msgid "A brief one- or two-sentence note displayed at the top of page 1."
+msgstr "トップ1ページ目の冒頭に表示される1〜2文の短い案内です。"
+
+#: inc/customizer.php:301
+msgid "Feature the first post as an opening spread in Editorial Stream mode"
+msgstr "エッセイ一覧で先頭記事を巻頭記事として大きく表示する"
+
+#: inc/customizer.php:302
+msgid "Show post excerpts in Editorial Stream"
+msgstr "エッセイ一覧に抜粋を表示する"
+
+#: inc/customizer.php:303
+msgid "Show compact featured images in Editorial Stream"
+msgstr "エッセイ一覧にアイキャッチ画像を表示する"
+
+#: inc/customizer.php:304
+msgid "Use the first post image when no featured image is set"
+msgstr "アイキャッチ未設定時は本文の最初の画像をサムネイルに使う"
+
+#: inc/customizer.php:305
+msgid "Show sequential issue numbers (e.g. No. 012)"
+msgstr "通し番号（No. 012 など）を表示する"
+
+#: inc/customizer.php:306
+msgid "Generate Table of Contents (TOC) automatically on single posts"
+msgstr "記事ページで目次（TOC）を自動生成する"
+
+#: inc/customizer.php:332
+msgid "Footer Colophon"
+msgstr "奥付（フッター）"
+
+#: inc/customizer.php:348
+msgid "Colophon Note / Licence / Imprint"
+msgstr "奥付の注記・ライセンス"
+
+#: inc/customizer.php:349
+msgid "Supports basic HTML links (e.g. Creative Commons licence or imprint)."
+msgstr "基本的な HTML リンク（CC ライセンスなど）が使えます。"
+
+#: inc/customizer.php:365
+msgid "Show RSS feed link in footer"
+msgstr "フッターに RSS リンクを表示する"
+
+#. translators: %s: formatted word/character count
+#: inc/template-tags.php:71
+#: template-parts/content-index-row.php:29
+#, php-format
+msgid "%s word"
+msgid_plural "%s words"
+msgstr[0] "%s 文字"
+
+#. translators: %d: estimated reading minutes
+#: inc/template-tags.php:77
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "約 %d 分"
+
+#. translators: 1: word count label, 2: reading time label
+#: inc/template-tags.php:83
+#, php-format
+msgid "%1$s · %2$s"
+msgstr "%1$s · %2$s"
+
+#: inc/template-tags.php:97
+msgctxt "Compact number grouping: translate as \"myriad\" for 10,000-based CJK locales or keep \"thousand\"."
+msgid "thousand"
+msgstr "myriad"
+
+#. translators: %s: total words divided by 10,000 with one decimal place
+#: inc/template-tags.php:106
+#, php-format
+msgctxt "compact word total in ten-thousands"
+msgid "%s×10k"
+msgstr "%s 万"
+
+#. translators: %s: total words divided by 1,000 with one decimal place
+#: inc/template-tags.php:113
+#, php-format
+msgctxt "compact word total in thousands"
+msgid "%sk"
+msgstr "%sk"
+
+#: inc/template-tags.php:273
+#: single.php:46
+#: single.php:49
+#: template-parts/content-index-row.php:22
+#: template-parts/content-status.php:43
+#: template-parts/content-status.php:48
+msgctxt "post format label"
+msgid "Status"
+msgstr "短記"
+
+#: inc/template-tags.php:274
+#: inc/template-tags.php:696
+#: single.php:34
+msgctxt "comment date and time format"
+msgid "Y.m.d H:i"
+msgstr "Y.m.d H:i"
+
+#. translators: %03d: zero-padded chronological issue number
+#: inc/template-tags.php:345
+#, php-format
+msgctxt "post serial number"
+msgid "No. %03d"
+msgstr "No. %03d"
+
+#: inc/template-tags.php:612
+msgctxt "previous page"
+msgid "Previous"
+msgstr "前のページ"
+
+#: inc/template-tags.php:613
+msgctxt "next page"
+msgid "Next"
+msgstr "次のページ"
+
+#: inc/template-tags.php:621
+msgid "Posts pagination"
+msgstr "記事のページ送り"
+
+#: inc/template-tags.php:640
+msgctxt "post format archive eyebrow"
+msgid "Status"
+msgstr "短記 / STATUS"
+
+#: inc/template-tags.php:643
+msgid "Category"
+msgstr "カテゴリー / CATEGORY"
+
+#: inc/template-tags.php:646
+msgid "Tag"
+msgstr "タグ / TAG"
+
+#: inc/template-tags.php:649
+#: inc/template-tags.php:690
+#: page-templates/template-about.php:58
+msgid "Author"
+msgstr "著者"
+
+#: inc/template-tags.php:652
+#: page-templates/template-archives.php:141
+msgid "Year"
+msgstr "年"
+
+#: inc/template-tags.php:655
+msgid "Month"
+msgstr "月別 / MONTH"
+
+#: inc/template-tags.php:658
+msgid "Day"
+msgstr "日別 / DAY"
+
+#: inc/template-tags.php:661
+msgid "Archive"
+msgstr "アーカイブ / ARCHIVE"
+
+#: inc/template-tags.php:707
+msgid "Reply"
+msgstr "返信"
+
+#: inc/template-tags.php:714
+#: single.php:119
+msgid "Edit"
+msgstr "編集"
+
+#: inc/template-tags.php:724
+msgid "Your comment is awaiting moderation and will appear once approved."
+msgstr "コメントは承認待ちです。確認後に表示されます。"
+
+#: inc/toc.php:220
+#: inc/toc.php:234
+msgid "Contents"
+msgstr "目次"
+
+#. translators: %d: number of section headings
+#: inc/toc.php:224
+#, php-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "全 %d 節"
+
+#: inc/toc.php:228
+#: inc/toc.php:242
+msgid "Table of contents"
+msgstr "記事の目次"
+
+#: inc/toc.php:235
+msgctxt "subtle uppercase decorative label on desktop TOC rail"
+msgid "CONTENTS"
+msgstr "CONTENTS"
+
+#: index.php:31
+msgid "Index"
+msgstr "総目録 / INDEX"
+
+#. translators: 1: formatted post count, 2: earliest publication year
+#: index.php:40
+#, php-format
+msgid "%1$s essay · since %2$d"
+msgid_plural "%1$s essays · since %2$d"
+msgstr[0] "収録 %1$s 篇 · %2$d 年より"
+
+#. translators: %02d: zero-padded current page number
+#: index.php:57
+#, php-format
+msgid "Essays · Page %02d"
+msgstr "随筆 · 第 %02d 頁"
+
+#. Template Name of the theme
+#: page-templates/template-about.php:42
+msgid "About"
+msgstr "このサイトについて"
+
+#: page-templates/template-about.php:54
+msgctxt "publication name label"
+msgid "Title"
+msgstr "誌名"
+
+#: page-templates/template-about.php:63
+msgid "Since"
+msgstr "創刊"
+
+#. translators: 1: first publication year, 2: formatted total post count
+#: page-templates/template-about.php:68
+#, php-format
+msgid "%1$d · %2$s essay"
+msgid_plural "%1$d · %2$s essays"
+msgstr[0] "%1$d 年 · %2$s 篇収録"
+
+#: page-templates/template-about.php:76
+msgid "Feed"
+msgstr "購読"
+
+#: page-templates/template-about.php:82
+msgid "What I’m doing now"
+msgstr "最近の近況"
+
+#. Template Name of the theme
+#: page-templates/template-archives.php:74
+msgid "Archives"
+msgstr "アーカイブ"
+
+#: page-templates/template-archives.php:85
+msgid "Site statistics"
+msgstr "サイト統計"
+
+#: page-templates/template-archives.php:88
+msgid "Essays"
+msgstr "記事数"
+
+#: page-templates/template-archives.php:92
+msgid "Total words"
+msgstr "累計文字数"
+
+#: page-templates/template-archives.php:96
+#: page-templates/template-archives.php:108
+msgid "Categories"
+msgstr "カテゴリー"
+
+#: page-templates/template-archives.php:100
+msgid "Span"
+msgstr "記録期間"
+
+#: page-templates/template-archives.php:105
+msgid "Category and tag index"
+msgstr "カテゴリー・タグ一覧"
+
+#: page-templates/template-archives.php:123
+#: single.php:188
+msgid "Tags"
+msgstr "タグ"
+
+#: page-templates/template-archives.php:140
+msgid "Jump to year"
+msgstr "年へ移動"
+
+#. translators: %d: post count in this year
+#: page-templates/template-archives.php:163
+#: template-parts/loop-index.php:35
+#, php-format
+msgid "%d essay"
+msgid_plural "%d essays"
+msgstr[0] "%02d 篇"
+
+#. Template Name of the theme
+#: page-templates/template-links.php:40
+msgid "Links"
+msgstr "リンク集"
+
+#: page-templates/template-links.php:128
+msgid "Add headings and ordinary unordered lists in the page editor (each item written as “Site Link — short note”) to render a clean two-column directory with no extra plugins."
+msgstr "固定ページエディターで見出しと通常の箇条書き（各行を「サイトリンク — 一言メモ」形式）を書くだけで、プラグイン不要の2段組リンク目録として組版されます。"
+
+#. Template Name of the theme
+#: page-templates/template-now.php:44
+msgid "Now"
+msgstr "近況"
+
+#: page-templates/template-now.php:25
+msgid "Updated today"
+msgstr "本日更新"
+
+#. translators: %d: number of days since last update
+#: page-templates/template-now.php:28
+#, php-format
+msgid "Updated %d day ago"
+msgid_plural "Updated %d days ago"
+msgstr[0] "%d 日前に更新"
+
+#. translators: %d: approximate number of months since last update
+#: page-templates/template-now.php:32
+#, php-format
+msgid "Updated about %d month ago"
+msgid_plural "Updated about %d months ago"
+msgstr[0] "約 %d か月前に更新"
+
+#. translators: %d: number of years since last update
+#: page-templates/template-now.php:36
+#, php-format
+msgid "Updated over %d year ago"
+msgid_plural "Updated over %d years ago"
+msgstr[0] "%d 年以上前に更新"
+
+#. translators: %s: formatted last modified date
+#: page-templates/template-now.php:61
+#, php-format
+msgid "Last updated %s"
+msgstr "最終更新 %s"
+
+#: page-templates/template-now.php:62
+#: single.php:33
+#: template-parts/content-entry.php:32
+#: template-parts/content-lead.php:33
+#: template-parts/content-status.php:36
+msgctxt "post date format"
+msgid "Y.m.d"
+msgstr "Y.m.d"
+
+#. translators: %s: URL to nownownow.com explanation page
+#: page-templates/template-now.php:83
+#, php-format
+msgid "This is a <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">/now</a> page: unlike a static “About” page, it captures only what currently holds my focus, revised casually as seasons change."
+msgstr "これは <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">/now</a> ページです。固定のプロフィールとは異なり、いまこの季節に取り組んでいることだけを綴り、折に触れて書き換えています。"
+
+#: page.php:24
+msgid "Page"
+msgstr "ページ / PAGE"
+
+#: page.php:37
+msgid "Edit page"
+msgstr "このページを編集"
+
+#: page.php:62
+msgid "Page pagination"
+msgstr "ページの分割送り"
+
+#: page.php:62
+#: single.php:159
+msgid "Pages:"
+msgstr "頁："
+
+#. translators: %s: search query
+#: search.php:59
+#, php-format
+msgid "Results for “%s”"
+msgstr "「%s」の検索結果"
+
+#: search.php:63
+msgid "Site Search"
+msgstr "サイト内検索"
+
+#. translators: %s: formatted count of search matches
+#: search.php:73
+#, php-format
+msgid "%s result found"
+msgid_plural "%s results found"
+msgstr[0] "%s 件見つかりました"
+
+#: searchform.php:19
+msgctxt "compact search input prefix label"
+msgid "Find"
+msgstr "検"
+
+#: searchform.php:20
+msgid "Search articles"
+msgstr "記事を検索"
+
+#: searchform.php:26
+msgid "Type keywords…"
+msgstr "キーワードを入力……"
+
+#: searchform.php:35
+msgctxt "compact search submit button"
+msgid "Go"
+msgstr "探す"
+
+#: single.php:62
+msgid "Essay"
+msgstr "随筆 / ESSAY"
+
+#. translators: %s: formatted modified date
+#: single.php:95
+#, php-format
+msgid "Updated %s"
+msgstr "%s 改稿"
+
+#. translators: %s: formatted comment count
+#: single.php:111
+#: template-parts/content-entry.php:88
+#: template-parts/content-status.php:95
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "反響 %s 件"
+
+#: single.php:159
+msgid "Post pages"
+msgstr "記事のページ送り"
+
+#: single.php:170
+msgctxt "single-word end of article colophon mark"
+msgid "Fin"
+msgstr "了"
+
+#: single.php:199
+msgid "By"
+msgstr "著"
+
+#: single.php:210
+#: single.php:213
+msgid "Copy link"
+msgstr "リンクをコピー"
+
+#: single.php:211
+msgid "Link copied"
+msgstr "コピーしました"
+
+#: single.php:219
+msgid "Adjacent posts navigation"
+msgstr "前後の記事"
+
+#: single.php:224
+msgctxt "previous post"
+msgid "Previous"
+msgstr "前の記事"
+
+#: single.php:231
+msgid "First essay in archive"
+msgstr "最初の記事です"
+
+#: single.php:241
+msgctxt "next post"
+msgid "Next"
+msgstr "次の記事"
+
+#: single.php:246
+msgid "Latest essay"
+msgstr "最新の記事です"
+
+#: template-parts/content-entry.php:48
+#: template-parts/content-status.php:59
+msgid "Pinned"
+msgstr "固定"
+
+#: template-parts/content-index-row.php:37
+msgctxt "short month.day format in yearly index"
+msgid "m.d"
+msgstr "m.d"
+
+#: template-parts/content-lead.php:19
+msgid "Featured · Pinned"
+msgstr "特選 · 固定"
+
+#: template-parts/content-lead.php:19
+msgid "Latest"
+msgstr "巻頭 · 新着"
+
+#: template-parts/content-lead.php:52
+msgid "Read essay"
+msgstr "全文を読む"
+
+#: template-parts/content-none.php:19
+msgid "Empty"
+msgstr "空頁 / EMPTY"
+
+#: template-parts/content-none.php:23
+msgid "No matching entries found"
+msgstr "該当する記事が見つかりませんでした"
+
+#: template-parts/content-none.php:25
+msgid "Try a shorter keyword, or browse slowly from the homepage and archives."
+msgstr "別の短い言葉で検索するか、ホームやアーカイブからゆっくりお探しください。"
+
+#: template-parts/content-none.php:28
+msgid "Nothing written here yet"
+msgstr "まだ記事がありません"
+
+#: template-parts/content-none.php:30
+msgid "There are currently no published essays available to read."
+msgstr "現在公開されている文章はありません。"
+
+#: template-parts/content-status.php:80
+msgctxt "short time format for status notes"
+msgid "H:i"
+msgstr "H:i"
+
+#: template-parts/content-status.php:86
+msgid "Read more"
+msgstr "続きを読む"

@@ -1,0 +1,265 @@
+/**
+ * Neon — Right-to-Left (RTL) Overrides
+ * Loaded automatically via functions.php when is_rtl() is true.
+ */
+
+.skip-link {
+	left: auto;
+	right: 1rem;
+}
+
+@media (min-width: 1280px) {
+	.neon-vertical-mark {
+		right: auto;
+		left: clamp(1rem, 2.2vw, 2.25rem);
+	}
+}
+
+.neon-inline-link:hover .arrow {
+	transform: translateX(-3px);
+}
+
+.site-tagline {
+	padding-left: 0;
+	padding-right: 1.15rem;
+	border-left: 0;
+	border-right: 1px solid var(--neon-rule);
+}
+
+.site-nav-list .sub-menu {
+	left: auto;
+	right: -0.75rem;
+}
+
+.site-search-details > summary {
+	padding-left: 0;
+	padding-right: 1.4rem;
+	border-left: 0;
+	border-right: 1px solid var(--neon-rule);
+}
+
+.site-search-details .site-search-panel {
+	right: auto;
+	left: 0;
+}
+
+@media (max-width: 820px) {
+	.site-mobile-drawer .site-nav-list .sub-menu {
+		padding: 0 1rem 0 0;
+	}
+}
+
+.home-edition-meta {
+	margin-left: 0;
+	margin-right: auto;
+}
+
+@media (max-width: 720px) {
+	.index-row-meta {
+		padding-left: 0;
+		padding-right: 4.15rem;
+	}
+}
+
+.entry-status-body {
+	padding-left: 0;
+	padding-right: 1.15rem;
+	border-left: 0;
+	border-right: 1px solid var(--neon-rule);
+}
+
+.entry-row--status:hover .entry-status-body,
+.entry-row--status:focus-within .entry-status-body {
+	border-right-color: var(--neon-accent);
+}
+
+.neon-prose--status {
+	padding-left: 0;
+	padding-right: 1.35rem;
+	border-left: 0;
+	border-right: 1px solid var(--neon-accent);
+}
+
+.single-deck {
+	padding-left: 0;
+	padding-right: 1.15rem;
+	border-left: 0;
+	border-right: 1px solid var(--neon-accent);
+}
+
+.single-plate figcaption,
+.neon-prose figcaption,
+.neon-prose .wp-caption-text {
+	padding-left: 0;
+	padding-right: 0.75rem;
+	border-left: 0;
+	border-right: 1px solid var(--neon-rule);
+	text-align: right;
+}
+
+.neon-toc-sticky {
+	padding-left: 0;
+	padding-right: 1.25rem;
+	border-left: 0;
+	border-right: 1px solid var(--neon-rule-soft);
+}
+
+.neon-toc-item.is-level-3 {
+	padding-left: 0;
+	padding-right: 0.85rem;
+}
+
+.neon-toc-rail .neon-toc-link.is-active::before {
+	left: auto;
+	right: calc(-1.25rem - 1px);
+}
+
+.neon-toc-rail .is-level-3 .neon-toc-link.is-active::before {
+	left: auto;
+	right: calc(-2.1rem - 1px);
+}
+
+.neon-toc-summary::after {
+	margin-left: 0;
+	margin-right: 0.75rem;
+}
+
+.neon-prose p,
+.neon-prose thead th,
+.neon-prose tbody td,
+.neon-prose tbody th {
+	text-align: right;
+}
+
+.neon-prose thead th,
+.neon-prose tbody td,
+.neon-prose tbody th {
+	padding: 0.72rem 0 0.72rem 0.75rem;
+}
+
+.neon-prose h2::before {
+	left: auto;
+	right: 0;
+}
+
+.neon-prose ul,
+.neon-prose ol {
+	padding-left: 0;
+	padding-right: 1.5em;
+}
+
+.neon-prose blockquote,
+.neon-prose .wp-block-quote {
+	padding: 0.2rem 1.45rem 0.2rem 0;
+	border-left: 0;
+	border-right: 1px solid var(--neon-accent);
+}
+
+.single-tags a::before {
+	margin-right: 0;
+	margin-left: 0.15em;
+}
+
+.single-end-mark {
+	text-align: left;
+}
+
+.single-end-mark span {
+	margin-left: 0;
+	margin-right: 0.45em;
+}
+
+.post-spread-item--prev {
+	padding-right: 0;
+	padding-left: 1.75rem;
+	border-right: 0;
+	border-left: 1px solid var(--neon-rule-soft);
+}
+
+.post-spread-item--next {
+	padding-left: 0;
+	padding-right: 1.75rem;
+	text-align: left;
+}
+
+@media (max-width: 640px) {
+	.post-spread-item--prev {
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.post-spread-item--next {
+		padding-right: 0;
+		text-align: right;
+	}
+}
+
+.comment-list .children {
+	margin-left: 0;
+	margin-right: clamp(1rem, 2.8vw, 2rem);
+	padding-left: 0;
+	padding-right: clamp(1rem, 2.6vw, 1.65rem);
+	border-left: 0;
+	border-right: 1px solid var(--neon-rule);
+}
+
+@media (max-width: 560px) {
+	.comment-list .children .children {
+		margin-right: 0.5rem;
+		padding-right: 0.75rem;
+	}
+}
+
+.neon-comment-awaiting {
+	border-left: 0;
+	border-right: 1px solid var(--neon-accent);
+}
+
+.neon-comment-content blockquote {
+	padding-left: 0;
+	padding-right: 1rem;
+	border-left: 0;
+	border-right: 1px solid var(--neon-rule);
+}
+
+.comment-form .required {
+	margin-left: 0;
+	margin-right: 0.15em;
+}
+
+.archive-stat-cell {
+	padding: 1.25rem 1.25rem 1.25rem 1rem;
+	border-right: 0;
+	border-left: 1px solid var(--neon-rule-soft);
+}
+
+.archive-stat-cell:first-child {
+	padding-right: 0;
+}
+
+.archive-stat-cell:last-child {
+	border-left: 0;
+}
+
+.archive-tax-count {
+	margin-left: 0;
+	margin-right: 0.2em;
+}
+
+.neon-links-prose > ul {
+	padding-right: 0;
+}
+
+.footer-back-top {
+	padding-left: 0;
+	padding-right: 1.25rem;
+	border-left: 0;
+	border-right: 1px solid var(--neon-rule);
+}
+
+@media (max-width: 640px) {
+	.footer-back-top {
+		padding-right: 0;
+		border-right: 0;
+	}
+}
