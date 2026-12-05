@@ -4,8 +4,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Neon 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/Neon\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: Rich\n"
+"Language-Team: Chinese (Traditional)\n"
+"Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -677,6 +678,7 @@ msgstr "分類與標籤索引"
 
 #: page-templates/template-archives.php:206
 #: page-templates/template-archives.php:348
+#: single.php:201
 msgid "Tags"
 msgstr "標籤"
 
@@ -855,25 +857,37 @@ msgctxt "single-word end of article colophon mark"
 msgid "Fin"
 msgstr "了"
 
-#: single.php:201
+#: single.php:214
+msgid "Link copied"
+msgstr "已複製連結"
+
+#: single.php:215
+msgid "Could not copy link"
+msgstr "無法複製連結"
+
+#: single.php:216
+msgid "Copy link"
+msgstr "複製本文連結"
+
+#: single.php:229
 msgid "Adjacent posts navigation"
 msgstr "上下篇導覽"
 
-#: single.php:206
+#: single.php:234
 msgctxt "previous post"
 msgid "Previous"
 msgstr "上一篇"
 
-#: single.php:213
+#: single.php:241
 msgid "First essay in archive"
 msgstr "已是最初一篇"
 
-#: single.php:223
+#: single.php:251
 msgctxt "next post"
 msgid "Next"
 msgstr "下一篇"
 
-#: single.php:228
+#: single.php:256
 msgid "Latest essay"
 msgstr "已是最新一篇"
 

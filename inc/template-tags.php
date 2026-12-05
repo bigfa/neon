@@ -487,11 +487,13 @@ function neon_get_related_posts( int $post_id, int $limit = 4 ): array {
 		return array();
 	}
 
-	$tag_ids = wp_get_post_tags( $post_id, array( 'fields' => 'ids' ) );
-	$tag_ids = is_array( $tag_ids ) ? array_values( array_map( 'intval', $tag_ids ) ) : array();
+	$tags       = get_the_terms( $post_id, 'post_tag' );
+	$categories = get_the_terms( $post_id, 'category' );
+	$tags       = is_array( $tags ) ? $tags : array();
+	$categories = is_array( $categories ) ? $categories : array();
 
-	$cat_ids = wp_get_post_categories( $post_id, array( 'fields' => 'ids' ) );
-	$cat_ids = is_array( $cat_ids ) ? array_values( array_map( 'intval', $cat_ids ) ) : array();
+	$tag_ids = wp_list_pluck( $tags, 'term_id' );
+	$cat_ids = wp_list_pluck( $categories, 'term_id' );
 
 	if ( empty( $tag_ids ) && empty( $cat_ids ) ) {
 		return array();
@@ -510,64 +512,54 @@ function neon_get_related_posts( int $post_id, int $limit = 4 ): array {
 	$picked_ids     = array( $post_id );
 
 	if ( ! empty( $tag_ids ) ) {
-		$tag_query = new WP_Query(
-			array(
-				'post_type'              => 'post',
-				'post_status'            => 'publish',
-				'posts_per_page'         => max( $limit * 3, 12 ),
-				'post__not_in'           => $picked_ids,
-				'tag__in'                => $tag_ids,
-				'tax_query'              => $exclude_status,
-				'orderby'                => 'date',
-				'order'                  => 'DESC',
-				'ignore_sticky_posts'    => true,
-				'no_found_rows'          => true,
-				'update_post_meta_cache' => $prime_meta,
-				'update_post_term_cache' => true,
-			)
+		global $wpdb;
+
+		// Score all matches before applying the query limit. The relationship table is indexed by post and taxonomy term.
+		$tag_taxonomy_ids = implode( ', ', array_map( 'intval', wp_list_pluck( $tags, 'term_taxonomy_id' ) ) );
+		$ranking          = array(
+			"(SELECT COUNT(*) FROM {$wpdb->term_relationships} AS neon_shared_tags
+			WHERE neon_shared_tags.object_id = {$wpdb->posts}.ID
+			AND neon_shared_tags.term_taxonomy_id IN ({$tag_taxonomy_ids})) DESC",
 		);
+		if ( ! empty( $cat_ids ) ) {
+			$cat_taxonomy_ids = implode( ', ', array_map( 'intval', wp_list_pluck( $categories, 'term_taxonomy_id' ) ) );
+			$ranking[]       = "(EXISTS (SELECT 1 FROM {$wpdb->term_relationships} AS neon_shared_categories
+				WHERE neon_shared_categories.object_id = {$wpdb->posts}.ID
+				AND neon_shared_categories.term_taxonomy_id IN ({$cat_taxonomy_ids}))) DESC";
+		}
+		$ranking[] = "{$wpdb->posts}.post_date_gmt DESC";
+		$ranking[] = "{$wpdb->posts}.ID DESC";
 
-		$candidates = array_values(
-			array_filter(
-				$tag_query->posts,
-				static fn( $item ): bool => $item instanceof WP_Post
-			)
-		);
+		$tag_query = new WP_Query();
+		$order_by  = static function ( string $orderby, WP_Query $query ) use ( $tag_query, $ranking ): string {
+			return $query === $tag_query ? implode( ', ', $ranking ) : $orderby;
+		};
 
-		if ( count( $candidates ) > 1 ) {
-			$scores = array();
-			foreach ( $candidates as $cand ) {
-				$c_tags = wp_get_post_tags( $cand->ID, array( 'fields' => 'ids' ) );
-				$c_tags = is_array( $c_tags ) ? array_map( 'intval', $c_tags ) : array();
-				$c_cats = ! empty( $cat_ids ) ? wp_get_post_categories( $cand->ID, array( 'fields' => 'ids' ) ) : array();
-				$c_cats = is_array( $c_cats ) ? array_map( 'intval', $c_cats ) : array();
-
-				$scores[ $cand->ID ] = array(
-					'tags' => count( array_intersect( $tag_ids, $c_tags ) ),
-					'cat'  => ! empty( array_intersect( $cat_ids, $c_cats ) ) ? 1 : 0,
-				);
-			}
-
-			usort(
-				$candidates,
-				static function ( WP_Post $a, WP_Post $b ) use ( $scores ): int {
-					$sa = $scores[ $a->ID ];
-					$sb = $scores[ $b->ID ];
-					if ( $sb['tags'] !== $sa['tags'] ) {
-						return $sb['tags'] <=> $sa['tags'];
-					}
-					if ( $sb['cat'] !== $sa['cat'] ) {
-						return $sb['cat'] <=> $sa['cat'];
-					}
-					$date_cmp = strcmp( $b->post_date_gmt, $a->post_date_gmt );
-					return 0 !== $date_cmp ? $date_cmp : ( $b->ID <=> $a->ID );
-				}
+		add_filter( 'posts_orderby', $order_by, 10, 2 );
+		try {
+			$tag_query->query(
+				array(
+					'post_type'              => 'post',
+					'post_status'            => 'publish',
+					'posts_per_page'         => $limit,
+					'post__not_in'           => $picked_ids,
+					'tag__in'                => $tag_ids,
+					'tax_query'              => $exclude_status,
+					'ignore_sticky_posts'    => true,
+					'no_found_rows'          => true,
+					'update_post_meta_cache' => $prime_meta,
+					'update_post_term_cache' => true,
+				)
 			);
+		} finally {
+			remove_filter( 'posts_orderby', $order_by, 10 );
 		}
 
-		foreach ( array_slice( $candidates, 0, $limit ) as $cand ) {
-			$results[]    = $cand;
-			$picked_ids[] = $cand->ID;
+		foreach ( $tag_query->posts as $candidate ) {
+			if ( $candidate instanceof WP_Post ) {
+				$results[]    = $candidate;
+				$picked_ids[] = $candidate->ID;
+			}
 		}
 	}
 
@@ -581,8 +573,7 @@ function neon_get_related_posts( int $post_id, int $limit = 4 ): array {
 				'post__not_in'           => $picked_ids,
 				'category__in'           => $cat_ids,
 				'tax_query'              => $exclude_status,
-				'orderby'                => 'date',
-				'order'                  => 'DESC',
+				'orderby'                => array( 'date' => 'DESC', 'ID' => 'DESC' ),
 				'ignore_sticky_posts'    => true,
 				'no_found_rows'          => true,
 				'update_post_meta_cache' => $prime_meta,

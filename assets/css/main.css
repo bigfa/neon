@@ -347,7 +347,7 @@ p {
 }
 
 .site-title {
-	flex-shrink: 0;
+	min-width: 0;
 	margin: 0;
 	font-family: var(--neon-font-display);
 	font-size: clamp(1.15rem, 1.06rem + 0.38vw, 1.32rem);
@@ -402,7 +402,7 @@ p {
 	align-items: baseline;
 	justify-content: flex-end;
 	gap: clamp(1.15rem, 2vw, 1.85rem);
-	min-width: 0;
+	min-width: 11rem;
 }
 
 .site-nav {
@@ -414,7 +414,6 @@ p {
 	column-gap: clamp(1rem, 1.8vw, 1.75rem);
 }
 
-.neon-js .site-nav:not(.is-priority-ready),
 .site-nav.is-measuring {
 	overflow: hidden;
 }
@@ -429,18 +428,17 @@ p {
 	gap: 0.65rem clamp(1rem, 1.8vw, 1.75rem);
 }
 
-.neon-js .site-nav:not(.is-priority-ready) .site-nav-list,
 .site-nav.is-measuring .site-nav-list,
 .site-nav.is-priority-ready .site-nav-list {
 	flex-wrap: nowrap;
 	flex-shrink: 0;
 }
 
-.site-nav .site-nav-list > li {
+.site-nav:is(.is-measuring, .is-priority-ready) .site-nav-list > li {
 	flex-shrink: 0;
 }
 
-.site-nav .site-nav-list > li > a {
+.site-nav:is(.is-measuring, .is-priority-ready) .site-nav-list > li > a {
 	white-space: nowrap;
 }
 
@@ -728,6 +726,7 @@ p {
 
 	.site-mobile-nav {
 		display: block;
+		flex-shrink: 0;
 	}
 
 	.site-mobile-nav > summary {
@@ -2039,6 +2038,65 @@ p {
 
 .single-after-wrap .single-column > :first-child {
 	margin-top: clamp(2.75rem, 5.5vw, 4rem);
+}
+
+/* Post tags and permalink */
+.single-colophon {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.5rem;
+	font-family: var(--neon-font-ui);
+	font-size: var(--neon-text-xs);
+	letter-spacing: 0.08em;
+	color: var(--neon-muted);
+}
+
+.single-tags,
+.single-share:not([hidden]) {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.85rem;
+}
+
+.single-tags a {
+	color: var(--neon-ink-soft);
+	overflow-wrap: anywhere;
+}
+
+.single-tags a::before {
+	content: "#";
+	color: var(--neon-muted);
+	margin-inline-end: 0.15em;
+}
+
+.single-share {
+	margin-inline-start: auto;
+}
+
+.neon-copy-link {
+	background: none;
+	border: 0;
+	border-bottom: 1px dotted var(--neon-rule);
+	padding: 0 0 0.12rem;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	letter-spacing: inherit;
+}
+
+.single-tags a:hover,
+.neon-copy-link:hover {
+	color: var(--neon-accent);
+}
+
+.neon-copy-link:hover {
+	border-bottom-color: var(--neon-accent);
+}
+
+.single-colophon + .author-card {
+	margin-block-start: 1.5rem;
 }
 
 /* Author Colophon (著者略歴) */
@@ -4381,6 +4439,7 @@ p {
 	.archives-mobile-index,
 	.links-jump-bar,
 	.links-card-rss,
+	.single-share,
 	.author-card-links,
 	.post-spread-nav,
 	.related-essays,

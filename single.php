@@ -192,6 +192,34 @@ while ( have_posts() ) :
 			<div class="single-after-wrap">
 				<div class="single-column">
 					<?php
+					$neon_tags      = get_the_tags();
+					$neon_permalink = get_permalink();
+					?>
+					<footer class="single-colophon">
+						<?php if ( is_array( $neon_tags ) && $neon_tags ) : ?>
+							<div class="single-tags">
+								<span class="single-tags-label"><?php esc_html_e( 'Tags', 'neon' ); ?></span>
+								<?php foreach ( $neon_tags as $neon_tag ) : ?>
+									<a href="<?php echo esc_url( get_tag_link( $neon_tag ) ); ?>" rel="tag"><?php echo esc_html( $neon_tag->name ); ?></a>
+								<?php endforeach; ?>
+							</div>
+						<?php endif; ?>
+
+						<?php if ( $neon_permalink ) : ?>
+							<div class="single-share" hidden>
+								<button
+									type="button"
+									class="neon-copy-link"
+									data-url="<?php echo esc_url( $neon_permalink ); ?>"
+									data-copied="<?php esc_attr_e( 'Link copied', 'neon' ); ?>"
+									data-failed="<?php esc_attr_e( 'Could not copy link', 'neon' ); ?>"
+								><?php esc_html_e( 'Copy link', 'neon' ); ?></button>
+								<span class="neon-copy-status" role="status"></span>
+							</div>
+						<?php endif; ?>
+					</footer>
+
+					<?php
 					if ( is_singular( 'post' ) && ! $neon_is_status ) :
 						get_template_part( 'template-parts/author-card' );
 					endif;

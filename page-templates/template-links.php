@@ -38,7 +38,7 @@ while ( have_posts() ) :
 		if ( is_array( $neon_bookmarks ) && ! empty( $neon_bookmarks ) ) {
 			$neon_valid_bookmarks = array();
 			foreach ( $neon_bookmarks as $neon_bm ) {
-				$neon_bm_url = esc_url_raw( trim( (string) ( $neon_bm->link_url ?? '' ) ), array( 'http', 'https' ) );
+				$neon_bm_url = esc_url_raw( trim( (string) ( $neon_bm->link_url ?? '' ) ) );
 				if ( '' === $neon_bm_url ) {
 					continue;
 				}
@@ -77,7 +77,7 @@ while ( have_posts() ) :
 							array_filter(
 								$neon_group_items,
 								static function ( $item ): bool {
-									return '' !== esc_url_raw( trim( (string) ( $item->link_url ?? '' ) ), array( 'http', 'https' ) );
+									return '' !== esc_url_raw( trim( (string) ( $item->link_url ?? '' ) ) );
 								}
 							)
 						);
@@ -216,7 +216,7 @@ while ( have_posts() ) :
 								<ul class="links-directory">
 									<?php
 									foreach ( $neon_group['items'] as $neon_bm ) :
-										$neon_url       = esc_url( trim( (string) $neon_bm->link_url ), array( 'http', 'https' ) );
+										$neon_url       = esc_url( trim( (string) $neon_bm->link_url ) );
 										$neon_name      = trim( (string) $neon_bm->link_name );
 										$neon_desc      = trim( (string) ( $neon_bm->link_description ?? '' ) );
 										$neon_raw_host  = (string) wp_parse_url( $neon_url, PHP_URL_HOST );

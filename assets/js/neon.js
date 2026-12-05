@@ -132,9 +132,7 @@
 			return el.tagName === 'LI';
 		});
 
-		if (navItems.length <= 1) {
-			desktopNav.classList.add('is-priority-ready');
-		} else {
+		if (navItems.length > 0) {
 			var moreDetails = document.createElement('details');
 			moreDetails.className = 'site-nav-more';
 			moreDetails.hidden = true;
@@ -213,6 +211,7 @@
 					lastNavWidth = available;
 
 					var activeEl = desktopNav.contains(document.activeElement) ? document.activeElement : null;
+					var firstOverflowLink = activeEl === moreSummary ? moreList.querySelector('a[href]') : null;
 					var wasOpen = moreDetails.open;
 
 					desktopNav.classList.add('is-measuring');
@@ -221,7 +220,9 @@
 					moreDetails.hidden = true;
 
 					navItems.forEach(function (item) {
-						desktopList.appendChild(item);
+						if (item.parentNode !== desktopList) {
+							desktopList.appendChild(item);
+						}
 					});
 
 					var listGap = parseFloat(window.getComputedStyle(desktopList).columnGap) || 0;
@@ -266,13 +267,17 @@
 						moreDetails.open = wasOpen;
 					}
 
-					if (activeEl && document.activeElement !== activeEl) {
-						if (!moreList.contains(activeEl) || moreDetails.open) {
-							try {
-								activeEl.focus({ preventScroll: true });
-							} catch (err) {
-								activeEl.focus();
-							}
+					var focusTarget = activeEl;
+					if (activeEl === moreSummary && moreDetails.hidden) {
+						focusTarget = firstOverflowLink || desktopList.querySelector('a[href]');
+					} else if (activeEl && moreList.contains(activeEl) && !moreDetails.open) {
+						focusTarget = moreSummary;
+					}
+					if (focusTarget && document.activeElement !== focusTarget) {
+						try {
+							focusTarget.focus({ preventScroll: true });
+						} catch (err) {
+							focusTarget.focus();
 						}
 					}
 				} finally {
@@ -311,4 +316,54 @@
 			}
 		}
 	}
+
+	// 4. Copy the post permalink and announce the result.
+	document.querySelectorAll('.single-share').forEach(function (share) {
+		var button = share.querySelector('.neon-copy-link');
+		var status = share.querySelector('.neon-copy-status');
+		var url = button && button.getAttribute('data-url');
+		if (!url || !status) {
+			return;
+		}
+
+		var resetFeedback;
+		button.addEventListener('click', async function () {
+			var copied = false;
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				try {
+					await navigator.clipboard.writeText(url);
+					copied = true;
+				} catch (error) {
+					// Try the selection-based copy below.
+				}
+			}
+
+			if (!copied && typeof document.execCommand === 'function') {
+				var activeElement = document.activeElement;
+				var input = document.createElement('textarea');
+				input.value = url;
+				input.readOnly = true;
+				input.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+				document.body.appendChild(input);
+				try {
+					input.select();
+					copied = document.execCommand('copy');
+				} catch (error) {
+					copied = false;
+				} finally {
+					input.remove();
+					if (activeElement) {
+						activeElement.focus({ preventScroll: true });
+					}
+				}
+			}
+
+			status.textContent = button.getAttribute(copied ? 'data-copied' : 'data-failed');
+			window.clearTimeout(resetFeedback);
+			resetFeedback = window.setTimeout(function () {
+				status.textContent = '';
+			}, 2500);
+		});
+		share.hidden = false;
+	});
 })();
