@@ -146,9 +146,12 @@ function neon_trim_by_width( string $plain, int $max_width ): array {
 	// Avoid splitting an ASCII/Latin word or number right across the boundary.
 	$next_char = mb_substr( $plain, mb_strlen( $cut, 'UTF-8' ), 1, 'UTF-8' );
 	if ( preg_match( '/[A-Za-z0-9]$/', $cut ) && preg_match( '/^[A-Za-z0-9]/', $next_char ) ) {
-		$last_space = mb_strrpos( $cut, ' ', 0, 'UTF-8' );
-		if ( false !== $last_space && $last_space >= (int) floor( mb_strlen( $cut, 'UTF-8' ) * 0.6 ) ) {
-			$cut = mb_substr( $cut, 0, $last_space, 'UTF-8' );
+		$last_space = strrpos( $cut, ' ' );
+		if ( false !== $last_space ) {
+			$before_word = substr( $cut, 0, $last_space );
+			if ( mb_strlen( $before_word, 'UTF-8' ) >= (int) floor( mb_strlen( $cut, 'UTF-8' ) * 0.6 ) ) {
+				$cut = $before_word;
+			}
 		}
 	}
 
@@ -366,46 +369,42 @@ function neon_get_first_content_image( string $content ): array {
 	// Ignore literal <img> examples inside <pre> or <code> tags.
 	$clean = (string) preg_replace( '/<(pre|code)\b[^>]*>.*?<\/\1>/is', '', $content );
 
-	if ( preg_match_all( '/<img\b([^>]*)>/is', $clean, $img_matches ) ) {
-		foreach ( $img_matches[1] as $attrs ) {
-			$class = '';
-			if ( preg_match( '/\bclass\s*=\s*(["\'])(.*?)\1/is', $attrs, $cm ) ) {
-				$class = $cm[2];
-			}
-			if ( '' !== $class && 1 === preg_match( '/\b(wp-smiley|emoji)\b/i', $class ) ) {
-				continue;
-			}
-
-			$src = '';
-			foreach ( array( 'src', 'data-src', 'data-original' ) as $attr_name ) {
-				if ( preg_match( '/\b' . preg_quote( $attr_name, '/' ) . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'>]+))/i', $attrs, $sm ) ) {
-					$candidate = trim( html_entity_decode( $sm[1] !== '' ? $sm[1] : ( $sm[2] !== '' ? $sm[2] : ( $sm[3] ?? '' ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-					if ( '' !== $candidate && ! str_starts_with( strtolower( $candidate ), 'data:' ) ) {
-						$src = $candidate;
-						break;
-					}
-				}
-			}
-
-			if ( '' === $src || str_contains( $src, 's.w.org/images/core/emoji' ) ) {
-				continue;
-			}
-
-			// Allow only http(s), protocol-relative (//) or root-relative (/) URLs.
-			if ( 1 !== preg_match( '#^(https?://|//|/)#i', $src ) ) {
-				continue;
-			}
-
-			$attachment_id = 0;
-			if ( '' !== $class && preg_match( '/\bwp-image-(\d+)\b/i', $class, $idm ) ) {
-				$attachment_id = (int) $idm[1];
-			}
-
-			return array(
-				'attachment_id' => $attachment_id,
-				'url'           => $src,
-			);
+	$processor = new WP_HTML_Tag_Processor( $clean );
+	while ( $processor->next_tag( 'IMG' ) ) {
+		$class = $processor->get_attribute( 'class' );
+		$class = is_string( $class ) ? $class : '';
+		if ( 1 === preg_match( '/\b(wp-smiley|emoji)\b/i', $class ) ) {
+			continue;
 		}
+
+		$src = '';
+		foreach ( array( 'src', 'data-src', 'data-original' ) as $attr_name ) {
+			$value     = $processor->get_attribute( $attr_name );
+			$candidate = is_string( $value ) ? trim( $value ) : '';
+			if ( '' !== $candidate && ! str_starts_with( strtolower( $candidate ), 'data:' ) ) {
+				$src = $candidate;
+				break;
+			}
+		}
+
+		if ( '' === $src || str_contains( $src, 's.w.org/images/core/emoji' ) ) {
+			continue;
+		}
+
+		// Allow only http(s), protocol-relative (//) or root-relative (/) URLs.
+		if ( 1 !== preg_match( '#^(https?://|//|/)#i', $src ) ) {
+			continue;
+		}
+
+		$attachment_id = 0;
+		if ( preg_match( '/\bwp-image-(\d+)\b/i', $class, $idm ) ) {
+			$attachment_id = (int) $idm[1];
+		}
+
+		return array(
+			'attachment_id' => $attachment_id,
+			'url'           => $src,
+		);
 	}
 
 	// Legacy gallery shortcodes or block comments without inline <img> tags.
@@ -476,6 +475,132 @@ function neon_get_list_thumbnail_html( string $size = 'neon-entry-thumb', string
 }
 
 /**
+ * Fetch related standard essays for a single post:
+ * 1) Posts sharing tags, ranked by shared-tag count (+ shared category tiebreaker), then newest.
+ * 2) Backfilled from shared categories if fewer than $limit matched by tag.
+ * Excludes the current post and brief status-format notes. Returns [] when no match exists.
+ *
+ * @return WP_Post[]
+ */
+function neon_get_related_posts( int $post_id, int $limit = 4 ): array {
+	if ( $post_id <= 0 || $limit <= 0 ) {
+		return array();
+	}
+
+	$tag_ids = wp_get_post_tags( $post_id, array( 'fields' => 'ids' ) );
+	$tag_ids = is_array( $tag_ids ) ? array_values( array_map( 'intval', $tag_ids ) ) : array();
+
+	$cat_ids = wp_get_post_categories( $post_id, array( 'fields' => 'ids' ) );
+	$cat_ids = is_array( $cat_ids ) ? array_values( array_map( 'intval', $cat_ids ) ) : array();
+
+	if ( empty( $tag_ids ) && empty( $cat_ids ) ) {
+		return array();
+	}
+
+	$exclude_status = array(
+		array(
+			'taxonomy' => 'post_format',
+			'field'    => 'slug',
+			'terms'    => array( 'post-format-status' ),
+			'operator' => 'NOT IN',
+		),
+	);
+	$prime_meta     = (bool) neon_get_option( 'show_thumbs' );
+	$results        = array();
+	$picked_ids     = array( $post_id );
+
+	if ( ! empty( $tag_ids ) ) {
+		$tag_query = new WP_Query(
+			array(
+				'post_type'              => 'post',
+				'post_status'            => 'publish',
+				'posts_per_page'         => max( $limit * 3, 12 ),
+				'post__not_in'           => $picked_ids,
+				'tag__in'                => $tag_ids,
+				'tax_query'              => $exclude_status,
+				'orderby'                => 'date',
+				'order'                  => 'DESC',
+				'ignore_sticky_posts'    => true,
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => $prime_meta,
+				'update_post_term_cache' => true,
+			)
+		);
+
+		$candidates = array_values(
+			array_filter(
+				$tag_query->posts,
+				static fn( $item ): bool => $item instanceof WP_Post
+			)
+		);
+
+		if ( count( $candidates ) > 1 ) {
+			$scores = array();
+			foreach ( $candidates as $cand ) {
+				$c_tags = wp_get_post_tags( $cand->ID, array( 'fields' => 'ids' ) );
+				$c_tags = is_array( $c_tags ) ? array_map( 'intval', $c_tags ) : array();
+				$c_cats = ! empty( $cat_ids ) ? wp_get_post_categories( $cand->ID, array( 'fields' => 'ids' ) ) : array();
+				$c_cats = is_array( $c_cats ) ? array_map( 'intval', $c_cats ) : array();
+
+				$scores[ $cand->ID ] = array(
+					'tags' => count( array_intersect( $tag_ids, $c_tags ) ),
+					'cat'  => ! empty( array_intersect( $cat_ids, $c_cats ) ) ? 1 : 0,
+				);
+			}
+
+			usort(
+				$candidates,
+				static function ( WP_Post $a, WP_Post $b ) use ( $scores ): int {
+					$sa = $scores[ $a->ID ];
+					$sb = $scores[ $b->ID ];
+					if ( $sb['tags'] !== $sa['tags'] ) {
+						return $sb['tags'] <=> $sa['tags'];
+					}
+					if ( $sb['cat'] !== $sa['cat'] ) {
+						return $sb['cat'] <=> $sa['cat'];
+					}
+					$date_cmp = strcmp( $b->post_date_gmt, $a->post_date_gmt );
+					return 0 !== $date_cmp ? $date_cmp : ( $b->ID <=> $a->ID );
+				}
+			);
+		}
+
+		foreach ( array_slice( $candidates, 0, $limit ) as $cand ) {
+			$results[]    = $cand;
+			$picked_ids[] = $cand->ID;
+		}
+	}
+
+	$remaining = $limit - count( $results );
+	if ( $remaining > 0 && ! empty( $cat_ids ) ) {
+		$cat_query = new WP_Query(
+			array(
+				'post_type'              => 'post',
+				'post_status'            => 'publish',
+				'posts_per_page'         => $remaining,
+				'post__not_in'           => $picked_ids,
+				'category__in'           => $cat_ids,
+				'tax_query'              => $exclude_status,
+				'orderby'                => 'date',
+				'order'                  => 'DESC',
+				'ignore_sticky_posts'    => true,
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => $prime_meta,
+				'update_post_term_cache' => true,
+			)
+		);
+
+		foreach ( $cat_query->posts as $cand ) {
+			if ( $cand instanceof WP_Post ) {
+				$results[] = $cand;
+			}
+		}
+	}
+
+	return $results;
+}
+
+/**
  * Fetch primary category term for a post, if any.
  */
 function neon_get_primary_category( ?int $post_id = null ): ?WP_Term {
@@ -488,64 +613,57 @@ function neon_get_primary_category( ?int $post_id = null ): ?WP_Term {
 }
 
 /**
- * Return aggregate stats for archives & subtle masthead metadata.
+ * Get the published post count and earliest publication year for masthead metadata.
  *
- * @return array{posts: int, words: int, categories: int, first_year: int, last_year: int}
+ * @return array{posts: int, first_year: int}
  */
-function neon_get_archive_stats(): array {
-	$cached = get_transient( 'neon_archive_stats' );
-	if ( is_array( $cached ) ) {
-		return $cached;
-	}
-
+function neon_get_publication_overview(): array {
 	$query = new WP_Query(
 		array(
 			'post_type'              => 'post',
 			'post_status'            => 'publish',
-			'posts_per_page'         => -1,
+			'posts_per_page'         => 1,
 			'orderby'                => 'date',
-			'order'                  => 'DESC',
-			'no_found_rows'          => true,
+			'order'                  => 'ASC',
+			'ignore_sticky_posts'    => true,
 			'update_post_meta_cache' => false,
 			'update_post_term_cache' => false,
 		)
 	);
 
-	$total_words = 0;
-	$first_year  = (int) gmdate( 'Y' );
-	$last_year   = $first_year;
+	$first_post = $query->posts[0] ?? null;
+	return array(
+		'posts'      => (int) $query->found_posts,
+		'first_year' => $first_post instanceof WP_Post ? (int) mysql2date( 'Y', $first_post->post_date ) : (int) current_time( 'Y' ),
+	);
+}
 
-	if ( ! empty( $query->posts ) ) {
-		$last_post  = $query->posts[0];
-		$first_post = $query->posts[ count( $query->posts ) - 1 ];
-
-		if ( $last_post instanceof WP_Post ) {
-			$last_year = (int) mysql2date( 'Y', $last_post->post_date );
-		}
-		if ( $first_post instanceof WP_Post ) {
-			$first_year = (int) mysql2date( 'Y', $first_post->post_date );
-		}
-
-		foreach ( $query->posts as $post_item ) {
-			if ( $post_item instanceof WP_Post ) {
-				$total_words += neon_word_count( $post_item->ID );
-			}
-		}
+/**
+ * Summarize the posts already loaded by the archives template, newest first.
+ *
+ * @param WP_Post[] $posts Published archive posts.
+ * @return array{posts: int, words: int, first_year: int, last_year: int}
+ */
+function neon_get_archive_stats( array $posts ): array {
+	$cached = get_transient( 'neon_archive_stats' );
+	if ( is_array( $cached ) ) {
+		return $cached;
 	}
 
-	$categories = get_categories(
-		array(
-			'hide_empty' => true,
-			'fields'     => 'ids',
-		)
-	);
+	$total_words = 0;
+	foreach ( $posts as $post_item ) {
+		$total_words += neon_word_count( $post_item->ID );
+	}
+
+	$current_year = (int) current_time( 'Y' );
+	$first_post   = $posts[ count( $posts ) - 1 ] ?? null;
+	$last_post    = $posts[0] ?? null;
 
 	$stats = array(
-		'posts'      => count( $query->posts ),
+		'posts'      => count( $posts ),
 		'words'      => $total_words,
-		'categories' => is_array( $categories ) ? count( $categories ) : 0,
-		'first_year' => $first_year,
-		'last_year'  => $last_year,
+		'first_year' => $first_post instanceof WP_Post ? (int) mysql2date( 'Y', $first_post->post_date ) : $current_year,
+		'last_year'  => $last_post instanceof WP_Post ? (int) mysql2date( 'Y', $last_post->post_date ) : $current_year,
 	);
 
 	set_transient( 'neon_archive_stats', $stats, 6 * HOUR_IN_SECONDS );
@@ -662,70 +780,272 @@ function neon_archive_eyebrow(): string {
 }
 
 /**
- * Output editorial comment item for wp_list_comments().
+ * Return supported footer SNS networks with labels, placeholders and minimal 24x24 inline SVG markup.
+ *
+ * @return array<string, array{label: string, placeholder: string, svg: string}>
+ */
+function neon_social_networks(): array {
+	return array(
+		'github'    => array(
+			'label'       => __( 'GitHub', 'neon' ),
+			'placeholder' => 'https://github.com/username',
+			'svg'         => '<path d="M15 21v-3.5a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5a11.4 11.4 0 0 0-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5a4.4 4.4 0 0 0-1 3.5V21"/><path d="M9 18c-4 1.8-4.5-1.8-6.5-2"/>',
+		),
+		'x'         => array(
+			'label'       => __( 'X (Twitter)', 'neon' ),
+			'placeholder' => 'https://x.com/username',
+			'svg'         => '<path d="M4.2 4.2 15.6 19.8h4.2L8.4 4.2H4.2Z"/><path d="m4.2 19.8 6.5-6.5m2.6-2.6 6.5-6.5"/>',
+		),
+		'instagram' => array(
+			'label'       => __( 'Instagram', 'neon' ),
+			'placeholder' => 'https://instagram.com/username',
+			'svg'         => '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.2"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/>',
+		),
+		'threads'   => array(
+			'label'       => __( 'Threads', 'neon' ),
+			'placeholder' => 'https://www.threads.com/@username',
+			'svg'         => '<path d="M19 7.5c-1.333-3-3.667-4.5-7-4.5-5 0-8 2.5-8 9s3.5 9 8 9 7-3 7-5-1-5-7-5c-2.5 0-3 1.25-3 2.5 0 1.5 1 2.5 2.5 2.5 2.5 0 3.5-1.5 3.5-5s-2-4-3-4c-1 0-1.833.333-2.5 1"/>',
+		),
+		'telegram'  => array(
+			'label'       => __( 'Telegram', 'neon' ),
+			'placeholder' => 'https://t.me/username',
+			'svg'         => '<path d="M20.8 4.2 3.1 11c-.7.3-.7 1.3 0 1.6l4.4 1.5 1.7 5.2c.2.6 1 .8 1.5.3l2.5-2.6 4.4 3.2c.6.4 1.5.1 1.7-.7l2.4-14.2c.1-.7-.5-1.3-.9-1.1Z"/><path d="m7.5 14.1 9.5-6.3"/>',
+		),
+		'mastodon'  => array(
+			'label'       => __( 'Mastodon', 'neon' ),
+			'placeholder' => 'https://mastodon.social/@username',
+			'svg'         => '<path d="M4.2 8.8c0-3.3 2.5-5 7.8-5s7.8 1.7 7.8 5v4.6c0 2.9-2.4 4.1-6.2 4.1h-2.5c-2.1 0-3.1.8-3.1 1.7 0 1 1 1.4 3.2 1.4 1.7 0 3.1-.3 4.2-.7"/><path d="M8.1 13.6V9.9c0-1 .7-1.6 1.5-1.6.9 0 1.4.6 1.4 1.6v2.6m2 0V9.9c0-1 .5-1.6 1.4-1.6.8 0 1.5.6 1.5 1.6v3.7"/>',
+		),
+		'bluesky'   => array(
+			'label'       => __( 'Bluesky', 'neon' ),
+			'placeholder' => 'https://bsky.app/profile/handle',
+			'svg'         => '<path d="M12 11.4c-1.8-3.6-5.4-6.7-7.4-6.4-1.6.2-1.3 3.5-.6 5.8.6 2 2.3 2.7 4.1 2.6-2.5.4-3.6 1.9-2.1 3.9 1.3 1.9 4.2 1.4 6-2.1 1.8 3.5 4.7 4 6 2.1 1.5-2 .4-3.5-2.1-3.9 1.8.1 3.5-.6 4.1-2.6.7-2.3 1-5.6-.6-5.8-2-.3-5.6 2.8-7.4 6.4Z"/>',
+		),
+		'weibo'     => array(
+			'label'       => __( 'Weibo', 'neon' ),
+			'placeholder' => 'https://weibo.com/u/id',
+			'svg'         => '<path d="M10.1 19.6c-4.2 0-7.4-2-7.4-4.7 0-1.7 1.2-3.6 3.2-5 2.1-1.6 4.2-2 4.8-1 .3.5.1 1.1-.2 1.6 1.4-.6 3.3-.7 4.2.1.6.5.5 1.2.2 1.9 1.5.6 2.7 1.6 2.7 2.9 0 2.3-3.3 4.2-7.5 4.2Z"/><ellipse cx="9.6" cy="15.5" rx="2.6" ry="1.8"/><circle cx="9.2" cy="15.4" r="0.7" fill="currentColor" stroke="none"/><path d="M15.4 7.5a3.9 3.9 0 0 1 3.1 3.1"/><path d="M15.6 4.3a7.1 7.1 0 0 1 5.8 5.8"/>',
+		),
+		'douban'    => array(
+			'label'       => __( 'Douban', 'neon' ),
+			'placeholder' => 'https://www.douban.com/people/id/',
+			'svg'         => '<line x1="4.2" y1="5.2" x2="19.8" y2="5.2"/><rect x="6" y="8.8" width="12" height="5.5"/><line x1="8.6" y1="14.3" x2="7.4" y2="19.2"/><line x1="15.4" y1="14.3" x2="16.6" y2="19.2"/><line x1="3.6" y1="19.2" x2="20.4" y2="19.2"/>',
+		),
+		'bilibili'  => array(
+			'label'       => __( 'Bilibili', 'neon' ),
+			'placeholder' => 'https://space.bilibili.com/id',
+			'svg'         => '<line x1="7.6" y1="3.9" x2="10.2" y2="6.8"/><line x1="16.4" y1="3.9" x2="13.8" y2="6.8"/><rect x="3.2" y="6.8" width="17.6" height="12.6" rx="2.6"/><line x1="8.6" y1="12" x2="8.6" y2="14.2"/><line x1="15.4" y1="12" x2="15.4" y2="14.2"/>',
+		),
+		'email'     => array(
+			'label'       => __( 'Email', 'neon' ),
+			'placeholder' => 'you@example.com',
+			'svg'         => '<rect x="3.2" y="5.6" width="17.6" height="12.8"/><path d="M3.6 6.4 12 12.9l8.4-6.5"/>',
+		),
+	);
+}
+
+/**
+ * Build escaped footer SNS icon bar HTML (configured networks plus optional RSS icon).
+ */
+function neon_get_footer_sns_html(): string {
+	$items = array();
+
+	foreach ( neon_social_networks() as $slug => $network ) {
+		$value = trim( (string) neon_get_option( 'sns_' . $slug ) );
+		if ( '' === $value ) {
+			continue;
+		}
+
+		if ( 'email' === $slug ) {
+			$email = sanitize_email( (string) preg_replace( '/^mailto:/i', '', $value ) );
+			if ( '' === $email ) {
+				continue;
+			}
+			$href  = esc_url( 'mailto:' . antispambot( $email ), array( 'mailto' ) );
+			$attrs = '';
+		} else {
+			$href = esc_url( $value );
+			if ( '' === $href ) {
+				continue;
+			}
+			$attrs = ' target="_blank" rel="me noopener noreferrer"';
+		}
+
+		$items[] = sprintf(
+			'<li><a class="footer-sns-link" href="%s"%s aria-label="%s" title="%s"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg></a></li>',
+			$href,
+			$attrs,
+			esc_attr( $network['label'] ),
+			esc_attr( $network['label'] ),
+			$network['svg']
+		);
+	}
+
+	if ( (bool) neon_get_option( 'show_rss_link' ) ) {
+		$rss_label = __( 'RSS Feed', 'neon' );
+		$rss_svg   = '<circle cx="5.6" cy="18.4" r="1.3" fill="currentColor" stroke="none"/><path d="M4.6 11.6a7.8 7.8 0 0 1 7.8 7.8"/><path d="M4.6 5a14.4 14.4 0 0 1 14.4 14.4"/>';
+		$items[]   = sprintf(
+			'<li><a class="footer-sns-link" href="%s" type="application/rss+xml" aria-label="%s" title="%s"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg></a></li>',
+			esc_url( get_bloginfo( 'rss2_url' ) ),
+			esc_attr( $rss_label ),
+			esc_attr( $rss_label ),
+			$rss_svg
+		);
+	}
+
+	if ( empty( $items ) ) {
+		return '';
+	}
+
+	return sprintf(
+		'<nav class="footer-sns" aria-label="%s"><ul class="footer-sns-list">%s</ul></nav>',
+		esc_attr__( 'Social links', 'neon' ),
+		implode( '', $items )
+	);
+}
+
+/**
+ * Output editorial comment item with sharp matted avatar and reply context.
  *
  * @param WP_Comment           $comment Comment object.
  * @param array<string, mixed> $args    List arguments.
  * @param int                  $depth   Nesting depth.
  */
 function neon_comment_callback( WP_Comment $comment, array $args, int $depth ): void {
-	$post            = get_post( (int) $comment->comment_post_ID );
-	$is_post_author  = ( $post instanceof WP_Post && (int) $comment->user_id > 0 && (int) $comment->user_id === (int) $post->post_author );
 	$comment_classes = get_comment_class( $args['has_children'] ? 'parent' : '', $comment );
-	$author_url      = get_comment_author_url( $comment );
-	$author_name     = get_comment_author( $comment );
+	$comment_type    = get_comment_type( $comment );
+
+	if ( in_array( $comment_type, array( 'pingback', 'trackback' ), true ) ) {
+		?>
+		<li id="comment-<?php echo esc_attr( (string) $comment->comment_ID ); ?>" class="neon-comment-item neon-comment-item--ping <?php echo esc_attr( implode( ' ', $comment_classes ) ); ?>">
+			<div class="neon-pingback">
+				<span class="neon-pingback-label"><?php esc_html_e( 'Pingback', 'neon' ); ?></span>
+				<span class="neon-pingback-link"><?php comment_author_link( $comment ); ?></span>
+				<?php edit_comment_link( __( 'Edit', 'neon' ), '<span class="neon-pingback-edit">', '</span>', $comment ); ?>
+			</div>
+		<?php
+		return;
+	}
+
+	$post           = get_post( (int) $comment->comment_post_ID );
+	$is_post_author = ( $post instanceof WP_Post && (int) $comment->user_id > 0 && (int) $comment->user_id === (int) $post->post_author );
+	$author_url     = get_comment_author_url( $comment );
+	$author_name    = get_comment_author( $comment );
+	$avatar_size    = (int) ( $args['avatar_size'] ?? 40 );
+	$avatar_html    = ( $avatar_size > 0 && (bool) get_option( 'show_avatars' ) )
+		? get_avatar(
+			$comment,
+			$avatar_size * 2,
+			'',
+			'',
+			array(
+				'class'    => 'neon-avatar-img',
+				'loading'  => 'lazy',
+				'decoding' => 'async',
+			)
+		)
+		: '';
+	$has_avatar     = is_string( $avatar_html ) && '' !== trim( $avatar_html );
+
+	$parent_id     = (int) $comment->comment_parent;
+	$parent_author = '';
+	if ( $depth > 1 && $parent_id > 0 ) {
+		$parent_comment = get_comment( $parent_id );
+		if ( $parent_comment instanceof WP_Comment ) {
+			$parent_author = get_comment_author( $parent_comment );
+		}
+	}
+
+	$body_classes = array( 'neon-comment-body' );
+	if ( $has_avatar ) {
+		$body_classes[] = 'has-avatar';
+	}
+	if ( $is_post_author ) {
+		$body_classes[] = 'is-post-author';
+	}
+
+	$reply_html = get_comment_reply_link(
+		array_merge(
+			$args,
+			array(
+				'add_below'  => 'div-comment',
+				'depth'      => $depth,
+				'max_depth'  => $args['max_depth'],
+				'reply_text' => __( 'Reply', 'neon' ),
+			)
+		),
+		$comment,
+		$post
+	);
 	?>
 	<li id="comment-<?php echo esc_attr( (string) $comment->comment_ID ); ?>" class="neon-comment-item <?php echo esc_attr( implode( ' ', $comment_classes ) ); ?>">
-		<article id="div-comment-<?php echo esc_attr( (string) $comment->comment_ID ); ?>" class="neon-comment-body">
-			<header class="neon-comment-header">
-				<div class="neon-comment-author-wrap">
-					<span class="neon-comment-author">
-						<?php if ( '' !== $author_url ) : ?>
-							<a href="<?php echo esc_url( $author_url ); ?>" rel="external nofollow ugc"><?php echo esc_html( $author_name ); ?></a>
-						<?php else : ?>
-							<?php echo esc_html( $author_name ); ?>
-						<?php endif; ?>
-					</span>
-					<?php if ( $is_post_author ) : ?>
-						<span class="neon-author-seal"><?php esc_html_e( 'Author', 'neon' ); ?></span>
+		<article id="div-comment-<?php echo esc_attr( (string) $comment->comment_ID ); ?>" class="<?php echo esc_attr( implode( ' ', $body_classes ) ); ?>">
+			<?php if ( $has_avatar ) : ?>
+				<div class="neon-comment-avatar">
+					<?php if ( '' !== $author_url ) : ?>
+						<a href="<?php echo esc_url( $author_url ); ?>" rel="external nofollow ugc" tabindex="-1" aria-hidden="true">
+							<?php echo $avatar_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core get_avatar() HTML. ?>
+						</a>
+					<?php else : ?>
+						<?php echo $avatar_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core get_avatar() HTML. ?>
 					<?php endif; ?>
 				</div>
-				<div class="neon-comment-meta">
+			<?php endif; ?>
+
+			<div class="neon-comment-main">
+				<header class="neon-comment-header">
+					<div class="neon-comment-author-wrap">
+						<span class="neon-comment-author">
+							<?php if ( '' !== $author_url ) : ?>
+								<a href="<?php echo esc_url( $author_url ); ?>" rel="external nofollow ugc"><?php echo esc_html( $author_name ); ?></a>
+							<?php else : ?>
+								<?php echo esc_html( $author_name ); ?>
+							<?php endif; ?>
+						</span>
+						<?php if ( $is_post_author ) : ?>
+							<span class="neon-author-seal"><?php esc_html_e( 'Author', 'neon' ); ?></span>
+						<?php endif; ?>
+						<?php if ( '' !== $parent_author ) : ?>
+							<a
+								class="neon-comment-parent"
+								href="#comment-<?php echo esc_attr( (string) $parent_id ); ?>"
+								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: parent comment author name */ __( 'In reply to %s', 'neon' ), $parent_author ) ); ?>"
+							>
+								<span aria-hidden="true">↳</span><?php echo esc_html( $parent_author ); ?>
+							</a>
+						<?php endif; ?>
+					</div>
+
 					<a class="neon-comment-date" href="<?php echo esc_url( get_comment_link( $comment, $args ) ); ?>">
 						<time datetime="<?php echo esc_attr( get_comment_date( 'c', $comment ) ); ?>">
 							<?php echo esc_html( get_comment_date( _x( 'Y.m.d H:i', 'comment date and time format', 'neon' ), $comment ) ); ?>
 						</time>
 					</a>
-					<?php
-					comment_reply_link(
-						array_merge(
-							$args,
-							array(
-								'add_below'  => 'div-comment',
-								'depth'      => $depth,
-								'max_depth'  => $args['max_depth'],
-								'reply_text' => __( 'Reply', 'neon' ),
-								'before'     => '<span class="neon-meta-sep" aria-hidden="true">·</span><span class="neon-comment-reply">',
-								'after'      => '</span>',
-							)
-						)
-					);
-					edit_comment_link(
-						__( 'Edit', 'neon' ),
-						'<span class="neon-meta-sep" aria-hidden="true">·</span><span class="neon-comment-edit">',
-						'</span>',
-						$comment
-					);
-					?>
+				</header>
+
+				<?php if ( '0' === $comment->comment_approved ) : ?>
+					<p class="neon-comment-awaiting"><?php esc_html_e( 'Your comment is awaiting moderation and will appear once approved.', 'neon' ); ?></p>
+				<?php endif; ?>
+
+				<div class="neon-comment-content">
+					<?php comment_text(); ?>
 				</div>
-			</header>
 
-			<?php if ( '0' === $comment->comment_approved ) : ?>
-				<p class="neon-comment-awaiting"><?php esc_html_e( 'Your comment is awaiting moderation and will appear once approved.', 'neon' ); ?></p>
-			<?php endif; ?>
-
-			<div class="neon-comment-content">
-				<?php comment_text(); ?>
+				<?php if ( ( is_string( $reply_html ) && '' !== $reply_html ) || current_user_can( 'edit_comment', (int) $comment->comment_ID ) ) : ?>
+					<footer class="neon-comment-actions">
+						<?php if ( is_string( $reply_html ) && '' !== $reply_html ) : ?>
+							<span class="neon-comment-reply"><?php echo $reply_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core get_comment_reply_link() output. ?></span>
+						<?php endif; ?>
+						<?php
+						edit_comment_link(
+							__( 'Edit', 'neon' ),
+							'<span class="neon-comment-edit">',
+							'</span>',
+							$comment
+						);
+						?>
+					</footer>
+				<?php endif; ?>
 			</div>
 		</article>
 	<?php

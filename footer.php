@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $neon_footer_note = trim( (string) neon_get_option( 'footer_note' ) );
-$neon_show_rss    = (bool) neon_get_option( 'show_rss_link' );
+$neon_sns_html    = neon_get_footer_sns_html();
 ?>
 </main>
 
@@ -34,25 +34,27 @@ $neon_show_rss    = (bool) neon_get_option( 'show_rss_link' );
 					<?php endif; ?>
 				</div>
 
-				<div class="footer-links-wrap">
-					<?php
-					if ( has_nav_menu( 'footer' ) ) {
-						wp_nav_menu(
-							array(
-								'theme_location' => 'footer',
-								'container'      => false,
-								'menu_class'     => 'footer-nav-list',
-								'depth'          => 1,
-							)
-						);
-					}
-					?>
+				<div class="footer-aside">
+					<div class="footer-links-wrap">
+						<?php
+						if ( has_nav_menu( 'footer' ) ) {
+							wp_nav_menu(
+								array(
+									'theme_location' => 'footer',
+									'container'      => false,
+									'menu_class'     => 'footer-nav-list',
+									'depth'          => 1,
+								)
+							);
+						}
+						?>
 
-					<?php if ( $neon_show_rss ) : ?>
-						<a href="<?php echo esc_url( get_bloginfo( 'rss2_url' ) ); ?>" type="application/rss+xml">RSS</a>
+						<a class="footer-back-top" href="#top"><?php esc_html_e( '↑ Top', 'neon' ); ?></a>
+					</div>
+
+					<?php if ( '' !== $neon_sns_html ) : ?>
+						<?php echo $neon_sns_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in neon_get_footer_sns_html(). ?>
 					<?php endif; ?>
-
-					<a class="footer-back-top" href="#top"><?php esc_html_e( '↑ Top', 'neon' ); ?></a>
 				</div>
 			</div>
 		</div>

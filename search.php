@@ -21,26 +21,24 @@ $neon_total     = (int) $wp_query->found_posts;
  * Safely highlight search terms inside already-plain text.
  */
 $neon_highlight = static function ( string $plain, string $term ): string {
-	$escaped = esc_html( $plain );
-	if ( '' === $term ) {
-		return $escaped;
-	}
-
+	$parts  = array( $plain );
 	$tokens = preg_split( '/\s+/u', $term, -1, PREG_SPLIT_NO_EMPTY );
-	if ( ! is_array( $tokens ) || empty( $tokens ) ) {
-		return $escaped;
+	if ( $tokens ) {
+		$patterns = array_map(
+			static fn( string $token ): string => preg_quote( $token, '/' ),
+			array_slice( $tokens, 0, 6 )
+		);
+		$parts = preg_split( '/(' . implode( '|', $patterns ) . ')/iu', $plain, -1, PREG_SPLIT_DELIM_CAPTURE ) ?: $parts;
 	}
 
-	$patterns = array_map(
-		static fn( string $token ): string => preg_quote( esc_html( $token ), '/' ),
-		array_slice( $tokens, 0, 6 )
-	);
+	$html = '';
+	foreach ( $parts as $index => $part ) {
+		// The input is decoded text, so any remaining entity-like strings are literal.
+		$escaped = htmlspecialchars( $part, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', true );
+		$html   .= $index % 2 ? '<mark class="search-highlight">' . $escaped . '</mark>' : $escaped;
+	}
 
-	return (string) preg_replace(
-		'/(' . implode( '|', $patterns ) . ')/iu',
-		'<mark class="search-highlight">$1</mark>',
-		$escaped
-	);
+	return $html;
 };
 ?>
 

@@ -28,10 +28,23 @@ function neon_default_options(): array {
 		'show_thumbs'          => true,
 		'fallback_first_image' => true,
 		'show_serial_num'      => true,
-		'show_toc'        => true,
-		'vertical_mark'   => '',
-		'footer_note'     => '',
-		'show_rss_link'   => true,
+		'show_toc'             => true,
+		'show_author_box'      => true,
+		'show_related_posts'   => true,
+		'vertical_mark'        => '',
+		'footer_note'          => '',
+		'show_rss_link'        => true,
+		'sns_github'           => '',
+		'sns_x'                => '',
+		'sns_instagram'        => '',
+		'sns_threads'          => '',
+		'sns_telegram'         => '',
+		'sns_mastodon'         => '',
+		'sns_bluesky'          => '',
+		'sns_weibo'            => '',
+		'sns_douban'           => '',
+		'sns_bilibili'         => '',
+		'sns_email'            => '',
 	);
 }
 
@@ -142,6 +155,18 @@ function neon_sanitize_home_layout( string $value ): string {
 
 function neon_sanitize_checkbox( $value ): bool {
 	return (bool) $value;
+}
+
+/**
+ * Sanitize optional email address (accepts raw address or mailto: prefixed value).
+ */
+function neon_sanitize_sns_email( string $value ): string {
+	$trimmed = trim( $value );
+	if ( '' === $trimmed ) {
+		return '';
+	}
+	$stripped = (string) preg_replace( '/^mailto:/i', '', $trimmed );
+	return sanitize_email( $stripped );
 }
 
 /**
@@ -304,6 +329,8 @@ function neon_customize_register( WP_Customize_Manager $wp_customize ): void {
 		'fallback_first_image' => __( 'Use the first post image when no featured image is set', 'neon' ),
 		'show_serial_num'      => __( 'Show sequential issue numbers (e.g. No. 012)', 'neon' ),
 		'show_toc'             => __( 'Generate Table of Contents (TOC) automatically on single posts', 'neon' ),
+		'show_author_box'      => __( 'Show author bio box on single posts', 'neon' ),
+		'show_related_posts'   => __( 'Show related essays on single posts', 'neon' ),
 	);
 
 	foreach ( $toggles as $key => $label ) {
@@ -367,6 +394,41 @@ function neon_customize_register( WP_Customize_Manager $wp_customize ): void {
 			'type'    => 'checkbox',
 		)
 	);
+
+	// 4. Social Links (Footer Icons) section.
+	$wp_customize->add_section(
+		'neon_social',
+		array(
+			'title'       => __( 'Social Links', 'neon' ),
+			'description' => __( 'Enter full URLs (or an email address for Email). Leave blank to hide an icon in the footer.', 'neon' ),
+			'panel'       => 'neon_theme_panel',
+			'priority'    => 35,
+		)
+	);
+
+	foreach ( neon_social_networks() as $slug => $network ) {
+		$setting_id = 'neon_sns_' . $slug;
+		$is_email   = 'email' === $slug;
+
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'default'           => '',
+				'sanitize_callback' => $is_email ? 'neon_sanitize_sns_email' : 'esc_url_raw',
+			)
+		);
+		$wp_customize->add_control(
+			$setting_id,
+			array(
+				'label'       => $network['label'],
+				'section'     => 'neon_social',
+				'type'        => $is_email ? 'email' : 'url',
+				'input_attrs' => array(
+					'placeholder' => $network['placeholder'],
+				),
+			)
+		);
+	}
 }
 add_action( 'customize_register', 'neon_customize_register' );
 

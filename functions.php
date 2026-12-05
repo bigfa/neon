@@ -161,10 +161,6 @@ function neon_body_classes( array $classes ): array {
 	$classes[] = 'neon-paper-' . sanitize_html_class( (string) $paper );
 	$classes[] = 'neon-font-' . sanitize_html_class( (string) $font );
 
-	if ( is_singular( 'post' ) && neon_has_toc() ) {
-		$classes[] = 'has-neon-toc';
-	}
-
 	if ( ! is_singular() ) {
 		$classes[] = 'is-neon-listing';
 	}

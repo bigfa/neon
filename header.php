@@ -21,6 +21,7 @@ $neon_is_home       = is_front_page() && is_home();
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<script>document.documentElement.classList.add('neon-js');</script>
 	<?php wp_head(); ?>
 </head>
 <body id="top" <?php body_class(); ?>>
@@ -62,7 +63,12 @@ $neon_is_home       = is_front_page() && is_home();
 			</div>
 
 			<div class="site-header-controls">
-				<nav class="site-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'neon' ); ?>">
+				<nav
+					class="site-nav"
+					aria-label="<?php esc_attr_e( 'Primary navigation', 'neon' ); ?>"
+					data-more-label="<?php echo esc_attr_x( 'More', 'desktop overflow navigation toggle', 'neon' ); ?>"
+					data-more-aria="<?php esc_attr_e( 'More navigation items', 'neon' ); ?>"
+				>
 					<?php
 					wp_nav_menu(
 						array(

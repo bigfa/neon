@@ -5,15 +5,21 @@
 (function () {
 	'use strict';
 
-	// 1. Focus search input when opening the desktop search <details> panel,
-	//    and close open header disclosures on Escape or outside click.
-	var disclosures = document.querySelectorAll('.site-search-details, .site-mobile-nav');
+	// 1. Coordinate header <details> disclosures (search, mobile menu, overflow menu):
+	//    auto-focus search input, keep only one open at a time, and close on Escape / outside click.
+	var disclosures = [];
 
-	disclosures.forEach(function (details) {
+	function registerDisclosure(details) {
+		disclosures.push(details);
 		details.addEventListener('toggle', function () {
 			if (!details.open) {
 				return;
 			}
+			disclosures.forEach(function (other) {
+				if (other !== details && other.open) {
+					other.open = false;
+				}
+			});
 			var input = details.querySelector('input[type="search"]');
 			if (input && details.classList.contains('site-search-details')) {
 				window.requestAnimationFrame(function () {
@@ -21,7 +27,9 @@
 				});
 			}
 		});
-	});
+	}
+
+	document.querySelectorAll('.site-search-details, .site-mobile-nav').forEach(registerDisclosure);
 
 	document.addEventListener('keydown', function (event) {
 		if (event.key !== 'Escape') {
@@ -46,9 +54,9 @@
 		});
 	});
 
-	// 2. Highlight active heading in the desktop sticky TOC rail (handles scrolling both ways).
+	// 2. Highlight active section in desktop sticky TOC or Archives year rail.
 	var tocLinks = Array.prototype.slice.call(
-		document.querySelectorAll('.neon-toc-rail .neon-toc-link')
+		document.querySelectorAll('.neon-toc-rail .neon-toc-link, .archives-rail .archives-year-link')
 	);
 
 	if (tocLinks.length > 0) {
@@ -60,7 +68,12 @@
 			if (href.charAt(0) !== '#') {
 				return;
 			}
-			var id = href.slice(1);
+			var id;
+			try {
+				id = decodeURIComponent(href.slice(1));
+			} catch (error) {
+				return;
+			}
 			var target = document.getElementById(id);
 			if (target) {
 				linkById[id] = link;
@@ -110,36 +123,192 @@
 		updateActive();
 	}
 
-	// 3. Quiet "copy permalink" button in single post colophon.
-	var copyButtons = document.querySelectorAll('.neon-copy-link');
-	copyButtons.forEach(function (button) {
-		button.addEventListener('click', function () {
-			var url = button.getAttribute('data-url') || window.location.href;
-			var original = button.getAttribute('data-label') || button.textContent;
-			var copied = button.getAttribute('data-copied') || 'Link copied';
+	// 3. Priority+ desktop navigation: move overflowing top-level items into a "More" <details> menu.
+	var desktopNav = document.querySelector('.site-header-controls .site-nav');
+	var desktopList = desktopNav ? desktopNav.querySelector('.site-nav-list') : null;
 
-			var showFeedback = function () {
-				button.textContent = copied;
-				window.setTimeout(function () {
-					button.textContent = original;
-				}, 1800);
+	if (desktopNav && desktopList) {
+		var navItems = Array.prototype.filter.call(desktopList.children, function (el) {
+			return el.tagName === 'LI';
+		});
+
+		if (navItems.length <= 1) {
+			desktopNav.classList.add('is-priority-ready');
+		} else {
+			var moreDetails = document.createElement('details');
+			moreDetails.className = 'site-nav-more';
+			moreDetails.hidden = true;
+
+			var moreSummary = document.createElement('summary');
+			moreSummary.className = 'site-nav-more-toggle';
+			moreSummary.setAttribute('aria-label', desktopNav.getAttribute('data-more-aria') || 'More navigation items');
+
+			var moreText = document.createElement('span');
+			moreText.textContent = desktopNav.getAttribute('data-more-label') || 'More';
+
+			var svgNS = 'http://www.w3.org/2000/svg';
+			var caret = document.createElementNS(svgNS, 'svg');
+			caret.setAttribute('class', 'site-nav-more-caret');
+			caret.setAttribute('viewBox', '0 0 10 6');
+			caret.setAttribute('width', '9');
+			caret.setAttribute('height', '6');
+			caret.setAttribute('fill', 'none');
+			caret.setAttribute('stroke', 'currentColor');
+			caret.setAttribute('stroke-width', '1.3');
+			caret.setAttribute('stroke-linecap', 'round');
+			caret.setAttribute('stroke-linejoin', 'round');
+			caret.setAttribute('aria-hidden', 'true');
+			caret.setAttribute('focusable', 'false');
+
+			var caretPath = document.createElementNS(svgNS, 'path');
+			caretPath.setAttribute('d', 'M1 1.25L5 4.75L9 1.25');
+			caret.appendChild(caretPath);
+
+			moreSummary.appendChild(moreText);
+			moreSummary.appendChild(caret);
+
+			var moreList = document.createElement('ul');
+			moreList.className = 'site-nav-more-list';
+
+			moreDetails.appendChild(moreSummary);
+			moreDetails.appendChild(moreList);
+			desktopNav.appendChild(moreDetails);
+			registerDisclosure(moreDetails);
+
+			var lastNavWidth = -1;
+			var rafId = 0;
+
+			var isCurrentItem = function (item) {
+				return (
+					item.classList.contains('current-menu-item') ||
+					item.classList.contains('current_page_item') ||
+					item.classList.contains('current-menu-ancestor') ||
+					item.classList.contains('current_page_ancestor') ||
+					Boolean(item.querySelector('[aria-current="page"]'))
+				);
 			};
 
-			if (navigator.clipboard && navigator.clipboard.writeText) {
-				navigator.clipboard.writeText(url).then(showFeedback).catch(function () {});
-			} else {
-				var temp = document.createElement('input');
-				temp.value = url;
-				document.body.appendChild(temp);
-				temp.select();
+			var updateOverflowNav = function (force) {
 				try {
-					document.execCommand('copy');
-					showFeedback();
-				} catch (err) {
-					// Ignore silently.
+					if (desktopNav.offsetParent === null) {
+						if (lastNavWidth !== 0) {
+							moreDetails.open = false;
+							moreDetails.hidden = true;
+							moreDetails.classList.remove('has-current');
+							desktopList.hidden = false;
+							navItems.forEach(function (item) {
+								if (item.parentNode !== desktopList) {
+									desktopList.appendChild(item);
+								}
+							});
+							lastNavWidth = 0;
+						}
+						return;
+					}
+
+					var available = desktopNav.clientWidth;
+					if (!force && available === lastNavWidth) {
+						return;
+					}
+					lastNavWidth = available;
+
+					var activeEl = desktopNav.contains(document.activeElement) ? document.activeElement : null;
+					var wasOpen = moreDetails.open;
+
+					desktopNav.classList.add('is-measuring');
+					desktopList.hidden = false;
+					moreDetails.open = false;
+					moreDetails.hidden = true;
+
+					navItems.forEach(function (item) {
+						desktopList.appendChild(item);
+					});
+
+					var listGap = parseFloat(window.getComputedStyle(desktopList).columnGap) || 0;
+					var navGap = parseFloat(window.getComputedStyle(desktopNav).columnGap) || 0;
+					var widths = navItems.map(function (item) {
+						return item.getBoundingClientRect().width;
+					});
+
+					var totalWidth = widths.reduce(function (sum, w, idx) {
+						return sum + w + (idx > 0 ? listGap : 0);
+					}, 0);
+
+					if (totalWidth <= available + 0.5) {
+						moreDetails.classList.remove('has-current');
+					} else {
+						moreDetails.hidden = false;
+						var moreWidth = moreDetails.getBoundingClientRect().width;
+						var budget = available - moreWidth - navGap;
+						var used = 0;
+						var cutoff = 0;
+
+						for (var i = 0; i < navItems.length; i++) {
+							var step = widths[i] + (i > 0 ? listGap : 0);
+							if (used + step <= budget + 0.5) {
+								used += step;
+								cutoff = i + 1;
+							} else {
+								break;
+							}
+						}
+
+						var hasCurrent = false;
+						for (var j = cutoff; j < navItems.length; j++) {
+							moreList.appendChild(navItems[j]);
+							if (!hasCurrent && isCurrentItem(navItems[j])) {
+								hasCurrent = true;
+							}
+						}
+
+						desktopList.hidden = cutoff === 0;
+						moreDetails.classList.toggle('has-current', hasCurrent);
+						moreDetails.open = wasOpen;
+					}
+
+					if (activeEl && document.activeElement !== activeEl) {
+						if (!moreList.contains(activeEl) || moreDetails.open) {
+							try {
+								activeEl.focus({ preventScroll: true });
+							} catch (err) {
+								activeEl.focus();
+							}
+						}
+					}
+				} finally {
+					desktopNav.classList.remove('is-measuring');
+					desktopNav.classList.add('is-priority-ready');
 				}
-				document.body.removeChild(temp);
+			};
+
+			var scheduleUpdate = function (force) {
+				if (rafId) {
+					window.cancelAnimationFrame(rafId);
+				}
+				rafId = window.requestAnimationFrame(function () {
+					rafId = 0;
+					updateOverflowNav(Boolean(force));
+				});
+			};
+
+			updateOverflowNav(true);
+
+			if (typeof window.ResizeObserver === 'function') {
+				var navObserver = new window.ResizeObserver(function () {
+					scheduleUpdate(false);
+				});
+				navObserver.observe(desktopNav);
+			} else {
+				window.addEventListener('resize', function () {
+					scheduleUpdate(false);
+				}, { passive: true });
 			}
-		});
-	});
+
+			if (document.fonts && document.fonts.ready) {
+				document.fonts.ready.then(function () {
+					scheduleUpdate(true);
+				});
+			}
+		}
+	}
 })();

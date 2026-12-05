@@ -19,7 +19,7 @@ while ( have_posts() ) :
 
 	$neon_has_portrait = has_post_thumbnail();
 	$neon_caption      = $neon_has_portrait ? wp_get_attachment_caption( (int) get_post_thumbnail_id() ) : '';
-	$neon_stats        = neon_get_archive_stats();
+	$neon_stats        = neon_get_publication_overview();
 	$neon_author_name  = get_the_author();
 	$neon_now_url      = neon_get_template_page_url( 'page-templates/template-now.php' );
 	$neon_arrow        = is_rtl() ? '←' : '→';
@@ -89,7 +89,16 @@ while ( have_posts() ) :
 
 			<div class="single-column">
 				<div class="neon-prose">
-					<?php the_content(); ?>
+					<?php
+					the_content();
+
+					wp_link_pages(
+						array(
+							'before' => '<nav class="page-links" aria-label="' . esc_attr__( 'Page pagination', 'neon' ) . '"><span>' . esc_html__( 'Pages:', 'neon' ) . '</span>',
+							'after'  => '</nav>',
+						)
+					);
+					?>
 				</div>
 
 				<?php

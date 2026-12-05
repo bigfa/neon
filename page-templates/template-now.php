@@ -71,7 +71,16 @@ while ( have_posts() ) :
 			<div class="single-stage">
 				<div class="single-column">
 					<div class="neon-prose">
-						<?php the_content(); ?>
+						<?php
+						the_content();
+
+						wp_link_pages(
+							array(
+								'before' => '<nav class="page-links" aria-label="' . esc_attr__( 'Page pagination', 'neon' ) . '"><span>' . esc_html__( 'Pages:', 'neon' ) . '</span>',
+								'after'  => '</nav>',
+							)
+						);
+						?>
 					</div>
 
 					<aside class="now-footnote">

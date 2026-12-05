@@ -21,7 +21,7 @@ $neon_is_first    = is_home() && ! is_paged();
 
 <div class="neon-sheet">
 	<?php if ( $neon_is_first && ( '' !== $neon_home_intro || 'index' === $neon_home_layout ) ) : ?>
-		<?php $neon_stats = neon_get_archive_stats(); ?>
+		<?php $neon_stats = neon_get_publication_overview(); ?>
 		<header class="home-colophon-bar">
 			<?php if ( '' !== $neon_home_intro ) : ?>
 				<div class="home-intro-text"><?php echo wp_kses_post( wpautop( $neon_home_intro ) ); ?></div>

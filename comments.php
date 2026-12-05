@@ -23,26 +23,35 @@ $neon_next_arrow    = is_rtl() ? '←' : '→';
 <section id="comments" class="comments-area" aria-label="<?php esc_attr_e( 'Comments', 'neon' ); ?>">
 	<?php if ( have_comments() ) : ?>
 		<header class="comments-header">
-			<h2 class="comments-title"><?php esc_html_e( 'Responses', 'neon' ); ?></h2>
-			<span class="comments-count-meta">
-				<?php
-				printf(
-					/* translators: %s: formatted comment count */
-					esc_html( _n( '%s response', '%s responses', $neon_comment_count, 'neon' ) ),
-					esc_html( number_format_i18n( $neon_comment_count ) )
-				);
-				?>
-			</span>
+			<h2 class="comments-title">
+				<span class="neon-eyebrow-mark" aria-hidden="true"></span>
+				<span><?php esc_html_e( 'Responses', 'neon' ); ?></span>
+			</h2>
+			<div class="comments-header-meta">
+				<span class="comments-count-meta">
+					<?php
+					printf(
+						/* translators: %s: formatted comment count */
+						esc_html( _n( '%s response', '%s responses', $neon_comment_count, 'neon' ) ),
+						esc_html( number_format_i18n( $neon_comment_count ) )
+					);
+					?>
+				</span>
+				<?php if ( comments_open() && $neon_comment_count > 2 ) : ?>
+					<span class="neon-meta-sep" aria-hidden="true">·</span>
+					<a class="comments-jump-reply" href="#respond"><?php esc_html_e( 'Write a response', 'neon' ); ?> <span aria-hidden="true">↓</span></a>
+				<?php endif; ?>
+			</div>
 		</header>
 
 		<ol class="comment-list">
 			<?php
 			wp_list_comments(
 				array(
-					'style'      => 'ol',
-					'short_ping' => true,
-					'max_depth'  => 4,
-					'callback'   => 'neon_comment_callback',
+					'style'       => 'ol',
+					'short_ping'  => true,
+					'avatar_size' => 40,
+					'callback'    => 'neon_comment_callback',
 				)
 			);
 			?>

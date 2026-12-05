@@ -20,7 +20,6 @@ while ( have_posts() ) :
 	$neon_is_status    = has_post_format( 'status', $neon_post_id ?: null );
 	$neon_format_url   = $neon_is_status ? get_post_format_link( 'status' ) : '';
 	$neon_has_title    = '' !== trim( get_the_title() );
-	$neon_has_toc      = ! $neon_is_status && neon_has_toc( $neon_post_id ?: null );
 	$neon_serial       = $neon_is_status ? '' : neon_get_post_serial( $neon_post_id ?: null );
 	$neon_category     = neon_get_primary_category( $neon_post_id ?: null );
 	$neon_pub_time     = (int) get_post_time( 'U', true );
@@ -33,9 +32,30 @@ while ( have_posts() ) :
 	$neon_date_format  = _x( 'Y.m.d', 'post date format', 'neon' );
 	$neon_dt_format    = _x( 'Y.m.d H:i', 'comment date and time format', 'neon' );
 	$neon_comment_num  = (int) get_comments_number();
+
+	// Process the cover first so WordPress sees images in their display order.
+	$neon_has_thumbnail = has_post_thumbnail();
+	$neon_thumb_caption = $neon_has_thumbnail ? wp_get_attachment_caption( (int) get_post_thumbnail_id() ) : '';
+	$neon_thumb_html    = $neon_has_thumbnail ? get_the_post_thumbnail( null, 'neon-lead-plate', array( 'loading' => 'eager' ) ) : '';
+
+	$neon_toc = null;
+	if ( is_singular( 'post' ) && ! $neon_is_status && neon_get_option( 'show_toc' ) && ! post_password_required() ) {
+		// Use the same filtered page HTML as the_content(), including shortcode and block output.
+		$neon_content = apply_filters( 'the_content', get_the_content() );
+		$neon_toc     = neon_process_toc_content( str_replace( ']]>', ']]&gt;', $neon_content ) );
+	}
+
+	$neon_toc_items    = $neon_toc['items'] ?? array();
+	$neon_post_classes = array( 'single-essay' );
+	if ( $neon_is_status ) {
+		$neon_post_classes[] = 'single-essay--status';
+	}
+	if ( $neon_toc_items ) {
+		$neon_post_classes[] = 'has-neon-toc';
+	}
 	?>
 	<div class="neon-sheet">
-		<article id="post-<?php the_ID(); ?>" <?php post_class( $neon_is_status ? 'single-essay single-essay--status' : 'single-essay' ); ?>>
+		<article id="post-<?php the_ID(); ?>" <?php post_class( $neon_post_classes ); ?>>
 			<div class="single-header-wrap">
 				<header class="single-header">
 					<div class="neon-eyebrow">
@@ -125,18 +145,10 @@ while ( have_posts() ) :
 				</header>
 			</div>
 
-			<?php if ( has_post_thumbnail() ) : ?>
-				<?php $neon_thumb_caption = wp_get_attachment_caption( (int) get_post_thumbnail_id() ); ?>
+			<?php if ( $neon_has_thumbnail ) : ?>
 				<div class="single-plate-wrap">
 					<figure class="single-plate">
-						<?php
-						the_post_thumbnail(
-							'neon-lead-plate',
-							array(
-								'loading' => 'eager',
-							)
-						);
-						?>
+						<?php echo $neon_thumb_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered by get_the_post_thumbnail(). ?>
 						<?php if ( is_string( $neon_thumb_caption ) && '' !== trim( $neon_thumb_caption ) ) : ?>
 							<figcaption><?php echo esc_html( $neon_thumb_caption ); ?></figcaption>
 						<?php endif; ?>
@@ -144,15 +156,17 @@ while ( have_posts() ) :
 				</div>
 			<?php endif; ?>
 
-			<div class="single-stage<?php echo $neon_has_toc ? ' single-stage--with-toc' : ''; ?>">
+			<div class="single-stage<?php echo $neon_toc_items ? ' single-stage--with-toc' : ''; ?>">
 				<div class="single-column">
-					<?php if ( $neon_has_toc ) : ?>
-						<?php neon_render_toc( 'inline', $neon_post_id ?: null ); ?>
-					<?php endif; ?>
+					<?php neon_render_toc( $neon_toc_items, 'inline' ); ?>
 
 					<div class="neon-prose<?php echo $neon_is_status ? ' neon-prose--status' : ''; ?>">
 						<?php
-						the_content();
+							if ( null === $neon_toc ) {
+								the_content();
+							} else {
+								echo $neon_toc['content']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered as in the_content().
+							}
 
 						wp_link_pages(
 							array(
@@ -172,48 +186,16 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				</div>
 
-				<?php if ( $neon_has_toc ) : ?>
-					<?php neon_render_toc( 'rail', $neon_post_id ?: null ); ?>
-				<?php endif; ?>
+				<?php neon_render_toc( $neon_toc_items ); ?>
 			</div>
 
 			<div class="single-after-wrap">
 				<div class="single-column">
-					<footer class="single-colophon">
-						<div class="single-colophon-row">
-							<div class="single-tags">
-								<?php
-								$neon_tags = get_the_tags();
-								if ( is_array( $neon_tags ) && ! empty( $neon_tags ) ) :
-									echo '<span class="single-tags-label">' . esc_html__( 'Tags', 'neon' ) . '</span>';
-									foreach ( $neon_tags as $neon_tag ) :
-										printf(
-											'<a href="%s" rel="tag">%s</a>',
-											esc_url( get_tag_link( $neon_tag ) ),
-											esc_html( $neon_tag->name )
-										);
-									endforeach;
-								else :
-									printf(
-										'<span class="single-tags-label">%s · %s</span>',
-										esc_html__( 'By', 'neon' ),
-										esc_html( get_the_author() )
-									);
-								endif;
-								?>
-							</div>
-
-							<button
-								type="button"
-								class="neon-copy-link"
-								data-url="<?php echo esc_url( get_permalink() ?: '' ); ?>"
-								data-label="<?php esc_attr_e( 'Copy link', 'neon' ); ?>"
-								data-copied="<?php esc_attr_e( 'Link copied', 'neon' ); ?>"
-							>
-								<?php esc_html_e( 'Copy link', 'neon' ); ?>
-							</button>
-						</div>
-					</footer>
+					<?php
+					if ( is_singular( 'post' ) && ! $neon_is_status ) :
+						get_template_part( 'template-parts/author-card' );
+					endif;
+					?>
 
 					<?php if ( $neon_prev_post instanceof WP_Post || $neon_next_post instanceof WP_Post ) : ?>
 						<nav class="post-spread-nav" aria-label="<?php esc_attr_e( 'Adjacent posts navigation', 'neon' ); ?>">
@@ -250,6 +232,10 @@ while ( have_posts() ) :
 					<?php endif; ?>
 
 					<?php
+					if ( is_singular( 'post' ) && ! $neon_is_status ) :
+						get_template_part( 'template-parts/related-posts' );
+					endif;
+
 					if ( comments_open() || get_comments_number() ) :
 						comments_template();
 					endif;

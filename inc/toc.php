@@ -13,189 +13,126 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Parse H2 and H3 headings in HTML content while skipping code/pre blocks.
+ * Build the TOC and matching anchors from the same rendered page of content.
  *
  * @param string $content Rendered post HTML.
  * @return array{content: string, items: array<int, array{id: string, level: int, text: string, num: string}>}
  */
 function neon_process_toc_content( string $content ): array {
-	// Protect <pre> blocks so literal HTML examples inside code snippets are never touched.
-	$placeholders = array();
-	$protected    = (string) preg_replace_callback(
-		'/<pre\b[^>]*>.*?<\/pre>/is',
-		static function ( array $match ) use ( &$placeholders ): string {
-			$token                  = '<!--NEON_PRE_' . count( $placeholders ) . '-->';
-			$placeholders[ $token ] = $match[0];
-			return $token;
-		},
-		$content
-	);
+	$result = array( 'content' => $content, 'items' => array() );
 
-	$items     = array();
-	$used_ids  = array();
-	$h2_index  = 0;
-	$h3_index  = 0;
-	$seq_index = 0;
+	// Find heading boundaries without treating comments, code samples or quoted attributes as markup.
+	$pattern = <<<'REGEX'
+~<!--.*?(?:-->|\z)(*SKIP)(*F)
+| <(?<ignored>pre|code|script|style|textarea|title)(?=[\s/>])(?:[^<>"']++|"[^"]*"|'[^']*')*+>.*?(?:</\k<ignored>\s*>|\z)(*SKIP)(*F)
+| <(?<closer>/?)(?<name>h[1-6]|template)(?=[\s/>])(?:[^<>"']++|"[^"]*"|'[^']*')*+>
+| </?[a-z][a-z0-9:_-]*(?:[^<>"']++|"[^"]*"|'[^']*')*+>(*SKIP)(*F)~isx
+REGEX;
 
-	$updated = (string) preg_replace_callback(
-		'/<h([23])(\b[^>]*)>(.*?)<\/h\1>/is',
-		static function ( array $match ) use ( &$items, &$used_ids, &$h2_index, &$h3_index, &$seq_index ): string {
-			$level = (int) $match[1];
-			$attrs = $match[2];
-			$inner = $match[3];
-
-			$plain = trim( html_entity_decode( wp_strip_all_tags( $inner ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-			if ( '' === $plain ) {
-				return $match[0];
-			}
-
-			++$seq_index;
-
-			if ( 2 === $level ) {
-				++$h2_index;
-				$h3_index = 0;
-				$num      = sprintf( '%02d', $h2_index );
-			} else {
-				++$h3_index;
-				$num = $h2_index > 0
-					? sprintf( '%02d.%d', $h2_index, $h3_index )
-					: sprintf( '%02d', $h3_index );
-			}
-
-			// Respect an existing heading id if already assigned in the editor.
-			if ( preg_match( '/\bid\s*=\s*(["\'])(.*?)\1/i', $attrs, $id_match ) && '' !== trim( $id_match[2] ) ) {
-				$id        = trim( $id_match[2] );
-				$has_id    = true;
-				$used_ids[ $id ] = true;
-			} else {
-				$has_id = false;
-				$base   = 'section-' . $seq_index;
-				$id     = $base;
-				$suffix = 2;
-				while ( isset( $used_ids[ $id ] ) ) {
-					$id = $base . '-' . $suffix;
-					++$suffix;
-				}
-				$used_ids[ $id ] = true;
-			}
-
-			$items[] = array(
-				'id'    => $id,
-				'level' => $level,
-				'text'  => $plain,
-				'num'   => $num,
-			);
-
-			if ( $has_id ) {
-				return $match[0];
-			}
-
-			return sprintf(
-				'<h%d id="%s"%s>%s</h%d>',
-				$level,
-				esc_attr( $id ),
-				$attrs,
-				$inner,
-				$level
-			);
-		},
-		$protected
-	);
-
-	if ( ! empty( $placeholders ) ) {
-		$updated = strtr( $updated, $placeholders );
+	if ( ! preg_match_all( $pattern, $content, $tags, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+		return $result;
 	}
 
-	return array(
-		'content' => $updated,
-		'items'   => $items,
-	);
-}
+	$headings       = array();
+	$opening        = null;
+	$template_depth = 0;
+	foreach ( $tags as $tag ) {
+		$name       = strtolower( $tag['name'][0] );
+		$is_closing = '' !== $tag['closer'][0];
+		if ( 'template' === $name ) {
+			$template_depth = $is_closing ? max( 0, $template_depth - 1 ) : $template_depth + 1;
+			continue;
+		}
+		if ( $template_depth > 0 ) {
+			continue;
+		}
 
-/**
- * Retrieve cached TOC items & anchored content for a given post.
- *
- * @return array{content: string, items: array<int, array{id: string, level: int, text: string, num: string}>}
- */
-function neon_get_post_toc_data( ?int $post_id = null ): array {
-	static $cache = array();
+		$level = (int) $name[1];
+		if ( ! $is_closing ) {
+			$opening = in_array( $level, array( 2, 3 ), true ) ? $tag : null;
+			continue;
+		}
 
-	$id = $post_id ?? get_the_ID();
-	if ( ! $id || ! neon_get_option( 'show_toc' ) ) {
-		return array(
-			'content' => '',
-			'items'   => array(),
+		if ( null !== $opening && 0 === strcasecmp( $name, $opening['name'][0] ) ) {
+			list( $html, $start ) = $opening[0];
+			$inner_start = $start + strlen( $html );
+			$inner       = substr( $content, $inner_start, $tag[0][1] - $inner_start );
+			$text        = trim( html_entity_decode( wp_strip_all_tags( $inner ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+			if ( '' !== $text ) {
+				$headings[] = array( 'html' => $html, 'start' => $start, 'level' => $level, 'text' => $text );
+			}
+		}
+		$opening = null;
+	}
+
+	if ( count( $headings ) < 2 ) {
+		return $result;
+	}
+
+	// Reserve existing IDs anywhere in the content before assigning any generated anchors.
+	$used_ids = array();
+	$scanner  = new WP_HTML_Tag_Processor( $content );
+	while ( $scanner->next_tag() ) {
+		$id = $scanner->get_attribute( 'id' );
+		if ( is_string( $id ) && '' !== $id ) {
+			$used_ids[ $id ] = true;
+		}
+	}
+
+	$cursor     = 0;
+	$updated    = '';
+	$h2_index   = 0;
+	$h3_index   = 0;
+	$linked_ids = array();
+	foreach ( $headings as $index => $heading ) {
+		$tag = new WP_HTML_Tag_Processor( $heading['html'] );
+		$tag->next_tag();
+		$id = $tag->get_attribute( 'id' );
+
+		if ( ! is_string( $id ) || '' === trim( $id ) || isset( $linked_ids[ $id ] ) ) {
+			$base   = 'section-' . ( $index + 1 );
+			$id     = $base;
+			$suffix = 2;
+			while ( isset( $used_ids[ $id ] ) ) {
+				$id = $base . '-' . $suffix;
+				++$suffix;
+			}
+			$tag->set_attribute( 'id', $id );
+			$used_ids[ $id ] = true;
+		}
+		$linked_ids[ $id ] = true;
+
+		if ( 2 === $heading['level'] ) {
+			++$h2_index;
+			$h3_index = 0;
+			$num      = sprintf( '%02d', $h2_index );
+		} else {
+			++$h3_index;
+			$num = $h2_index > 0 ? sprintf( '%02d.%d', $h2_index, $h3_index ) : sprintf( '%02d', $h3_index );
+		}
+
+		$result['items'][] = array(
+			'id'    => $id,
+			'level' => $heading['level'],
+			'text'  => $heading['text'],
+			'num'   => $num,
 		);
+
+		$updated .= substr( $content, $cursor, $heading['start'] - $cursor ) . $tag->get_updated_html();
+		$cursor   = $heading['start'] + strlen( $heading['html'] );
 	}
 
-	if ( isset( $cache[ $id ] ) ) {
-		return $cache[ $id ];
-	}
-
-	$post = get_post( $id );
-	if ( ! $post instanceof WP_Post ) {
-		return array(
-			'content' => '',
-			'items'   => array(),
-		);
-	}
-
-	// Parse raw post blocks/content for headings cleanly without infinite filter recursion.
-	$raw_html = function_exists( 'do_blocks' ) ? do_blocks( $post->post_content ) : $post->post_content;
-	$parsed   = neon_process_toc_content( $raw_html );
-
-	// Only activate TOC when a piece actually contains at least 2 headings.
-	if ( count( $parsed['items'] ) < 2 ) {
-		$parsed['items'] = array();
-	}
-
-	$cache[ $id ] = $parsed;
-	return $parsed;
+	$result['content'] = $updated . substr( $content, $cursor );
+	return $result;
 }
-
-/**
- * Check whether the current singular post should display a TOC.
- */
-function neon_has_toc( ?int $post_id = null ): bool {
-	$id = $post_id ?? get_the_ID();
-	if ( $id && has_post_format( 'status', $id ) ) {
-		return false;
-	}
-
-	$data = neon_get_post_toc_data( $id ?: null );
-	return count( $data['items'] ) >= 2;
-}
-
-/**
- * Inject matching heading ids into rendered single-post HTML via the_content filter.
- */
-function neon_inject_heading_ids( string $content ): string {
-	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
-		return $content;
-	}
-
-	if ( ! neon_get_option( 'show_toc' ) || has_post_format( 'status' ) ) {
-		return $content;
-	}
-
-	$parsed = neon_process_toc_content( $content );
-	if ( count( $parsed['items'] ) < 2 ) {
-		return $content;
-	}
-
-	return $parsed['content'];
-}
-add_filter( 'the_content', 'neon_inject_heading_ids', 12 );
 
 /**
  * Output the Table of Contents markup.
  *
+ * @param array<int, array{id: string, level: int, text: string, num: string}> $items TOC headings.
  * @param string $variant Either 'rail' (desktop sticky sidebar) or 'inline' (collapsible mobile details).
  */
-function neon_render_toc( string $variant = 'rail', ?int $post_id = null ): void {
-	$data  = neon_get_post_toc_data( $post_id );
-	$items = $data['items'];
-
+function neon_render_toc( array $items, string $variant = 'rail' ): void {
 	if ( count( $items ) < 2 ) {
 		return;
 	}
@@ -205,9 +142,9 @@ function neon_render_toc( string $variant = 'rail', ?int $post_id = null ): void
 		$list_markup .= sprintf(
 			'<li class="neon-toc-item is-level-%d"><a class="neon-toc-link" href="#%s"><span class="neon-toc-num">%s</span><span class="neon-toc-text">%s</span></a></li>',
 			(int) $item['level'],
-			esc_attr( $item['id'] ),
+			rawurlencode( $item['id'] ),
 			esc_html( $item['num'] ),
-			esc_html( $item['text'] )
+			htmlspecialchars( $item['text'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' )
 		);
 	}
 	$list_markup .= '</ol>';
