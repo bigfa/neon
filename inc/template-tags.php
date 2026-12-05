@@ -440,6 +440,15 @@ function neon_get_cdn_thumb_spec( string $size ): array {
 		);
 	}
 
+	if ( 'neon-cat-plate' === $size ) {
+		return array(
+			'width'   => 640,
+			'height'  => 400,
+			'crop'    => true,
+			'wp_size' => 'medium_large',
+		);
+	}
+
 	if ( 'neon-related-thumb' === $size ) {
 		return array(
 			'width'   => 180,

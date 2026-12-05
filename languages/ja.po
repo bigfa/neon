@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T10:56:58+00:00\n"
+"POT-Creation-Date: 2026-12-05T14:04:56+00:00\n"
 "PO-Revision-Date: 2026-12-04 16:45+0800\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: neon\n"
@@ -61,13 +61,16 @@ msgid "Recent"
 msgstr "最近の文章 / RECENT"
 
 #. translators: %s: formatted count of matching posts
+#. translators: %s: formatted count of posts in this category
 #: archive.php:43
+#: page-templates/template-categories.php:323
 #, php-format
 msgid "%s entry"
 msgid_plural "%s entries"
 msgstr[0] "全 %s 篇"
 
 #: archive.php:51
+#: page-templates/template-categories.php:197
 msgid "Browse all archives"
 msgstr "すべてのアーカイブを見る"
 
@@ -141,7 +144,7 @@ msgid "Name"
 msgstr "お名前"
 
 #: comments.php:116
-#: inc/template-tags.php:1081
+#: inc/template-tags.php:1090
 msgid "Email"
 msgstr "メールアドレス"
 
@@ -435,6 +438,7 @@ msgstr "完全な URL（メールはアドレスのみ）を入力してくだ�
 
 #. translators: %s: formatted word/character count
 #: inc/template-tags.php:71
+#: page-templates/template-archives.php:327
 #: template-parts/content-index-row.php:29
 #, php-format
 msgid "%s word"
@@ -475,9 +479,7 @@ msgid "%sk"
 msgstr "%sk"
 
 #: inc/template-tags.php:276
-#: page-templates/template-archives.php:194
-#: page-templates/template-archives.php:259
-#: page-templates/template-archives.php:334
+#: page-templates/template-archives.php:43
 #: single.php:74
 #: single.php:77
 #: template-parts/content-index-row.php:22
@@ -488,7 +490,7 @@ msgid "Status"
 msgstr "短記"
 
 #: inc/template-tags.php:277
-#: inc/template-tags.php:1262
+#: inc/template-tags.php:1271
 #: single.php:33
 msgctxt "comment date and time format"
 msgid "Y.m.d H:i"
@@ -501,128 +503,127 @@ msgctxt "post serial number"
 msgid "No. %03d"
 msgstr "No. %03d"
 
-#: inc/template-tags.php:971
+#: inc/template-tags.php:980
 msgctxt "previous page"
 msgid "Previous"
 msgstr "前のページ"
 
-#: inc/template-tags.php:972
+#: inc/template-tags.php:981
 msgctxt "next page"
 msgid "Next"
 msgstr "次のページ"
 
-#: inc/template-tags.php:980
+#: inc/template-tags.php:989
 msgid "Posts pagination"
 msgstr "記事のページ送り"
 
-#: inc/template-tags.php:999
+#: inc/template-tags.php:1008
 msgctxt "post format archive eyebrow"
 msgid "Status"
 msgstr "短記 / STATUS"
 
-#: inc/template-tags.php:1002
+#: inc/template-tags.php:1011
 msgid "Category"
 msgstr "カテゴリー / CATEGORY"
 
-#: inc/template-tags.php:1005
+#: inc/template-tags.php:1014
 msgid "Tag"
 msgstr "タグ / TAG"
 
-#: inc/template-tags.php:1008
-#: inc/template-tags.php:1247
+#: inc/template-tags.php:1017
+#: inc/template-tags.php:1256
 #: page-templates/template-about.php:67
 #: template-parts/author-card.php:83
 msgid "Author"
 msgstr "著者"
 
-#: inc/template-tags.php:1011
-#: page-templates/template-archives.php:299
+#: inc/template-tags.php:1020
 msgid "Year"
 msgstr "年"
 
-#: inc/template-tags.php:1014
+#: inc/template-tags.php:1023
 msgid "Month"
 msgstr "月別 / MONTH"
 
-#: inc/template-tags.php:1017
+#: inc/template-tags.php:1026
 msgid "Day"
 msgstr "日別 / DAY"
 
-#: inc/template-tags.php:1020
+#: inc/template-tags.php:1029
 msgid "Archive"
 msgstr "アーカイブ / ARCHIVE"
 
-#: inc/template-tags.php:1031
+#: inc/template-tags.php:1040
 msgid "GitHub"
 msgstr "GitHub"
 
-#: inc/template-tags.php:1036
+#: inc/template-tags.php:1045
 msgid "X (Twitter)"
 msgstr "X (Twitter)"
 
-#: inc/template-tags.php:1041
+#: inc/template-tags.php:1050
 msgid "Instagram"
 msgstr "Instagram"
 
-#: inc/template-tags.php:1046
+#: inc/template-tags.php:1055
 msgid "Threads"
 msgstr "Threads"
 
-#: inc/template-tags.php:1051
+#: inc/template-tags.php:1060
 msgid "Telegram"
 msgstr "Telegram"
 
-#: inc/template-tags.php:1056
+#: inc/template-tags.php:1065
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: inc/template-tags.php:1061
+#: inc/template-tags.php:1070
 msgid "Bluesky"
 msgstr "Bluesky"
 
-#: inc/template-tags.php:1066
+#: inc/template-tags.php:1075
 msgid "Weibo"
 msgstr "Weibo"
 
-#: inc/template-tags.php:1071
+#: inc/template-tags.php:1080
 msgid "Douban"
 msgstr "豆瓣"
 
-#: inc/template-tags.php:1076
+#: inc/template-tags.php:1085
 msgid "Bilibili"
 msgstr "Bilibili"
 
 #. translators: %s: linked site name
-#: inc/template-tags.php:1126
+#: inc/template-tags.php:1135
 #: page-templates/template-links.php:309
 msgid "RSS Feed"
 msgstr "RSS フィード"
 
-#: inc/template-tags.php:1143
+#: inc/template-tags.php:1152
 msgid "Social links"
 msgstr "SNS リンク"
 
-#: inc/template-tags.php:1163
+#: inc/template-tags.php:1172
 msgid "Pingback"
 msgstr "ピンバック"
 
-#: inc/template-tags.php:1165
-#: inc/template-tags.php:1282
+#: inc/template-tags.php:1174
+#: inc/template-tags.php:1291
 #: single.php:147
 msgid "Edit"
 msgstr "編集"
 
-#: inc/template-tags.php:1215
+#: inc/template-tags.php:1224
 msgid "Reply"
 msgstr "返信"
 
 #. translators: %s: parent comment author name
-#: inc/template-tags.php:1253
+#: inc/template-tags.php:1262
 #, php-format
 msgid "In reply to %s"
 msgstr "%s への返信"
 
-#: inc/template-tags.php:1268
+#: inc/template-tags.php:1277
 msgid "Your comment is awaiting moderation and will appear once approved."
 msgstr "コメントは承認待ちです。確認後に表示されます。"
 
@@ -695,7 +696,8 @@ msgid "What I’m doing now"
 msgstr "最近の近況"
 
 #: page-templates/template-about.php:106
-#: page-templates/template-archives.php:131
+#: page-templates/template-archives.php:432
+#: page-templates/template-categories.php:374
 #: page-templates/template-links.php:343
 #: page-templates/template-now.php:79
 #: page.php:71
@@ -703,7 +705,8 @@ msgid "Page pagination"
 msgstr "ページの分割送り"
 
 #: page-templates/template-about.php:106
-#: page-templates/template-archives.php:131
+#: page-templates/template-archives.php:432
+#: page-templates/template-categories.php:374
 #: page-templates/template-links.php:343
 #: page-templates/template-now.php:79
 #: page.php:71
@@ -712,57 +715,12 @@ msgid "Pages:"
 msgstr "頁："
 
 #. Template Name of the theme
-#: page-templates/template-archives.php:117
+#: page-templates/template-archives.php:150
 msgid "Archives"
 msgstr "アーカイブ"
 
-#: page-templates/template-archives.php:139
-msgid "Site statistics"
-msgstr "サイト統計"
-
-#: page-templates/template-archives.php:141
-msgid "Essays"
-msgstr "記事数"
-
-#: page-templates/template-archives.php:145
-msgid "Total words"
-msgstr "累計文字数"
-
-#: page-templates/template-archives.php:149
-#: page-templates/template-archives.php:180
-#: page-templates/template-archives.php:320
-msgid "Categories"
-msgstr "カテゴリー"
-
-#: page-templates/template-archives.php:153
-msgid "Span"
-msgstr "記録期間"
-
-#: page-templates/template-archives.php:162
-#: page-templates/template-archives.php:300
-msgid "Jump to year"
-msgstr "年へ移動"
-
-#: page-templates/template-archives.php:175
-#: page-templates/template-archives.php:296
-msgid "Category and tag index"
-msgstr "カテゴリー・タグ一覧"
-
-#: page-templates/template-archives.php:206
-#: page-templates/template-archives.php:348
-#: single.php:209
-msgid "Tags"
-msgstr "タグ"
-
-#. translators: %d: post count in this year
-#: page-templates/template-archives.php:239
-#: template-parts/loop-index.php:35
-#, php-format
-msgid "%d essay"
-msgid_plural "%d essays"
-msgstr[0] "%02d 篇"
-
-#: page-templates/template-archives.php:265
+#: page-templates/template-archives.php:40
+#: page-templates/template-categories.php:23
 #: page-templates/template-links.php:23
 #: page-templates/template-now.php:62
 #: single.php:32
@@ -773,6 +731,104 @@ msgstr[0] "%02d 篇"
 msgctxt "post date format"
 msgid "Y.m.d"
 msgstr "Y.m.d"
+
+#: page-templates/template-archives.php:41
+#: template-parts/content-index-row.php:37
+msgctxt "short month.day format in yearly index"
+msgid "m.d"
+msgstr "m.d"
+
+#: page-templates/template-archives.php:42
+#: template-parts/content-status.php:80
+msgctxt "short time format for status notes"
+msgid "H:i"
+msgstr "H:i"
+
+#: page-templates/template-archives.php:161
+msgid "Browse all categories"
+msgstr "すべてのカテゴリーを見る"
+
+#: page-templates/template-archives.php:168
+msgid "Site statistics"
+msgstr "サイト統計"
+
+#: page-templates/template-archives.php:170
+#: page-templates/template-categories.php:162
+msgid "Essays"
+msgstr "記事数"
+
+#: page-templates/template-archives.php:174
+msgid "Total words"
+msgstr "累計文字数"
+
+#. Template Name of the theme
+#: page-templates/template-archives.php:178
+#: page-templates/template-archives.php:246
+#: page-templates/template-categories.php:158
+#: page-templates/template-categories.php:186
+msgid "Categories"
+msgstr "カテゴリー"
+
+#: page-templates/template-archives.php:182
+msgid "Span"
+msgstr "記録期間"
+
+#: page-templates/template-archives.php:195
+msgid "Jump to year"
+msgstr "年へ移動"
+
+#: page-templates/template-archives.php:214
+msgid "Category and tag index"
+msgstr "カテゴリー・タグ一覧"
+
+#. translators: %s: formatted category count
+#: page-templates/template-archives.php:221
+#, php-format
+msgid "%s category"
+msgid_plural "%s categories"
+msgstr[0] "%s カテゴリー"
+
+#. translators: %s: formatted tag count
+#: page-templates/template-archives.php:235
+#, php-format
+msgid "%s tag"
+msgid_plural "%s tags"
+msgstr[0] "%s タグ"
+
+#: page-templates/template-archives.php:272
+#: page-templates/template-categories.php:167
+#: single.php:209
+msgid "Tags"
+msgstr "タグ"
+
+#. translators: %d: post count in this year
+#: page-templates/template-archives.php:320
+#: template-parts/loop-index.php:35
+#, php-format
+msgid "%d essay"
+msgid_plural "%d essays"
+msgstr[0] "%02d 篇"
+
+#: page-templates/template-archives.php:365
+#: single.php:90
+msgid "Essay"
+msgstr "随筆 / ESSAY"
+
+#. translators: %d: compact reading duration in minutes
+#: page-templates/template-archives.php:393
+#, php-format
+msgctxt "compact reading time in archives card"
+msgid "%d min"
+msgstr "%d 分"
+
+#: page-templates/template-categories.php:173
+#: page-templates/template-links.php:132
+msgid "Updated"
+msgstr "最終更新"
+
+#: page-templates/template-categories.php:204
+msgid "Category overview"
+msgstr "カテゴリー統計"
 
 #. Template Name of the theme
 #: page-templates/template-links.php:144
@@ -790,10 +846,6 @@ msgstr "グループ"
 #: page-templates/template-links.php:126
 msgid "Feeds"
 msgstr "フィード"
-
-#: page-templates/template-links.php:132
-msgid "Updated"
-msgstr "最終更新"
 
 #: page-templates/template-links.php:171
 msgid "Link groups"
@@ -901,10 +953,6 @@ msgctxt "compact search submit button"
 msgid "Go"
 msgstr "探す"
 
-#: single.php:90
-msgid "Essay"
-msgstr "随筆 / ESSAY"
-
 #. translators: %s: formatted modified date
 #: single.php:123
 #, php-format
@@ -987,11 +1035,6 @@ msgstr "ウェブサイト"
 msgid "Pinned"
 msgstr "固定"
 
-#: template-parts/content-index-row.php:37
-msgctxt "short month.day format in yearly index"
-msgid "m.d"
-msgstr "m.d"
-
 #: template-parts/content-lead.php:19
 msgid "Featured · Pinned"
 msgstr "特選 · 固定"
@@ -1023,11 +1066,6 @@ msgstr "まだ記事がありません"
 #: template-parts/content-none.php:30
 msgid "There are currently no published essays available to read."
 msgstr "現在公開されている文章はありません。"
-
-#: template-parts/content-status.php:80
-msgctxt "short time format for status notes"
-msgid "H:i"
-msgstr "H:i"
 
 #: template-parts/content-status.php:87
 msgid "Read more"
