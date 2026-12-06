@@ -306,8 +306,6 @@ while ( have_posts() ) :
 								</a>
 
 								<div class="cats-card-body">
-									<span class="cats-card-watermark" aria-hidden="true"><?php echo esc_html( (string) $neon_cnt ); ?></span>
-
 									<div class="cats-card-kicker">
 										<span class="cats-card-index">
 											<span class="cats-card-num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $neon_idx + 1 ) ); ?></span>

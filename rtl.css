@@ -273,19 +273,6 @@
 	margin-right: auto;
 }
 
-.archives-card.is-status .archives-card-link {
-	border-left: 1px solid var(--neon-rule);
-	border-right: 2px solid var(--neon-accent);
-	padding-left: 1rem;
-	padding-right: calc(1rem - 1px);
-}
-
-.archives-card.is-status .archives-card-link:hover,
-.archives-card.is-status .archives-card-link:focus-visible {
-	border-left-color: var(--neon-faint);
-	border-right-color: var(--neon-accent);
-}
-
 @media (max-width: 960px) {
 	.archives-colophon {
 		padding-right: 0;
@@ -308,21 +295,12 @@
 	border-right: 1px solid var(--neon-rule-soft);
 }
 
-.cats-card-watermark {
-	right: auto;
-	left: 0.25rem;
-}
-
-.cats-card-desc {
-	padding-right: 0;
-	padding-left: 3.25rem;
-}
-
 .cats-card-arrow {
 	transform: translateX(3px);
 }
 
-.links-card:hover .links-card-arrow {
+.links-card:hover .links-card-arrow,
+.links-card:focus-within .links-card-arrow {
 	transform: translate(-2px, -2px);
 }
 
@@ -330,13 +308,14 @@
 	padding-right: 0;
 }
 
-.neon-links-prose > ul:has(> li > a:first-child) > li {
-	padding: 1.05rem 2.15rem 1.05rem 0;
+.neon-links-prose > ul:has(> li > a:first-child) > li::before {
+	right: auto;
+	left: 0.5rem;
 }
 
-.neon-links-prose > ul:has(> li > a:first-child) > li::before {
-	left: auto;
-	right: 0;
+.neon-links-prose > ul:has(> li > a:first-child) > li > a:first-child {
+	padding-right: 0;
+	padding-left: 1.65rem;
 }
 
 @media (max-width: 960px) {

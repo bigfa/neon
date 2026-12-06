@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T14:04:56+00:00\n"
+"POT-Creation-Date: 2026-12-05T15:07:12+00:00\n"
 "PO-Revision-Date: 2026-12-04 16:45+0800\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: neon\n"
@@ -438,7 +438,7 @@ msgstr "完全な URL（メールはアドレスのみ）を入力してくだ�
 
 #. translators: %s: formatted word/character count
 #: inc/template-tags.php:71
-#: page-templates/template-archives.php:327
+#: page-templates/template-archives.php:325
 #: template-parts/content-index-row.php:29
 #, php-format
 msgid "%s word"
@@ -595,7 +595,7 @@ msgstr "Bilibili"
 
 #. translators: %s: linked site name
 #: inc/template-tags.php:1135
-#: page-templates/template-links.php:309
+#: page-templates/template-links.php:347
 msgid "RSS Feed"
 msgstr "RSS フィード"
 
@@ -696,18 +696,18 @@ msgid "What I’m doing now"
 msgstr "最近の近況"
 
 #: page-templates/template-about.php:106
-#: page-templates/template-archives.php:432
+#: page-templates/template-archives.php:430
 #: page-templates/template-categories.php:374
-#: page-templates/template-links.php:343
+#: page-templates/template-links.php:376
 #: page-templates/template-now.php:79
 #: page.php:71
 msgid "Page pagination"
 msgstr "ページの分割送り"
 
 #: page-templates/template-about.php:106
-#: page-templates/template-archives.php:432
+#: page-templates/template-archives.php:430
 #: page-templates/template-categories.php:374
-#: page-templates/template-links.php:343
+#: page-templates/template-links.php:376
 #: page-templates/template-now.php:79
 #: page.php:71
 #: single.php:181
@@ -802,27 +802,27 @@ msgid "Tags"
 msgstr "タグ"
 
 #. translators: %d: post count in this year
-#: page-templates/template-archives.php:320
+#: page-templates/template-archives.php:318
 #: template-parts/loop-index.php:35
 #, php-format
 msgid "%d essay"
 msgid_plural "%d essays"
 msgstr[0] "%02d 篇"
 
-#: page-templates/template-archives.php:365
+#: page-templates/template-archives.php:363
 #: single.php:90
 msgid "Essay"
 msgstr "随筆 / ESSAY"
 
 #. translators: %d: compact reading duration in minutes
-#: page-templates/template-archives.php:393
+#: page-templates/template-archives.php:391
 #, php-format
 msgctxt "compact reading time in archives card"
 msgid "%d min"
 msgstr "%d 分"
 
 #: page-templates/template-categories.php:173
-#: page-templates/template-links.php:132
+#: page-templates/template-links.php:160
 msgid "Updated"
 msgstr "最終更新"
 
@@ -831,42 +831,47 @@ msgid "Category overview"
 msgstr "カテゴリー統計"
 
 #. Template Name of the theme
-#: page-templates/template-links.php:144
+#: page-templates/template-links.php:172
 msgid "Links"
 msgstr "リンク集"
 
-#: page-templates/template-links.php:115
+#: page-templates/template-links.php:119
+msgctxt "uncategorized link group heading"
+msgid "Other"
+msgstr "その他"
+
+#: page-templates/template-links.php:143
 msgid "Sites"
 msgstr "収録サイト"
 
-#: page-templates/template-links.php:120
+#: page-templates/template-links.php:148
 msgid "Groups"
 msgstr "グループ"
 
-#: page-templates/template-links.php:126
+#: page-templates/template-links.php:154
 msgid "Feeds"
 msgstr "フィード"
 
-#: page-templates/template-links.php:171
+#: page-templates/template-links.php:199
 msgid "Link groups"
 msgstr "リンクグループ"
 
 #. translators: %s: formatted count of sites in this link group
-#: page-templates/template-links.php:205
+#: page-templates/template-links.php:246
 #, php-format
 msgid "%s site"
 msgid_plural "%s sites"
 msgstr[0] "%s 件"
 
 #. translators: %s: linked site name
-#: page-templates/template-links.php:308
+#: page-templates/template-links.php:346
 #, php-format
 msgid "%s RSS feed"
 msgstr "%s の RSS フィード"
 
-#: page-templates/template-links.php:336
-msgid "Add headings and ordinary unordered lists in the page editor (each item written as “Site Link — short note”) to render a clean two-column directory with no extra plugins."
-msgstr "固定ページエディターで見出しと通常の箇条書き（各行を「サイトリンク — 一言メモ」形式）を書くだけで、プラグイン不要の2段組リンク目録として組版されます。"
+#: page-templates/template-links.php:369
+msgid "Add headings and ordinary unordered lists in the page editor (each item written as “Site Link — short note”) to render a clean directory with no extra plugins."
+msgstr "固定ページエディターで見出しと通常の箇条書き（各行を「サイトリンク — 一言メモ」形式）を書くだけで、プラグイン不要のリンク目録として組版されます。"
 
 #. Template Name of the theme
 #: page-templates/template-now.php:44
