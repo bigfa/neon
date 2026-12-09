@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $neon_search_id = wp_unique_id( 'neon-search-' );
-$neon_arrow     = is_rtl() ? '←' : '→';
+$neon_arrow     = neon_get_icon( 'arrow-forward' );
 ?>
 <form role="search" method="get" class="neon-search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 	<label for="<?php echo esc_attr( $neon_search_id ); ?>" class="neon-search-label-prefix">
@@ -29,12 +29,7 @@ $neon_arrow     = is_rtl() ? '←' : '→';
 		autocomplete="off"
 	>
 	<button type="submit" class="neon-search-submit">
-		<?php
-		printf(
-			'%s <span aria-hidden="true">%s</span>',
-			esc_html_x( 'Go', 'compact search submit button', 'neon' ),
-			esc_html( $neon_arrow )
-		);
-		?>
+		<?php echo esc_html_x( 'Go', 'compact search submit button', 'neon' ); ?>
+		<?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
 	</button>
 </form>

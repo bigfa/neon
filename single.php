@@ -27,8 +27,8 @@ while ( have_posts() ) :
 	$neon_is_modified  = ( $neon_mod_time - $neon_pub_time ) > DAY_IN_SECONDS;
 	$neon_prev_post    = get_previous_post();
 	$neon_next_post    = get_next_post();
-	$neon_prev_arrow   = is_rtl() ? '→' : '←';
-	$neon_next_arrow   = is_rtl() ? '←' : '→';
+	$neon_prev_arrow   = neon_get_icon( 'arrow-back' );
+	$neon_next_arrow   = neon_get_icon( 'arrow-forward' );
 	$neon_date_format  = _x( 'Y.m.d', 'post date format', 'neon' );
 	$neon_dt_format    = _x( 'Y.m.d H:i', 'comment date and time format', 'neon' );
 	$neon_comment_num  = (int) get_comments_number();
@@ -239,7 +239,7 @@ while ( have_posts() ) :
 								<?php if ( $neon_prev_post instanceof WP_Post ) : ?>
 									<a class="post-spread-link" href="<?php echo esc_url( get_permalink( $neon_prev_post ) ?: '' ); ?>" rel="prev">
 										<span class="post-spread-dir">
-											<span aria-hidden="true"><?php echo esc_html( $neon_prev_arrow ); ?></span> <?php echo esc_html_x( 'Previous', 'previous post', 'neon' ); ?>
+											<?php echo $neon_prev_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?> <?php echo esc_html_x( 'Previous', 'previous post', 'neon' ); ?>
 											<span class="neon-meta-sep" aria-hidden="true">·</span>
 											<?php echo esc_html( get_the_date( $neon_date_format, $neon_prev_post ) ); ?>
 										</span>
@@ -256,7 +256,7 @@ while ( have_posts() ) :
 										<span class="post-spread-dir">
 											<?php echo esc_html( get_the_date( $neon_date_format, $neon_next_post ) ); ?>
 											<span class="neon-meta-sep" aria-hidden="true">·</span>
-											<?php echo esc_html_x( 'Next', 'next post', 'neon' ); ?> <span aria-hidden="true"><?php echo esc_html( $neon_next_arrow ); ?></span>
+											<?php echo esc_html_x( 'Next', 'next post', 'neon' ); ?> <?php echo $neon_next_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
 										</span>
 										<span class="post-spread-title"><?php echo esc_html( neon_get_post_label( $neon_next_post ) ); ?></span>
 									</a>

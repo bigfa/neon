@@ -52,8 +52,8 @@ $neon_avatar     = (bool) get_option( 'show_avatars' )
 	)
 	: '';
 $neon_has_avatar = is_string( $neon_avatar ) && '' !== trim( $neon_avatar );
-$neon_arrow      = is_rtl() ? '←' : '→';
-$neon_ext_arrow  = is_rtl() ? '↖' : '↗';
+$neon_arrow      = neon_get_icon( 'arrow-forward' );
+$neon_ext_arrow  = neon_get_icon( 'arrow-external' );
 
 $neon_card_classes = array( 'author-card' );
 if ( $neon_has_avatar ) {
@@ -105,13 +105,13 @@ if ( ! $neon_has_bio ) {
 		<div class="author-card-links">
 			<a class="author-card-link" href="<?php echo esc_url( $neon_archive_url ); ?>">
 				<span><?php esc_html_e( 'More essays', 'neon' ); ?></span>
-				<span class="arrow" aria-hidden="true"><?php echo esc_html( $neon_arrow ); ?></span>
+				<span class="arrow" aria-hidden="true"><?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></span>
 			</a>
 			<?php if ( '' !== $neon_site_url ) : ?>
 				<span class="neon-meta-sep" aria-hidden="true">·</span>
 				<a class="author-card-link" href="<?php echo esc_url( $neon_site_url ); ?>" target="_blank" rel="noopener noreferrer">
 					<span><?php esc_html_e( 'Website', 'neon' ); ?></span>
-					<span aria-hidden="true"><?php echo esc_html( $neon_ext_arrow ); ?></span>
+					<?php echo $neon_ext_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
 				</a>
 			<?php endif; ?>
 		</div>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Archive template (category, tag, date, author) matching the homepage list style.
+ * Archive template with an optional card layout for categories.
  *
  * @package Neon
  */
@@ -18,8 +18,9 @@ $neon_total        = (int) $wp_query->found_posts;
 $neon_archives_url = neon_get_template_page_url( 'page-templates/template-archives.php' );
 $neon_desc         = get_the_archive_description();
 $neon_layout       = (string) neon_get_option( 'home_layout' );
-$neon_is_stream    = 'index' !== $neon_layout;
-$neon_arrow        = is_rtl() ? '←' : '→';
+$neon_is_cards     = is_category() && neon_category_uses_cards( get_queried_object_id() );
+$neon_is_stream    = ! $neon_is_cards && 'index' !== $neon_layout;
+$neon_arrow        = neon_get_icon( 'arrow-forward' );
 ?>
 
 <div class="neon-sheet">
@@ -48,14 +49,23 @@ $neon_arrow        = is_rtl() ? '←' : '→';
 			<?php if ( '' !== $neon_archives_url ) : ?>
 				<span class="neon-meta-sep" aria-hidden="true">·</span>
 				<a href="<?php echo esc_url( $neon_archives_url ); ?>">
-					<?php esc_html_e( 'Browse all archives', 'neon' ); ?> <span aria-hidden="true"><?php echo esc_html( $neon_arrow ); ?></span>
+					<?php esc_html_e( 'Browse all archives', 'neon' ); ?> <?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
 				</a>
 			<?php endif; ?>
 		</div>
 	</header>
 
 	<?php if ( have_posts() ) : ?>
-		<?php if ( $neon_is_stream ) : ?>
+		<?php if ( $neon_is_cards ) : ?>
+			<div class="category-post-grid">
+				<?php
+				while ( have_posts() ) :
+					the_post();
+					get_template_part( 'template-parts/content', 'card' );
+				endwhile;
+				?>
+			</div>
+		<?php elseif ( $neon_is_stream ) : ?>
 			<div class="entry-stream">
 				<?php
 				while ( have_posts() ) :

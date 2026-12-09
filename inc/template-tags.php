@@ -966,25 +966,98 @@ function neon_get_template_page_url( string $template_file ): string {
 }
 
 /**
+ * Return a crisp, platform-independent inline SVG icon.
+ *
+ * Semantic directional names mirror automatically when is_rtl() is active so
+ * arrows never fall back to inconsistent OS / emoji glyphs.
+ *
+ * @param string $name  Icon key: arrow-forward, arrow-back, arrow-up, arrow-down, arrow-external, reply.
+ * @param string $class Optional extra CSS class(es).
+ */
+function neon_get_icon( string $name, string $class = '' ): string {
+	$rtl = is_rtl();
+
+	$map = array(
+		'arrow-forward'  => $rtl ? 'arrow-left' : 'arrow-right',
+		'arrow-back'     => $rtl ? 'arrow-right' : 'arrow-left',
+		'arrow-external' => $rtl ? 'arrow-up-left' : 'arrow-up-right',
+		'reply'          => $rtl ? 'corner-down-left' : 'corner-down-right',
+	);
+
+	$resolved = $map[ $name ] ?? $name;
+
+	$paths = array(
+		'arrow-right'       => '<path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/>',
+		'arrow-left'        => '<path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5"/>',
+		'arrow-up'          => '<path d="M8 13.5v-11M3.5 7L8 2.5 12.5 7"/>',
+		'arrow-down'        => '<path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/>',
+		'arrow-up-right'    => '<path d="M4.25 11.75L11.75 4.25M5.75 4.25h6v6"/>',
+		'arrow-up-left'     => '<path d="M11.75 11.75L4.25 4.25M10.25 4.25h-6v6"/>',
+		'corner-down-right' => '<path d="M3.5 3.5v5.25a1.25 1.25 0 0 0 1.25 1.25H12.5M9.25 6.75L12.5 10l-3.25 3.25"/>',
+		'corner-down-left'  => '<path d="M12.5 3.5v5.25a1.25 1.25 0 0 1-1.25 1.25H3.5M6.75 6.75L3.5 10l3.25 3.25"/>',
+	);
+
+	if ( ! isset( $paths[ $resolved ] ) ) {
+		return '';
+	}
+
+	$classes = trim( 'neon-icon neon-icon--' . sanitize_html_class( $name ) . ' ' . $class );
+
+	return sprintf(
+		'<svg class="%s" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>',
+		esc_attr( $classes ),
+		$paths[ $resolved ]
+	);
+}
+
+/**
+ * Allowed HTML map for pagination links containing inline SVG icons.
+ *
+ * @return array<string, array<string, bool>>
+ */
+function neon_pagination_allowed_html(): array {
+	$allowed        = wp_kses_allowed_html( 'post' );
+	$allowed['svg'] = array(
+		'class'           => true,
+		'viewbox'         => true,
+		'width'           => true,
+		'height'          => true,
+		'fill'            => true,
+		'stroke'          => true,
+		'stroke-width'    => true,
+		'stroke-linecap'  => true,
+		'stroke-linejoin' => true,
+		'aria-hidden'     => true,
+		'focusable'       => true,
+	);
+	$allowed['path'] = array(
+		'd' => true,
+	);
+	return $allowed;
+}
+
+/**
  * Render clean book-folio pagination for listing templates.
  */
 function neon_render_pagination(): void {
-	$prev_arrow = is_rtl() ? '→' : '←';
-	$next_arrow = is_rtl() ? '←' : '→';
+	$prev_icon = neon_get_icon( 'arrow-back' );
+	$next_icon = neon_get_icon( 'arrow-forward' );
 
 	$links = paginate_links(
 		array(
 			'type'      => 'array',
 			'mid_size'  => 1,
 			'end_size'  => 1,
-			'prev_text' => sprintf( '<span class="page-arrow" aria-hidden="true">%s</span> %s', $prev_arrow, esc_html_x( 'Previous', 'previous page', 'neon' ) ),
-			'next_text' => sprintf( '%s <span class="page-arrow" aria-hidden="true">%s</span>', esc_html_x( 'Next', 'next page', 'neon' ), $next_arrow ),
+			'prev_text' => sprintf( '<span class="page-arrow" aria-hidden="true">%s</span> %s', $prev_icon, esc_html_x( 'Previous', 'previous page', 'neon' ) ),
+			'next_text' => sprintf( '%s <span class="page-arrow" aria-hidden="true">%s</span>', esc_html_x( 'Next', 'next page', 'neon' ), $next_icon ),
 		)
 	);
 
 	if ( empty( $links ) || ! is_array( $links ) ) {
 		return;
 	}
+
+	$allowed_html = neon_pagination_allowed_html();
 
 	echo '<nav class="folio-pagination" aria-label="' . esc_attr__( 'Posts pagination', 'neon' ) . '">';
 	echo '<ul class="folio-pagination-list">';
@@ -993,7 +1066,7 @@ function neon_render_pagination(): void {
 		printf(
 			'<li class="folio-pagination-item%s">%s</li>',
 			$is_current ? ' is-current' : '',
-			wp_kses_post( $link )
+			wp_kses( $link, $allowed_html )
 		);
 	}
 	echo '</ul>';
@@ -1261,7 +1334,7 @@ function neon_comment_callback( WP_Comment $comment, array $args, int $depth ): 
 								href="#comment-<?php echo esc_attr( (string) $parent_id ); ?>"
 								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: parent comment author name */ __( 'In reply to %s', 'neon' ), $parent_author ) ); ?>"
 							>
-								<span aria-hidden="true">↳</span><?php echo esc_html( $parent_author ); ?>
+								<?php echo neon_get_icon( 'reply' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?><?php echo esc_html( $parent_author ); ?>
 							</a>
 						<?php endif; ?>
 					</div>

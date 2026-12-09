@@ -35,7 +35,7 @@ while ( have_posts() ) :
 	$neon_locked      = post_password_required();
 	$neon_has_excerpt = ! $neon_locked && has_excerpt();
 	$neon_intro_body  = trim( (string) get_the_content() );
-	$neon_arrow       = is_rtl() ? '←' : '→';
+	$neon_arrow       = neon_get_icon( 'arrow-forward' );
 	$neon_cats_url    = $neon_locked ? '' : neon_get_template_page_url( 'page-templates/template-categories.php' );
 	$neon_date_format = _x( 'Y.m.d', 'post date format', 'neon' );
 	$neon_time_format = _x( 'H:i', 'short time format for status notes', 'neon' );
@@ -154,7 +154,7 @@ while ( have_posts() ) :
 					<?php if ( '' !== $neon_cats_url ) : ?>
 						<div class="section-header-foot">
 							<a href="<?php echo esc_url( $neon_cats_url ); ?>">
-								<?php esc_html_e( 'Browse all categories', 'neon' ); ?> <span aria-hidden="true"><?php echo esc_html( $neon_arrow ); ?></span>
+								<?php esc_html_e( 'Browse all categories', 'neon' ); ?> <?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
 							</a>
 						</div>
 					<?php endif; ?>

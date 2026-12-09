@@ -21,7 +21,7 @@ while ( have_posts() ) :
 	$neon_has_excerpt  = ! $neon_locked && has_excerpt();
 	$neon_content_raw  = trim( (string) get_the_content() );
 	$neon_date_format  = _x( 'Y.m.d', 'post date format', 'neon' );
-	$neon_arrow        = is_rtl() ? '←' : '→';
+	$neon_arrow        = neon_get_icon( 'arrow-forward' );
 	$neon_archives_url = $neon_locked ? '' : neon_get_template_page_url( 'page-templates/template-archives.php' );
 
 	$neon_items        = array();
@@ -194,7 +194,7 @@ while ( have_posts() ) :
 					<?php if ( '' !== $neon_archives_url ) : ?>
 						<div class="section-header-foot">
 							<a href="<?php echo esc_url( $neon_archives_url ); ?>">
-								<?php esc_html_e( 'Browse all archives', 'neon' ); ?> <span aria-hidden="true"><?php echo esc_html( $neon_arrow ); ?></span>
+								<?php esc_html_e( 'Browse all archives', 'neon' ); ?> <?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
 							</a>
 						</div>
 					<?php endif; ?>
@@ -328,7 +328,7 @@ while ( have_posts() ) :
 									<h2 class="cats-card-title">
 										<a href="<?php echo esc_url( $neon_item['link'] ); ?>">
 											<span><?php echo esc_html( $neon_term->name ); ?></span>
-											<span class="cats-card-arrow" aria-hidden="true"><?php echo esc_html( $neon_arrow ); ?></span>
+											<span class="cats-card-arrow" aria-hidden="true"><?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></span>
 										</a>
 									</h2>
 

@@ -17,7 +17,7 @@ $neon_plate_html   = neon_get_list_thumbnail_html( 'neon-lead-plate', 'eager' );
 $neon_has_plate    = '' !== $neon_plate_html;
 $neon_show_excerpt = (bool) neon_get_option( 'show_excerpts' );
 $neon_lead_label  = is_sticky() ? __( 'Featured · Pinned', 'neon' ) : __( 'Latest', 'neon' );
-$neon_arrow       = is_rtl() ? '←' : '→';
+$neon_arrow       = neon_get_icon( 'arrow-forward' );
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'lead-entry' ); ?>>
 	<div class="lead-entry-grid<?php echo $neon_has_plate ? ' has-plate' : ''; ?>">
@@ -50,7 +50,7 @@ $neon_arrow       = is_rtl() ? '←' : '→';
 			<div class="lead-entry-foot">
 				<a class="neon-inline-link" href="<?php the_permalink(); ?>">
 					<span><?php esc_html_e( 'Read essay', 'neon' ); ?></span>
-					<span class="arrow" aria-hidden="true"><?php echo esc_html( $neon_arrow ); ?></span>
+					<span class="arrow" aria-hidden="true"><?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></span>
 				</a>
 				<span class="lead-entry-reading"><?php echo esc_html( neon_reading_summary() ); ?></span>
 			</div>

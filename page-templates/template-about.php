@@ -22,7 +22,7 @@ while ( have_posts() ) :
 	$neon_stats        = neon_get_publication_overview();
 	$neon_author_name  = get_the_author();
 	$neon_now_url      = neon_get_template_page_url( 'page-templates/template-now.php' );
-	$neon_arrow        = is_rtl() ? '←' : '→';
+	$neon_arrow        = neon_get_icon( 'arrow-forward' );
 	?>
 	<div class="neon-sheet">
 		<article id="post-<?php the_ID(); ?>" <?php post_class( 'about-page' ); ?>>
@@ -88,7 +88,7 @@ while ( have_posts() ) :
 							<?php if ( '' !== $neon_now_url ) : ?>
 								<span class="neon-meta-sep" aria-hidden="true">·</span>
 								<a href="<?php echo esc_url( $neon_now_url ); ?>">
-									<?php esc_html_e( 'What I’m doing now', 'neon' ); ?> <span aria-hidden="true"><?php echo esc_html( $neon_arrow ); ?></span>
+									<?php esc_html_e( 'What I’m doing now', 'neon' ); ?> <?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
 								</a>
 							<?php endif; ?>
 						</dd>

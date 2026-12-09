@@ -157,8 +157,9 @@ msgid "Typeset with Neon"
 msgstr "纸墨排印"
 
 #: footer.php:52
-msgid "↑ Top"
-msgstr "↑ 页首"
+msgctxt "back to top link"
+msgid "Top"
+msgstr "页首"
 
 #: functions.php:68
 msgid "Primary Navigation (Header)"
@@ -218,6 +219,14 @@ msgstr "关闭"
 #: header.php:98
 msgid "Mobile navigation"
 msgstr "移动端导航"
+
+#: inc/category-layout.php
+msgid "Card list"
+msgstr "卡片列表"
+
+#: inc/category-layout.php
+msgid "Show posts as cards"
+msgstr "以卡片形式显示文章"
 
 #: inc/customizer.php:69
 #: inc/customizer.php:330

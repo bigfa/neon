@@ -158,7 +158,8 @@ msgid "Typeset with Neon"
 msgstr ""
 
 #: footer.php:52
-msgid "↑ Top"
+msgctxt "back to top link"
+msgid "Top"
 msgstr ""
 
 #: functions.php:68
@@ -218,6 +219,14 @@ msgstr ""
 
 #: header.php:98
 msgid "Mobile navigation"
+msgstr ""
+
+#: inc/category-layout.php
+msgid "Card list"
+msgstr ""
+
+#: inc/category-layout.php
+msgid "Show posts as cards"
 msgstr ""
 
 #: inc/customizer.php:69

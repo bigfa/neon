@@ -25,7 +25,7 @@ $neon_is_search    = null !== $neon_content_html && '' !== trim( $neon_content_h
 $neon_preview      = $neon_is_search ? array( 'inline' => false, 'summary' => '' ) : neon_get_status_list_preview();
 $neon_is_collapsed = ! $neon_is_search && ! $neon_preview['inline'];
 $neon_comment_num  = (int) get_comments_number();
-$neon_arrow        = is_rtl() ? '←' : '→';
+$neon_arrow        = neon_get_icon( 'arrow-forward' );
 $neon_row_class    = $neon_has_thumb ? 'entry-row entry-row--status has-thumb' : 'entry-row entry-row--status';
 $neon_mark_allowed = array( 'mark' => array( 'class' => true ) );
 ?>
@@ -84,7 +84,7 @@ $neon_mark_allowed = array( 'mark' => array( 'class' => true ) );
 				<?php if ( $neon_is_collapsed ) : ?>
 					<span class="neon-meta-sep" aria-hidden="true">·</span>
 					<a class="entry-status-more" href="<?php the_permalink(); ?>">
-						<?php esc_html_e( 'Read more', 'neon' ); ?> <span aria-hidden="true"><?php echo esc_html( $neon_arrow ); ?></span>
+						<?php esc_html_e( 'Read more', 'neon' ); ?> <?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
 					</a>
 				<?php endif; ?>
 				<?php if ( $neon_comment_num > 0 ) : ?>

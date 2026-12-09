@@ -16,8 +16,8 @@ if ( post_password_required() ) {
 }
 
 $neon_comment_count = (int) get_comments_number();
-$neon_prev_arrow    = is_rtl() ? '→' : '←';
-$neon_next_arrow    = is_rtl() ? '←' : '→';
+$neon_prev_arrow    = neon_get_icon( 'arrow-back' );
+$neon_next_arrow    = neon_get_icon( 'arrow-forward' );
 ?>
 
 <section id="comments" class="comments-area" aria-label="<?php esc_attr_e( 'Comments', 'neon' ); ?>">
@@ -39,7 +39,7 @@ $neon_next_arrow    = is_rtl() ? '←' : '→';
 				</span>
 				<?php if ( comments_open() && $neon_comment_count > 2 ) : ?>
 					<span class="neon-meta-sep" aria-hidden="true">·</span>
-					<a class="comments-jump-reply" href="#respond"><?php esc_html_e( 'Write a response', 'neon' ); ?> <span aria-hidden="true">↓</span></a>
+					<a class="comments-jump-reply" href="#respond"><?php esc_html_e( 'Write a response', 'neon' ); ?> <?php echo neon_get_icon( 'arrow-down' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></a>
 				<?php endif; ?>
 			</div>
 		</header>

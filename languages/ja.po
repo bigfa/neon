@@ -157,8 +157,9 @@ msgid "Typeset with Neon"
 msgstr "Neon 組版"
 
 #: footer.php:52
-msgid "↑ Top"
-msgstr "↑ 先頭へ"
+msgctxt "back to top link"
+msgid "Top"
+msgstr "先頭へ"
 
 #: functions.php:68
 msgid "Primary Navigation (Header)"
@@ -218,6 +219,14 @@ msgstr "閉じる"
 #: header.php:98
 msgid "Mobile navigation"
 msgstr "モバイルナビゲーション"
+
+#: inc/category-layout.php
+msgid "Card list"
+msgstr "カード一覧"
+
+#: inc/category-layout.php
+msgid "Show posts as cards"
+msgstr "投稿をカード形式で表示"
 
 #: inc/customizer.php:69
 #: inc/customizer.php:330

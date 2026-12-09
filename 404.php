@@ -23,7 +23,7 @@ $neon_recent = new WP_Query(
 		'update_post_meta_cache' => false,
 	)
 );
-$neon_arrow  = is_rtl() ? '←' : '→';
+$neon_arrow  = neon_get_icon( 'arrow-forward' );
 ?>
 
 <div class="neon-sheet">
@@ -46,7 +46,7 @@ $neon_arrow  = is_rtl() ? '←' : '→';
 
 		<a class="neon-inline-link" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<span><?php esc_html_e( 'Return home', 'neon' ); ?></span>
-			<span class="arrow" aria-hidden="true"><?php echo esc_html( $neon_arrow ); ?></span>
+			<span class="arrow" aria-hidden="true"><?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></span>
 		</a>
 	</section>
 

@@ -21,7 +21,7 @@ while ( have_posts() ) :
 	$neon_has_excerpt = ! $neon_locked && has_excerpt();
 	$neon_content_raw = trim( (string) get_the_content() );
 	$neon_date_format = _x( 'Y.m.d', 'post date format', 'neon' );
-	$neon_ext_arrow   = is_rtl() ? '↖' : '↗';
+	$neon_ext_arrow   = neon_get_icon( 'arrow-external' );
 
 	$neon_groups      = array();
 	$neon_total_links = 0;
@@ -311,7 +311,7 @@ while ( have_posts() ) :
 													<?php echo $neon_target_attr . $neon_rel_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above with esc_attr(). ?>
 												><?php echo esc_html( $neon_display ); ?></a>
 
-												<span class="links-card-arrow" aria-hidden="true"><?php echo esc_html( $neon_ext_arrow ); ?></span>
+												<span class="links-card-arrow" aria-hidden="true"><?php echo $neon_ext_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></span>
 											</div>
 
 											<?php if ( $neon_has_desc ) : ?>

@@ -49,7 +49,7 @@ $neon_sns_html    = neon_get_footer_sns_html();
 						}
 						?>
 
-						<a class="footer-back-top" href="#top"><?php esc_html_e( '↑ Top', 'neon' ); ?></a>
+						<a class="footer-back-top" href="#top"><?php echo neon_get_icon( 'arrow-up' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?> <span><?php echo esc_html_x( 'Top', 'back to top link', 'neon' ); ?></span></a>
 					</div>
 
 					<?php if ( '' !== $neon_sns_html ) : ?>

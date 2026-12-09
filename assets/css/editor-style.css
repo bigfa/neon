@@ -30,6 +30,10 @@ body {
 	color: #22211e;
 }
 
+.editor-styles-wrapper .editor-post-title__input {
+	font-weight: 700;
+}
+
 .editor-styles-wrapper h2 {
 	padding-bottom: 0.5rem;
 	border-bottom: 1px solid #e8e4dc;
