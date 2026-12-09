@@ -24,6 +24,7 @@ $neon_content_html = isset( $args['content_html'] ) && is_string( $args['content
 $neon_is_search    = null !== $neon_content_html && '' !== trim( $neon_content_html );
 $neon_preview      = $neon_is_search ? array( 'inline' => false, 'summary' => '' ) : neon_get_status_list_preview();
 $neon_is_collapsed = ! $neon_is_search && ! $neon_preview['inline'];
+$neon_post_label   = neon_get_post_label();
 $neon_comment_num  = (int) get_comments_number();
 $neon_arrow        = neon_get_icon( 'arrow-forward' );
 $neon_row_class    = $neon_has_thumb ? 'entry-row entry-row--status has-thumb' : 'entry-row entry-row--status';
@@ -79,12 +80,25 @@ $neon_mark_allowed = array( 'mark' => array( 'class' => true ) );
 					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
 						<?php echo esc_html( get_the_date( _x( 'H:i', 'short time format for status notes', 'neon' ) ) ); ?>
 					</time>
-					<span class="screen-reader-text"> — <?php echo esc_html( neon_get_post_label() ); ?></span>
+					<span class="screen-reader-text"> — <?php echo esc_html( $neon_post_label ); ?></span>
 				</a>
 				<?php if ( $neon_is_collapsed ) : ?>
+					<?php
+					$neon_short_label = neon_trim_by_width( $neon_post_label, 76 );
+					$neon_read_label  = $neon_short_label['text'];
+					if ( $neon_short_label['trimmed'] ) {
+						$neon_read_label .= _x( '…', 'excerpt truncation ellipsis', 'neon' );
+					}
+					?>
 					<span class="neon-meta-sep" aria-hidden="true">·</span>
-					<a class="entry-status-more" href="<?php the_permalink(); ?>">
-						<?php esc_html_e( 'Read more', 'neon' ); ?> <?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
+					<a class="entry-status-more" href="<?php the_permalink(); ?>" title="<?php echo esc_attr( $neon_post_label ); ?>">
+						<?php
+						printf(
+							/* translators: %s: the status post's title or a short preview of its text. */
+							esc_html__( 'Read more: %s', 'neon' ),
+							esc_html( $neon_read_label )
+						);
+						?> <?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?>
 					</a>
 				<?php endif; ?>
 				<?php if ( $neon_comment_num > 0 ) : ?>

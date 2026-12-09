@@ -32,6 +32,15 @@ while ( have_posts() ) :
 	$neon_date_format  = _x( 'Y.m.d', 'post date format', 'neon' );
 	$neon_dt_format    = _x( 'Y.m.d H:i', 'comment date and time format', 'neon' );
 	$neon_comment_num  = (int) get_comments_number();
+	$neon_article_url  = '';
+	if (
+		neon_microdata_enabled() && is_singular( 'post' ) && 'publish' === get_post_status()
+		&& '' === get_post_field( 'post_password', null, 'raw' ) && ! post_password_required()
+	) {
+		$neon_article_url = neon_get_microdata_page_url();
+	}
+	$neon_article_microdata  = '' !== $neon_article_url;
+	$neon_headline_microdata = $neon_article_microdata && ( $neon_has_title || $neon_is_status );
 
 	// Process the cover first so WordPress sees images in their display order.
 	$neon_has_thumbnail = has_post_thumbnail();
@@ -45,6 +54,13 @@ while ( have_posts() ) :
 			'decoding'      => 'async',
 		)
 	) : '';
+	if ( $neon_article_microdata && '' !== $neon_thumb_html ) {
+		$neon_thumb_tag = new WP_HTML_Tag_Processor( $neon_thumb_html );
+		if ( $neon_thumb_tag->next_tag( 'IMG' ) && null === $neon_thumb_tag->get_attribute( 'itemprop' ) ) {
+			$neon_thumb_tag->set_attribute( 'itemprop', 'image' );
+			$neon_thumb_html = $neon_thumb_tag->get_updated_html();
+		}
+	}
 
 	$neon_toc = null;
 	if ( is_singular( 'post' ) && ! $neon_is_status && neon_get_option( 'show_toc' ) && ! post_password_required() ) {
@@ -62,8 +78,25 @@ while ( have_posts() ) :
 		$neon_post_classes[] = 'has-neon-toc';
 	}
 	?>
-	<div class="neon-sheet">
-		<article id="post-<?php the_ID(); ?>" <?php post_class( $neon_post_classes ); ?>>
+	<div class="neon-sheet neon-article-sheet">
+		<article
+			id="post-<?php the_ID(); ?>"
+			<?php post_class( $neon_post_classes ); ?>
+			<?php if ( $neon_article_microdata ) : ?>
+				itemprop="mainEntity"
+				itemscope
+				itemtype="https://schema.org/BlogPosting"
+				itemid="<?php echo esc_url( $neon_article_url . '#article' ); ?>"
+			<?php endif; ?>
+		>
+			<?php if ( $neon_article_microdata ) : ?>
+				<link itemprop="url" href="<?php echo esc_url( $neon_article_url ); ?>">
+				<link itemprop="mainEntityOfPage" href="<?php echo esc_url( $neon_article_url ); ?>">
+				<meta itemprop="inLanguage" content="<?php echo esc_attr( get_bloginfo( 'language' ) ); ?>">
+				<?php if ( $neon_mod_time > $neon_pub_time ) : ?>
+					<meta itemprop="dateModified" content="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>">
+				<?php endif; ?>
+			<?php endif; ?>
 			<div class="single-header-wrap">
 				<header class="single-header">
 					<div class="neon-eyebrow">
@@ -96,22 +129,20 @@ while ( have_posts() ) :
 						<?php endif; ?>
 					</div>
 
-					<?php if ( ! $neon_is_status ) : ?>
-						<h1 class="single-title"><?php the_title(); ?></h1>
-					<?php elseif ( $neon_has_title ) : ?>
-						<h1 class="single-title single-title--status"><?php the_title(); ?></h1>
+					<?php if ( ! $neon_is_status || $neon_has_title ) : ?>
+						<h1 class="single-title<?php echo $neon_is_status ? ' single-title--status' : ''; ?>"<?php if ( $neon_headline_microdata ) : ?> itemprop="headline"<?php endif; ?>><?php the_title(); ?></h1>
 					<?php else : ?>
-						<h1 class="screen-reader-text"><?php echo esc_html( neon_get_post_label( $neon_post_id ?: null ) ); ?></h1>
+						<h1 class="screen-reader-text"<?php if ( $neon_headline_microdata ) : ?> itemprop="headline"<?php endif; ?>><?php echo esc_html( neon_get_post_label( $neon_post_id ?: null ) ); ?></h1>
 					<?php endif; ?>
 
 					<?php if ( ! $neon_is_status && has_excerpt() ) : ?>
-						<div class="single-deck">
+						<div class="single-deck"<?php if ( $neon_article_microdata ) : ?> itemprop="description"<?php endif; ?>>
 							<?php the_excerpt(); ?>
 						</div>
 					<?php endif; ?>
 
 					<div class="single-meta">
-						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
+						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"<?php if ( $neon_article_microdata ) : ?> itemprop="datePublished"<?php endif; ?>>
 							<?php echo esc_html( get_the_date( $neon_is_status ? $neon_dt_format : $neon_date_format ) ); ?>
 						</time>
 						<?php if ( $neon_is_modified ) : ?>
@@ -168,7 +199,7 @@ while ( have_posts() ) :
 				<div class="single-column">
 					<?php neon_render_toc( $neon_toc_items, 'inline' ); ?>
 
-					<div class="neon-prose<?php echo $neon_is_status ? ' neon-prose--status' : ''; ?>">
+					<div class="neon-prose<?php echo $neon_is_status ? ' neon-prose--status' : ''; ?>"<?php if ( $neon_article_microdata ) : ?> itemprop="articleBody"<?php endif; ?>>
 						<?php
 							if ( null === $neon_toc ) {
 								the_content();
@@ -229,7 +260,7 @@ while ( have_posts() ) :
 
 					<?php
 					if ( is_singular( 'post' ) && ! $neon_is_status ) :
-						get_template_part( 'template-parts/author-card' );
+						get_template_part( 'template-parts/author-card', null, array( 'microdata' => $neon_article_microdata ) );
 					endif;
 					?>
 

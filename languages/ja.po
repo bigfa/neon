@@ -239,7 +239,7 @@ msgstr "和紙生成り（Washi・既定）"
 
 #: inc/customizer.php:95
 msgid "Shiro White"
-msgstr "素白（Shiro）"
+msgstr "純白（Shiro）"
 
 #: inc/customizer.php:107
 msgid "Asagi Mist"
@@ -372,6 +372,10 @@ msgstr "記事ページに著者プロフィールを表示する"
 #: inc/customizer.php:399
 msgid "Show related essays on single posts"
 msgstr "記事ページに関連記事を表示する"
+
+#: inc/customizer.php:413
+msgid "Output Schema.org microdata"
+msgstr "Schema.org マイクロデータを出力する"
 
 #: inc/customizer.php:425
 msgid "Thumbnail CDN"
@@ -1084,6 +1088,12 @@ msgstr "現在公開されている文章はありません。"
 #: template-parts/content-status.php:87
 msgid "Read more"
 msgstr "続きを読む"
+
+#. translators: %s: title of the linked status post.
+#: template-parts/content-status.php
+#, php-format
+msgid "Read more: %s"
+msgstr "続きを読む：%s"
 
 #: template-parts/related-posts.php:24
 msgid "Further Reading"

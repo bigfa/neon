@@ -239,7 +239,7 @@ msgstr "和紙米白（Washi · 預設）"
 
 #: inc/customizer.php:95
 msgid "Shiro White"
-msgstr "素白刊紙（Shiro）"
+msgstr "純白（Shiro）"
 
 #: inc/customizer.php:107
 msgid "Asagi Mist"
@@ -372,6 +372,10 @@ msgstr "文章內頁顯示作者資訊"
 #: inc/customizer.php:399
 msgid "Show related essays on single posts"
 msgstr "文章內頁顯示相關文章"
+
+#: inc/customizer.php:413
+msgid "Output Schema.org microdata"
+msgstr "輸出 Schema.org 微資料"
 
 #: inc/customizer.php:425
 msgid "Thumbnail CDN"
@@ -1084,6 +1088,12 @@ msgstr "目前還沒有可供翻閱的公開文章。"
 #: template-parts/content-status.php:87
 msgid "Read more"
 msgstr "查看全文"
+
+#. translators: %s: title of the linked status post.
+#: template-parts/content-status.php
+#, php-format
+msgid "Read more: %s"
+msgstr "查看全文：%s"
 
 #: template-parts/related-posts.php:24
 msgid "Further Reading"

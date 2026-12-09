@@ -55,6 +55,8 @@ $neon_has_avatar = is_string( $neon_avatar ) && '' !== trim( $neon_avatar );
 $neon_arrow      = neon_get_icon( 'arrow-forward' );
 $neon_ext_arrow  = neon_get_icon( 'arrow-external' );
 
+$neon_author_microdata = ! empty( $args['microdata'] );
+
 $neon_card_classes = array( 'author-card' );
 if ( $neon_has_avatar ) {
 	$neon_card_classes[] = 'has-avatar';
@@ -63,7 +65,7 @@ if ( ! $neon_has_bio ) {
 	$neon_card_classes[] = 'has-no-bio';
 }
 ?>
-<aside class="<?php echo esc_attr( implode( ' ', $neon_card_classes ) ); ?>" aria-label="<?php esc_attr_e( 'About the author', 'neon' ); ?>">
+<aside class="<?php echo esc_attr( implode( ' ', $neon_card_classes ) ); ?>" aria-label="<?php esc_attr_e( 'About the author', 'neon' ); ?>"<?php if ( $neon_author_microdata ) : ?> itemprop="author" itemscope itemtype="https://schema.org/Person"<?php endif; ?>>
 	<?php if ( $neon_has_avatar ) : ?>
 		<div class="author-card-avatar">
 			<a href="<?php echo esc_url( $neon_archive_url ); ?>" tabindex="-1" aria-hidden="true">
@@ -75,8 +77,8 @@ if ( ! $neon_has_bio ) {
 	<div class="author-card-body">
 		<div class="author-card-head">
 			<div class="author-card-identity">
-				<span class="author-card-name">
-					<a href="<?php echo esc_url( $neon_archive_url ); ?>" rel="author">
+				<span class="author-card-name"<?php if ( $neon_author_microdata ) : ?> itemprop="name"<?php endif; ?>>
+					<a href="<?php echo esc_url( $neon_archive_url ); ?>" rel="author"<?php if ( $neon_author_microdata ) : ?> itemprop="url"<?php endif; ?>>
 						<?php echo esc_html( $neon_author_name ); ?>
 					</a>
 				</span>

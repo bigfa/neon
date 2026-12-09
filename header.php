@@ -14,6 +14,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 $neon_tagline       = get_bloginfo( 'description', 'display' );
 $neon_vertical_mark = trim( (string) neon_get_option( 'vertical_mark' ) );
 $neon_is_home       = is_front_page() && is_home();
+$neon_microdata_url = neon_microdata_enabled() ? neon_get_microdata_page_url() : '';
+if ( '' !== $neon_microdata_url ) {
+	$neon_page_type = match ( true ) {
+		is_search() => 'SearchResultsPage',
+		is_home(), is_archive(), is_page_template( array( 'page-templates/template-archives.php', 'page-templates/template-categories.php', 'page-templates/template-links.php' ) ) => 'CollectionPage',
+		default => 'WebPage',
+	};
+	$neon_page_name = wp_specialchars_decode( wp_strip_all_tags( wp_get_document_title() ), ENT_QUOTES );
+	$neon_site_name = wp_specialchars_decode( wp_strip_all_tags( get_bloginfo( 'name', 'display' ) ), ENT_QUOTES );
+	$neon_language  = get_bloginfo( 'language' );
+	$neon_site_url  = home_url( '/' );
+}
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -23,8 +35,19 @@ $neon_is_home       = is_front_page() && is_home();
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php wp_head(); ?>
 </head>
-<body id="top" <?php body_class(); ?>>
+<body id="top" <?php body_class(); ?><?php if ( '' !== $neon_microdata_url ) : ?> itemscope itemtype="https://schema.org/<?php echo esc_attr( $neon_page_type ); ?>" itemid="<?php echo esc_url( $neon_microdata_url ); ?>"<?php endif; ?>>
 <?php wp_body_open(); ?>
+
+<?php if ( '' !== $neon_microdata_url ) : ?>
+	<link itemprop="url" href="<?php echo esc_url( $neon_microdata_url ); ?>">
+	<meta itemprop="name" content="<?php echo esc_attr( $neon_page_name ); ?>">
+	<meta itemprop="inLanguage" content="<?php echo esc_attr( $neon_language ); ?>">
+	<div hidden itemprop="isPartOf" itemscope itemtype="https://schema.org/WebSite" itemid="<?php echo esc_url( $neon_site_url . '#website' ); ?>">
+		<link itemprop="url" href="<?php echo esc_url( $neon_site_url ); ?>">
+		<meta itemprop="name" content="<?php echo esc_attr( $neon_site_name ); ?>">
+		<meta itemprop="inLanguage" content="<?php echo esc_attr( $neon_language ); ?>">
+	</div>
+<?php endif; ?>
 
 <a class="skip-link" href="#main-content"><?php esc_html_e( 'Skip to content', 'neon' ); ?></a>
 

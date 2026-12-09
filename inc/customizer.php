@@ -37,6 +37,7 @@ function neon_default_options(): array {
 		'show_toc'             => true,
 		'show_author_box'      => true,
 		'show_related_posts'   => true,
+		'microdata'            => true,
 		'vertical_mark'        => '',
 		'footer_note'          => '',
 		'show_rss_link'        => true,
@@ -93,15 +94,15 @@ function neon_paper_palettes(): array {
 		),
 		'shiro' => array(
 			'label'     => __( 'Shiro White', 'neon' ),
-			'paper'     => '#fbfbfa',
-			'paper_alt' => '#f3f2ef',
+			'paper'     => '#ffffff',
+			'paper_alt' => '#f5f5f5',
 			'surface'   => '#ffffff',
-			'rule'      => '#e1dfd9',
-			'rule_soft' => '#eceae5',
-			'ink'       => '#1d1d1b',
-			'ink_soft'  => '#40403c',
-			'muted'     => '#595852',
-			'faint'     => '#6e6c65',
+			'rule'      => '#e0e0e0',
+			'rule_soft' => '#eeeeee',
+			'ink'       => '#171717',
+			'ink_soft'  => '#3d3d3d',
+			'muted'     => '#595959',
+			'faint'     => '#6b6b6b',
 		),
 		'asagi' => array(
 			'label'     => __( 'Asagi Mist', 'neon' ),
@@ -397,6 +398,7 @@ function neon_customize_register( WP_Customize_Manager $wp_customize ): void {
 		'show_toc'             => __( 'Generate Table of Contents (TOC) automatically on single posts', 'neon' ),
 		'show_author_box'      => __( 'Show author bio box on single posts', 'neon' ),
 		'show_related_posts'   => __( 'Show related essays on single posts', 'neon' ),
+		'microdata'            => __( 'Output Schema.org microdata', 'neon' ),
 	);
 
 	foreach ( $toggles as $key => $label ) {

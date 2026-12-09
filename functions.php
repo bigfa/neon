@@ -18,6 +18,7 @@ define( 'NEON_URI', get_template_directory_uri() );
 require_once NEON_DIR . '/inc/customizer.php';
 require_once NEON_DIR . '/inc/category-layout.php';
 require_once NEON_DIR . '/inc/template-tags.php';
+require_once NEON_DIR . '/inc/microdata.php';
 require_once NEON_DIR . '/inc/toc.php';
 
 /**

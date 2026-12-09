@@ -374,6 +374,10 @@ msgstr ""
 msgid "Show related essays on single posts"
 msgstr ""
 
+#: inc/customizer.php:413
+msgid "Output Schema.org microdata"
+msgstr ""
+
 #: inc/customizer.php:425
 msgid "Thumbnail CDN"
 msgstr ""
@@ -1099,6 +1103,12 @@ msgstr ""
 
 #: template-parts/content-status.php:87
 msgid "Read more"
+msgstr ""
+
+#. translators: %s: title of the linked status post.
+#: template-parts/content-status.php
+#, php-format
+msgid "Read more: %s"
 msgstr ""
 
 #: template-parts/related-posts.php:24
