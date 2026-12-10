@@ -1103,3 +1103,63 @@ msgstr "関連記事"
 msgctxt "subtle uppercase decorative label on related posts header"
 msgid "FURTHER READING"
 msgstr "FURTHER READING"
+
+#: inc/customizer.php:297
+msgid "Color Scheme"
+msgstr "カラーモード"
+
+#: inc/customizer.php:301
+msgid "Auto (Follow System)"
+msgstr "自動（システム設定に合わせる）"
+
+#: inc/customizer.php:302
+msgid "Light Paper"
+msgstr "ライト（紙面）"
+
+#: inc/customizer.php:303
+msgid "Dark Sumi Ink"
+msgstr "ダーク（墨紙）"
+
+#: inc/customizer.php:316
+msgid "Show light/dark theme toggle in header"
+msgstr "ヘッダーにライト／ダーク切替ボタンを表示"
+
+#: header.php:43
+msgid "Copy"
+msgstr "コピー"
+
+#: header.php:43
+msgid "Copied"
+msgstr "コピー済み"
+
+#: header.php:43
+msgid "Copy failed"
+msgstr "コピー失敗"
+
+#: header.php:43
+msgid "Previous image"
+msgstr "前の画像"
+
+#: header.php:43
+msgid "Next image"
+msgstr "次の画像"
+
+#: header.php:129
+msgid "Switch color theme"
+msgstr "カラーモードを切替"
+
+#: header.php:130
+msgid "Switch to dark mode"
+msgstr "ダークモードに切替"
+
+#: header.php:131
+msgid "Switch to light mode"
+msgstr "ライトモードに切替"
+
+#: header.php:42
+msgid "View larger image"
+msgstr "画像を拡大"
+
+#. Template Name of the theme
+msgid "Full Width"
+msgstr "ワイド幅ページ"

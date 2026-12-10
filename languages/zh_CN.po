@@ -1103,3 +1103,63 @@ msgstr "延伸阅读"
 msgctxt "subtle uppercase decorative label on related posts header"
 msgid "FURTHER READING"
 msgstr "FURTHER READING"
+
+#: inc/customizer.php:297
+msgid "Color Scheme"
+msgstr "明暗模式"
+
+#: inc/customizer.php:301
+msgid "Auto (Follow System)"
+msgstr "自动（跟随系统）"
+
+#: inc/customizer.php:302
+msgid "Light Paper"
+msgstr "浅色纸面"
+
+#: inc/customizer.php:303
+msgid "Dark Sumi Ink"
+msgstr "深色墨纸"
+
+#: inc/customizer.php:316
+msgid "Show light/dark theme toggle in header"
+msgstr "在页眉显示明暗切换按钮"
+
+#: header.php:43
+msgid "Copy"
+msgstr "复制"
+
+#: header.php:43
+msgid "Copied"
+msgstr "已复制"
+
+#: header.php:43
+msgid "Copy failed"
+msgstr "复制失败"
+
+#: header.php:43
+msgid "Previous image"
+msgstr "上一张图片"
+
+#: header.php:43
+msgid "Next image"
+msgstr "下一张图片"
+
+#: header.php:129
+msgid "Switch color theme"
+msgstr "切换明暗模式"
+
+#: header.php:130
+msgid "Switch to dark mode"
+msgstr "切换至深色墨纸模式"
+
+#: header.php:131
+msgid "Switch to light mode"
+msgstr "切换至浅色纸面模式"
+
+#: header.php:42
+msgid "View larger image"
+msgstr "查看大图"
+
+#. Template Name of the theme
+msgid "Full Width"
+msgstr "宽幅页面"

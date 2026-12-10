@@ -1119,3 +1119,63 @@ msgstr ""
 msgctxt "subtle uppercase decorative label on related posts header"
 msgid "FURTHER READING"
 msgstr ""
+
+#: inc/customizer.php:297
+msgid "Color Scheme"
+msgstr ""
+
+#: inc/customizer.php:301
+msgid "Auto (Follow System)"
+msgstr ""
+
+#: inc/customizer.php:302
+msgid "Light Paper"
+msgstr ""
+
+#: inc/customizer.php:303
+msgid "Dark Sumi Ink"
+msgstr ""
+
+#: inc/customizer.php:316
+msgid "Show light/dark theme toggle in header"
+msgstr ""
+
+#: header.php:43
+msgid "Copy"
+msgstr ""
+
+#: header.php:43
+msgid "Copied"
+msgstr ""
+
+#: header.php:43
+msgid "Copy failed"
+msgstr ""
+
+#: header.php:43
+msgid "Previous image"
+msgstr ""
+
+#: header.php:43
+msgid "Next image"
+msgstr ""
+
+#: header.php:129
+msgid "Switch color theme"
+msgstr ""
+
+#: header.php:130
+msgid "Switch to dark mode"
+msgstr ""
+
+#: header.php:131
+msgid "Switch to light mode"
+msgstr ""
+
+#: header.php:42
+msgid "View larger image"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Full Width"
+msgstr ""

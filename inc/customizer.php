@@ -18,9 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function neon_default_options(): array {
 	return array(
-		'accent_color'    => '#9e3b33',
-		'paper_tone'      => 'washi',
-		'font_preset'     => 'system',
+		'accent_color'      => '#9e3b33',
+		'paper_tone'        => 'washi',
+		'color_scheme'      => 'auto',
+		'show_theme_toggle' => true,
+		'font_preset'       => 'system',
 		'home_layout'     => 'editorial',
 		'home_intro'      => '',
 		'show_lead_post'  => true,
@@ -149,6 +151,10 @@ function neon_font_presets(): array {
 function neon_sanitize_paper_tone( string $value ): string {
 	$palettes = neon_paper_palettes();
 	return isset( $palettes[ $value ] ) ? $value : 'washi';
+}
+
+function neon_sanitize_color_scheme( string $value ): string {
+	return in_array( $value, array( 'auto', 'light', 'dark' ), true ) ? $value : 'auto';
 }
 
 function neon_sanitize_font_preset( string $value ): string {
@@ -280,6 +286,43 @@ function neon_customize_register( WP_Customize_Manager $wp_customize ): void {
 			'section' => 'neon_appearance',
 			'type'    => 'radio',
 			'choices' => $paper_choices,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'neon_color_scheme',
+		array(
+			'default'           => $defaults['color_scheme'],
+			'sanitize_callback' => 'neon_sanitize_color_scheme',
+		)
+	);
+	$wp_customize->add_control(
+		'neon_color_scheme',
+		array(
+			'label'   => __( 'Color Scheme', 'neon' ),
+			'section' => 'neon_appearance',
+			'type'    => 'radio',
+			'choices' => array(
+				'auto'  => __( 'Auto (Follow System)', 'neon' ),
+				'light' => __( 'Light Paper', 'neon' ),
+				'dark'  => __( 'Dark Sumi Ink', 'neon' ),
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'neon_show_theme_toggle',
+		array(
+			'default'           => $defaults['show_theme_toggle'],
+			'sanitize_callback' => 'neon_sanitize_checkbox',
+		)
+	);
+	$wp_customize->add_control(
+		'neon_show_theme_toggle',
+		array(
+			'label'   => __( 'Show light/dark theme toggle in header', 'neon' ),
+			'section' => 'neon_appearance',
+			'type'    => 'checkbox',
 		)
 	);
 
@@ -647,8 +690,11 @@ function neon_get_customizer_css(): string {
 	$font_key = neon_sanitize_font_preset( (string) neon_get_option( 'font_preset' ) );
 	$font     = $fonts[ $font_key ];
 
-	$accent_raw = (string) neon_get_option( 'accent_color' );
-	$accent     = sanitize_hex_color( $accent_raw ) ?: '#9e3b33';
+	$accent_raw  = (string) neon_get_option( 'accent_color' );
+	$accent      = sanitize_hex_color( $accent_raw ) ?: '#9e3b33';
+	$accent_dark = '#9e3b33' === strtolower( $accent )
+		? '#db6d62'
+		: sprintf( 'color-mix(in srgb, %s 64%%, #ffffff)', $accent );
 
 	$vars = array(
 		'--neon-paper'        => $palette['paper'],
@@ -661,6 +707,7 @@ function neon_get_customizer_css(): string {
 		'--neon-muted'        => $palette['muted'],
 		'--neon-faint'        => $palette['faint'],
 		'--neon-accent'       => $accent,
+		'--neon-accent-dark'  => $accent_dark,
 		'--neon-font-display' => $font['display'],
 		'--neon-font-body'    => $font['body'],
 		'--neon-font-ui'      => $font['ui'],

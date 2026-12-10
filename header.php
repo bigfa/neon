@@ -14,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 $neon_tagline       = get_bloginfo( 'description', 'display' );
 $neon_vertical_mark = trim( (string) neon_get_option( 'vertical_mark' ) );
 $neon_is_home       = is_front_page() && is_home();
+$neon_paper_tone    = neon_sanitize_paper_tone( (string) neon_get_option( 'paper_tone' ) );
+$neon_color_scheme  = neon_sanitize_color_scheme( (string) neon_get_option( 'color_scheme' ) );
+$neon_show_toggle   = (bool) neon_get_option( 'show_theme_toggle' );
 $neon_microdata_url = neon_microdata_enabled() ? neon_get_microdata_page_url() : '';
 if ( '' !== $neon_microdata_url ) {
 	$neon_page_type = match ( true ) {
@@ -28,15 +31,23 @@ if ( '' !== $neon_microdata_url ) {
 }
 ?>
 <!DOCTYPE html>
-<html <?php language_attributes(); ?>>
+<html <?php language_attributes(); ?> data-neon-paper="<?php echo esc_attr( $neon_paper_tone ); ?>" data-neon-scheme="<?php echo esc_attr( $neon_color_scheme ); ?>"<?php if ( 'auto' !== $neon_color_scheme ) : ?> data-neon-theme="<?php echo esc_attr( $neon_color_scheme ); ?>"<?php endif; ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<link rel="preload" as="font" type="font/woff2" href="<?php echo esc_url( NEON_URI . '/assets/fonts/OpenSans-Regular.woff2' ); ?>" crossorigin>
+	<script>(function(){try{var d=document.documentElement,s=d.getAttribute('data-neon-scheme')||'auto',t=localStorage.getItem('neon-theme');if(t==='light'||t==='dark'){d.setAttribute('data-neon-theme',t);}else if(s==='light'||s==='dark'){d.setAttribute('data-neon-theme',s);}}catch(e){}})();</script>
 	<?php wp_head(); ?>
 </head>
-<body id="top" <?php body_class(); ?><?php if ( '' !== $neon_microdata_url ) : ?> itemscope itemtype="https://schema.org/<?php echo esc_attr( $neon_page_type ); ?>" itemid="<?php echo esc_url( $neon_microdata_url ); ?>"<?php endif; ?>>
+<body id="top" <?php body_class(); ?><?php if ( '' !== $neon_microdata_url ) : ?> itemscope itemtype="https://schema.org/<?php echo esc_attr( $neon_page_type ); ?>" itemid="<?php echo esc_url( $neon_microdata_url ); ?>"<?php endif; ?> data-neon-copy="<?php esc_attr_e( 'Copy', 'neon' ); ?>" data-neon-copied="<?php esc_attr_e( 'Copied', 'neon' ); ?>" data-neon-copy-failed="<?php esc_attr_e( 'Copy failed', 'neon' ); ?>" data-neon-close="<?php esc_attr_e( 'Close', 'neon' ); ?>" data-neon-prev="<?php esc_attr_e( 'Previous image', 'neon' ); ?>" data-neon-next="<?php esc_attr_e( 'Next image', 'neon' ); ?>" data-neon-zoom="<?php esc_attr_e( 'View larger image', 'neon' ); ?>">
 <?php wp_body_open(); ?>
+
+<?php if ( is_singular( 'post' ) ) : ?>
+	<div class="neon-reading-progress" aria-hidden="true">
+		<span class="neon-reading-progress-bar"></span>
+	</div>
+<?php endif; ?>
 
 <?php if ( '' !== $neon_microdata_url ) : ?>
 	<link itemprop="url" href="<?php echo esc_url( $neon_microdata_url ); ?>">
@@ -112,30 +123,46 @@ if ( '' !== $neon_microdata_url ) {
 				</details>
 			</div>
 
-			<details class="site-mobile-nav">
-				<summary>
-					<span class="label-open"><?php esc_html_e( 'Menu', 'neon' ); ?></span>
-					<span class="label-close"><?php esc_html_e( 'Close', 'neon' ); ?></span>
-				</summary>
-				<div class="site-mobile-drawer">
-					<nav aria-label="<?php esc_attr_e( 'Mobile navigation', 'neon' ); ?>">
-						<?php
-						wp_nav_menu(
-							array(
-								'theme_location' => 'primary',
-								'container'      => false,
-								'menu_class'     => 'site-nav-list',
-								'depth'          => 2,
-								'fallback_cb'    => 'neon_primary_menu_fallback',
-							)
-						);
-						?>
-					</nav>
-					<div class="site-mobile-search">
-						<?php get_search_form(); ?>
+			<div class="site-header-tools">
+				<?php if ( $neon_show_toggle ) : ?>
+					<button
+						type="button"
+						class="site-theme-toggle"
+						hidden
+						aria-label="<?php esc_attr_e( 'Switch color theme', 'neon' ); ?>"
+						data-label-dark="<?php esc_attr_e( 'Switch to dark mode', 'neon' ); ?>"
+						data-label-light="<?php esc_attr_e( 'Switch to light mode', 'neon' ); ?>"
+					>
+						<svg class="icon-moon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.2 9.9A5.6 5.6 0 0 1 6.1 2.8a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+						<svg class="icon-sun" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M12.4 3.6l-1 1M4.6 11.4l-1 1"/></svg>
+					</button>
+				<?php endif; ?>
+
+				<details class="site-mobile-nav">
+					<summary>
+						<span class="label-open"><?php esc_html_e( 'Menu', 'neon' ); ?></span>
+						<span class="label-close"><?php esc_html_e( 'Close', 'neon' ); ?></span>
+					</summary>
+					<div class="site-mobile-drawer">
+						<nav aria-label="<?php esc_attr_e( 'Mobile navigation', 'neon' ); ?>">
+							<?php
+							wp_nav_menu(
+								array(
+									'theme_location' => 'primary',
+									'container'      => false,
+									'menu_class'     => 'site-nav-list',
+									'depth'          => 2,
+									'fallback_cb'    => 'neon_primary_menu_fallback',
+								)
+							);
+							?>
+						</nav>
+						<div class="site-mobile-search">
+							<?php get_search_form(); ?>
+						</div>
 					</div>
-				</div>
-			</details>
+				</details>
+			</div>
 		</div>
 	</div>
 </header>
