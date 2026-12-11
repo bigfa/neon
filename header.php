@@ -53,7 +53,9 @@ if ( '' !== $neon_microdata_url ) {
 	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
-<body id="top" <?php body_class(); ?><?php if ( '' !== $neon_microdata_url ) : ?> itemscope itemtype="https://schema.org/<?php echo esc_attr( $neon_page_type ); ?>" itemid="<?php echo esc_url( $neon_microdata_url ); ?>"<?php endif; ?> data-neon-copy="<?php esc_attr_e( 'Copy', 'neon' ); ?>" data-neon-copied="<?php esc_attr_e( 'Copied', 'neon' ); ?>" data-neon-copy-failed="<?php esc_attr_e( 'Copy failed', 'neon' ); ?>" data-neon-close="<?php esc_attr_e( 'Close', 'neon' ); ?>" data-neon-prev="<?php esc_attr_e( 'Previous image', 'neon' ); ?>" data-neon-next="<?php esc_attr_e( 'Next image', 'neon' ); ?>" data-neon-zoom="<?php esc_attr_e( 'View larger image', 'neon' ); ?>">
+<body id="top" <?php body_class(); ?><?php if ( '' !== $neon_microdata_url ) : ?> itemscope itemtype="https://schema.org/<?php echo esc_attr( $neon_page_type ); ?>" itemid="<?php echo esc_url( $neon_microdata_url ); ?>"<?php endif; ?> data-neon-copy="<?php esc_attr_e( 'Copy', 'neon' ); ?>" data-neon-copied="<?php esc_attr_e( 'Copied', 'neon' ); ?>" data-neon-copy-failed="<?php esc_attr_e( 'Copy failed', 'neon' ); ?>" data-neon-close="<?php esc_attr_e( 'Close', 'neon' ); ?>" data-neon-prev="<?php esc_attr_e( 'Previous image', 'neon' ); ?>" data-neon-next="<?php esc_attr_e( 'Next image', 'neon' ); ?>" data-neon-zoom="<?php esc_attr_e( 'View larger image', 'neon' ); ?>"
+	data-neon-image-failed="<?php esc_attr_e( 'Image could not be loaded.', 'neon' ); ?>"
+	data-neon-open-original="<?php esc_attr_e( 'Open original image', 'neon' ); ?>">
 <?php wp_body_open(); ?>
 
 <?php if ( is_singular( 'post' ) ) : ?>

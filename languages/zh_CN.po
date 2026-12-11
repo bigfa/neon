@@ -221,6 +221,30 @@ msgid "Mobile navigation"
 msgstr "移动端导航"
 
 #: inc/category-layout.php
+msgid "Cover image"
+msgstr "分类封面"
+
+#: inc/category-layout.php
+msgid "Select image"
+msgstr "选择图片"
+
+#: inc/category-layout.php
+msgid "Remove"
+msgstr "移除"
+
+#: inc/category-layout.php
+msgid "Select category cover"
+msgstr "选择分类封面"
+
+#: inc/category-layout.php
+msgid "Use as cover"
+msgstr "设为封面"
+
+#: inc/category-layout.php
+msgid "Used on the Categories page. Leave blank to fall back to the latest post image."
+msgstr "用于分类总目页的封面展示；留空时自动回退至该分类最新文章配图。"
+
+#: inc/category-layout.php
 msgid "Card list"
 msgstr "卡片列表"
 
@@ -1163,3 +1187,11 @@ msgstr "查看大图"
 #. Template Name of the theme
 msgid "Full Width"
 msgstr "宽幅页面"
+
+#: header.php:57
+msgid "Image could not be loaded."
+msgstr "无法加载图片。"
+
+#: header.php:58
+msgid "Open original image"
+msgstr "打开原图"

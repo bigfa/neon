@@ -222,6 +222,30 @@ msgid "Mobile navigation"
 msgstr ""
 
 #: inc/category-layout.php
+msgid "Cover image"
+msgstr ""
+
+#: inc/category-layout.php
+msgid "Select image"
+msgstr ""
+
+#: inc/category-layout.php
+msgid "Remove"
+msgstr ""
+
+#: inc/category-layout.php
+msgid "Select category cover"
+msgstr ""
+
+#: inc/category-layout.php
+msgid "Use as cover"
+msgstr ""
+
+#: inc/category-layout.php
+msgid "Used on the Categories page. Leave blank to fall back to the latest post image."
+msgstr ""
+
+#: inc/category-layout.php
 msgid "Card list"
 msgstr ""
 
@@ -1178,4 +1202,12 @@ msgstr ""
 
 #. Template Name of the theme
 msgid "Full Width"
+msgstr ""
+
+#: header.php:57
+msgid "Image could not be loaded."
+msgstr ""
+
+#: header.php:58
+msgid "Open original image"
 msgstr ""
