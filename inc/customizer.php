@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function neon_default_options(): array {
 	return array(
-		'accent_color'      => '#9e3b33',
+		'accent_color'      => '#85ced1',
 		'paper_tone'        => 'washi',
 		'color_scheme'      => 'auto',
 		'show_theme_toggle' => true,
@@ -690,11 +690,8 @@ function neon_get_customizer_css(): string {
 	$font_key = neon_sanitize_font_preset( (string) neon_get_option( 'font_preset' ) );
 	$font     = $fonts[ $font_key ];
 
-	$accent_raw  = (string) neon_get_option( 'accent_color' );
-	$accent      = sanitize_hex_color( $accent_raw ) ?: '#9e3b33';
-	$accent_dark = '#9e3b33' === strtolower( $accent )
-		? '#db6d62'
-		: sprintf( 'color-mix(in srgb, %s 64%%, #ffffff)', $accent );
+	$accent_raw = neon_get_option( 'accent_color' );
+	$accent     = is_string( $accent_raw ) ? sanitize_hex_color( $accent_raw ) : null;
 
 	$vars = array(
 		'--neon-paper'        => $palette['paper'],
@@ -706,12 +703,20 @@ function neon_get_customizer_css(): string {
 		'--neon-ink-soft'     => $palette['ink_soft'],
 		'--neon-muted'        => $palette['muted'],
 		'--neon-faint'        => $palette['faint'],
-		'--neon-accent'       => $accent,
-		'--neon-accent-dark'  => $accent_dark,
 		'--neon-font-display' => $font['display'],
 		'--neon-font-body'    => $font['body'],
 		'--neon-font-ui'      => $font['ui'],
 	);
+
+	if ( $accent && 0 !== strcasecmp( $accent, neon_default_options()['accent_color'] ) ) {
+		$vars['--neon-accent']      = $accent;
+		$vars['--neon-accent-ink']  = $accent;
+		// Preserve the dark shade for explicitly saved vermilion accents.
+		$vars['--neon-accent-dark'] = '#9e3b33' === strtolower( $accent )
+			? '#db6d62'
+			: sprintf( 'color-mix(in srgb, %s 64%%, #ffffff)', $accent );
+		$vars['--neon-on-accent']   = 'var(--neon-surface)';
+	}
 
 	$declarations = array();
 	foreach ( $vars as $prop => $val ) {

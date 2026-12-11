@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Archives
- * Description: Editorial chronological catalogue with typographic year jump strip, collapsible taxonomy index, 12-month activity dots and two-column washi almanac folio.
+ * Description: Chronological post ledger with year navigation and a collapsible taxonomy index.
  *
  * @package Neon
  */
@@ -14,21 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$neon_month_names = array(
-	'01' => 'January',
-	'02' => 'February',
-	'03' => 'March',
-	'04' => 'April',
-	'05' => 'May',
-	'06' => 'June',
-	'07' => 'July',
-	'08' => 'August',
-	'09' => 'September',
-	'10' => 'October',
-	'11' => 'November',
-	'12' => 'December',
-);
-
 while ( have_posts() ) :
 	the_post();
 
@@ -38,16 +23,12 @@ while ( have_posts() ) :
 	$neon_arrow       = neon_get_icon( 'arrow-forward' );
 	$neon_cats_url    = $neon_locked ? '' : neon_get_template_page_url( 'page-templates/template-categories.php' );
 	$neon_date_format = _x( 'Y.m.d', 'post date format', 'neon' );
-	$neon_time_format = _x( 'H:i', 'short time format for status notes', 'neon' );
 	$neon_status_lbl  = _x( 'Status', 'post format label', 'neon' );
 
 	$neon_categories   = array();
 	$neon_tags         = array();
 	$neon_grouped      = array();
 	$neon_year_totals  = array();
-	$neon_year_words   = array();
-	$neon_post_words   = array();
-	$neon_post_mins    = array();
 	$neon_status_count = 0;
 	$neon_status_url   = '';
 	$neon_total_posts  = 0;
@@ -107,10 +88,7 @@ while ( have_posts() ) :
 
 				$neon_grouped[ $neon_year ][ $neon_month ][] = $neon_item;
 				$neon_year_totals[ $neon_year ]              = ( $neon_year_totals[ $neon_year ] ?? 0 ) + 1;
-				$neon_year_words[ $neon_year ]               = ( $neon_year_words[ $neon_year ] ?? 0 ) + $neon_words;
-				$neon_total_words                           += $neon_words;
-				$neon_post_words[ $neon_item->ID ]           = $neon_words;
-				$neon_post_mins[ $neon_item->ID ]            = max( 1, (int) ceil( ( $neon_wc['cjk'] / 350 ) + ( $neon_wc['latin'] / 220 ) ) );
+				$neon_total_words                            += $neon_words;
 
 				if ( has_post_format( 'status', $neon_item ) ) {
 					++$neon_status_count;
@@ -136,6 +114,7 @@ while ( have_posts() ) :
 	$neon_has_cats      = ! empty( $neon_categories ) || '' !== $neon_status_url;
 	$neon_has_tags      = is_array( $neon_tags ) && ! empty( $neon_tags );
 	$neon_has_tax       = $neon_has_cats || $neon_has_tags;
+	$neon_has_year_nav  = count( $neon_year_totals ) > 1;
 	?>
 	<div class="neon-sheet">
 		<article id="post-<?php the_ID(); ?>" <?php post_class( 'archives-page' ); ?>>
@@ -187,17 +166,6 @@ while ( have_posts() ) :
 					<?php the_content(); ?>
 				</div>
 			<?php else : ?>
-				<?php if ( count( $neon_year_totals ) > 1 ) : ?>
-					<nav class="archives-cadence" aria-label="<?php esc_attr_e( 'Jump to year', 'neon' ); ?>">
-						<?php foreach ( $neon_year_totals as $neon_year_key => $neon_year_cnt ) : ?>
-							<a class="archives-cadence-link" href="#catalog-<?php echo esc_attr( (string) $neon_year_key ); ?>">
-								<span class="archives-cadence-year"><?php echo esc_html( (string) $neon_year_key ); ?></span>
-								<span class="archives-cadence-count"><?php echo esc_html( sprintf( '%02d', $neon_year_cnt ) ); ?></span>
-							</a>
-						<?php endforeach; ?>
-					</nav>
-				<?php endif; ?>
-
 				<?php if ( $neon_has_tax ) : ?>
 					<details class="archives-index-drawer">
 						<summary class="archives-index-summary">
@@ -274,133 +242,59 @@ while ( have_posts() ) :
 				<?php endif; ?>
 
 				<?php if ( ! empty( $neon_grouped ) ) : ?>
+					<?php if ( $neon_has_year_nav ) : ?>
+					<div class="archives-layout">
+						<nav class="archives-cadence" aria-label="<?php esc_attr_e( 'Jump to year', 'neon' ); ?>">
+							<?php foreach ( $neon_year_totals as $neon_year_key => $neon_year_cnt ) : ?>
+								<a class="archives-cadence-link" href="#catalog-<?php echo esc_attr( (string) $neon_year_key ); ?>">
+									<span class="archives-cadence-year"><?php echo esc_html( (string) $neon_year_key ); ?></span>
+									<span class="archives-cadence-count"><?php echo esc_html( sprintf( '%02d', $neon_year_cnt ) ); ?></span>
+								</a>
+							<?php endforeach; ?>
+						</nav>
+					<?php endif; ?>
 					<div class="archives-ledger">
 						<?php
 						global $post;
 						$neon_original_post = $post;
 
 						foreach ( $neon_grouped as $neon_year => $neon_months ) :
-							$neon_year_total = (int) ( $neon_year_totals[ $neon_year ] ?? 0 );
-							$neon_yr_words   = (int) ( $neon_year_words[ $neon_year ] ?? 0 );
-							?>
+						?>
 							<section id="catalog-<?php echo esc_attr( (string) $neon_year ); ?>" class="archives-year" aria-labelledby="catalog-heading-<?php echo esc_attr( (string) $neon_year ); ?>">
 								<header class="archives-year-head">
 									<h2 id="catalog-heading-<?php echo esc_attr( (string) $neon_year ); ?>" class="archives-year-num">
 										<?php echo esc_html( (string) $neon_year ); ?>
 									</h2>
-
-									<div class="archives-year-meta">
-										<span class="archives-year-dots" aria-hidden="true">
-											<?php
-											foreach ( $neon_month_names as $neon_m_key => $neon_m_label ) :
-												$neon_m_active = isset( $neon_months[ $neon_m_key ] );
-												?>
-												<span class="archives-year-dot<?php echo $neon_m_active ? ' is-active' : ''; ?>"></span>
-											<?php endforeach; ?>
-										</span>
-										<span class="archives-year-count">
-											<?php
-											printf(
-												/* translators: %d: post count in this year */
-												esc_html( _n( '%d essay', '%d essays', $neon_year_total, 'neon' ) ),
-												$neon_year_total
-											);
-											if ( $neon_yr_words > 0 ) :
-												echo '<span class="neon-meta-sep" aria-hidden="true">·</span>';
-												printf(
-													/* translators: %s: formatted word/character count */
-													esc_html( _n( '%s word', '%s words', $neon_yr_words, 'neon' ) ),
-													esc_html( neon_format_word_total( $neon_yr_words ) )
-												);
-											endif;
-											?>
-										</span>
-									</div>
 								</header>
 
 								<div class="archives-months">
-									<?php
-									foreach ( $neon_months as $neon_month => $neon_month_posts ) :
-										$neon_m_str    = str_pad( (string) $neon_month, 2, '0', STR_PAD_LEFT );
-										$neon_m_name   = $neon_month_names[ $neon_m_str ] ?? '';
-										$neon_m_cnt    = count( $neon_month_posts );
-										$neon_is_one   = 1 === $neon_m_cnt;
-										?>
-										<div class="archives-month<?php echo $neon_is_one ? ' is-single' : ''; ?>">
-											<div class="archives-month-stamp" aria-hidden="true">
-												<div class="archives-month-sticky">
-													<span class="archives-month-num"><?php echo esc_html( $neon_m_str ); ?></span>
-													<?php if ( '' !== $neon_m_name ) : ?>
-														<span class="archives-month-name"><?php echo esc_html( $neon_m_name ); ?></span>
-													<?php endif; ?>
-													<span class="archives-month-cnt">
-														<?php
-														printf(
-															/* translators: %d: post count in this year */
-															esc_html( _n( '%d essay', '%d essays', $neon_m_cnt, 'neon' ) ),
-															$neon_m_cnt
-														);
-														?>
-													</span>
-												</div>
-											</div>
+									<?php foreach ( $neon_months as $neon_month => $neon_month_posts ) : ?>
+										<div class="archives-month">
+											<h3 class="archives-month-heading">
+												<time datetime="<?php echo esc_attr( sprintf( '%s-%02d', $neon_year, $neon_month ) ); ?>">
+													<?php echo esc_html( get_the_date( 'M', $neon_month_posts[0] ) ); ?>
+												</time>
+											</h3>
 
 											<ul class="archives-folio">
 												<?php
 												foreach ( $neon_month_posts as $post ) :
 													setup_postdata( $post );
-													$neon_pid       = (int) get_the_ID();
-													$neon_day       = (string) get_the_date( 'd' );
 													$neon_is_status = has_post_format( 'status' );
-													$neon_primary   = $neon_is_status ? null : neon_get_primary_category();
-													$neon_serial    = $neon_is_status ? '' : neon_get_post_serial( $neon_pid );
-													$neon_p_words   = (int) ( $neon_post_words[ $neon_pid ] ?? 0 );
-													$neon_mins      = (int) ( $neon_post_mins[ $neon_pid ] ?? 1 );
-													$neon_cat_label = $neon_is_status
-														? $neon_status_lbl
-														: ( $neon_primary instanceof WP_Term ? $neon_primary->name : __( 'Essay', 'neon' ) );
-													$neon_tag_right = $neon_is_status ? (string) get_the_date( $neon_time_format ) : $neon_serial;
 													?>
 													<li class="archives-entry<?php echo $neon_is_status ? ' is-status' : ''; ?>">
 														<a class="archives-entry-link" href="<?php the_permalink(); ?>">
-															<time class="archives-entry-day" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
+														<time class="archives-entry-day" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
 																<span class="screen-reader-text"><?php echo esc_html( get_the_date( $neon_date_format ) ); ?></span>
-																<span aria-hidden="true"><?php echo esc_html( $neon_day ); ?></span>
+																<span aria-hidden="true"><?php echo esc_html( get_the_date( 'd' ) ); ?></span>
 															</time>
 
-															<span class="archives-entry-head">
-																<span class="archives-entry-title"><?php if ( $neon_is_status ) : ?><span class="entry-status-dot" aria-hidden="true"></span><?php endif; ?><?php echo esc_html( neon_get_post_label() ); ?></span>
-																<?php if ( '' !== $neon_tag_right ) : ?>
-																	<span class="archives-entry-serial"><?php echo esc_html( $neon_tag_right ); ?></span>
+															<span class="archives-entry-title">
+																<?php if ( $neon_is_status ) : ?>
+																	<span class="index-status-dot" aria-hidden="true"></span>
+																	<span class="screen-reader-text"><?php echo esc_html( $neon_status_lbl ); ?></span>
 																<?php endif; ?>
-															</span>
-
-															<span class="archives-entry-sub">
-																<span class="archives-entry-cat"><?php echo esc_html( $neon_cat_label ); ?></span>
-																<?php if ( ! $neon_is_status ) : ?>
-																	<?php if ( $neon_p_words > 0 ) : ?>
-																		<span class="neon-meta-sep" aria-hidden="true">·</span>
-																		<span>
-																			<?php
-																			printf(
-																				/* translators: %s: formatted word/character count */
-																				esc_html( _n( '%s word', '%s words', $neon_p_words, 'neon' ) ),
-																				esc_html( neon_format_word_total( $neon_p_words ) )
-																			);
-																			?>
-																		</span>
-																	<?php endif; ?>
-																	<span class="neon-meta-sep" aria-hidden="true">·</span>
-																	<span>
-																		<?php
-																		printf(
-																			/* translators: %d: compact reading duration in minutes */
-																			esc_html_x( '%d min', 'compact reading time in archives card', 'neon' ),
-																			$neon_mins
-																		);
-																		?>
-																	</span>
-																<?php endif; ?>
+																<span class="archives-entry-title-text"><?php echo esc_html( neon_get_post_label() ); ?></span>
 															</span>
 														</a>
 													</li>
@@ -419,6 +313,9 @@ while ( have_posts() ) :
 						}
 						?>
 					</div>
+					<?php if ( $neon_has_year_nav ) : ?>
+					</div>
+					<?php endif; ?>
 				<?php else : ?>
 					<?php get_template_part( 'template-parts/content', 'none' ); ?>
 				<?php endif; ?>

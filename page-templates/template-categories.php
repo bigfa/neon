@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Categories
- * Description: Visual three-column editorial categories showcase with matted cover plates, subtle watermark counts, share rules and latest essays.
+ * Description: Editorial category directory aligned with Neon's 140px margin rail, book-ledger typography, latest essay metadata, and optional 4:3 cover plates.
  *
  * @package Neon
  */
@@ -25,11 +25,11 @@ while ( have_posts() ) :
 	$neon_archives_url = $neon_locked ? '' : neon_get_template_page_url( 'page-templates/template-archives.php' );
 
 	$neon_items        = array();
-	$neon_max_count    = 1;
 	$neon_latest_ts    = 0;
 	$neon_latest_date  = '';
 	$neon_colophon     = array();
-	$neon_plate_spec   = neon_get_cdn_thumb_spec( 'neon-cat-plate' );
+	$neon_plate_spec   = neon_get_cdn_thumb_spec( 'neon-entry-thumb' );
+	$neon_any_cover    = false;
 
 	if ( ! $neon_locked ) {
 		$neon_categories = get_categories(
@@ -52,9 +52,6 @@ while ( have_posts() ) :
 				}
 
 				$neon_cnt = (int) $neon_cat->count;
-				if ( $neon_cnt > $neon_max_count ) {
-					$neon_max_count = $neon_cnt;
-				}
 
 				$neon_latest_query = new WP_Query(
 					array(
@@ -128,6 +125,10 @@ while ( have_posts() ) :
 					&& 1 === preg_match( '/^[a-z0-9][a-z0-9-]*$/i', $neon_raw_slug )
 				) {
 					$neon_slug = strtolower( $neon_raw_slug );
+				}
+
+				if ( '' !== $neon_cover_url || $neon_cover_att > 0 ) {
+					$neon_any_cover = true;
 				}
 
 				$neon_items[] = array(
@@ -218,7 +219,7 @@ while ( have_posts() ) :
 				</div>
 			<?php else : ?>
 				<?php if ( ! empty( $neon_items ) ) : ?>
-					<ol class="cats-grid">
+					<ol class="cats-directory<?php echo $neon_any_cover ? ' has-plates' : ''; ?>">
 						<?php
 						$neon_render_cdn_plate = static function ( string $raw_url, string $load, string $prio ) use ( $neon_plate_spec ): string {
 							$s1 = neon_build_cdn_image_url( $raw_url, $neon_plate_spec['width'], $neon_plate_spec['height'], true );
@@ -248,7 +249,6 @@ while ( have_posts() ) :
 							$neon_term   = $neon_item['term'];
 							$neon_cnt    = (int) $neon_item['count'];
 							$neon_latest = $neon_item['latest'];
-							$neon_pct    = (int) max( 8, round( ( $neon_cnt / $neon_max_count ) * 100 ) );
 							$neon_load   = $neon_idx < 3 ? 'eager' : 'lazy';
 							$neon_prio   = 0 === $neon_idx ? ' fetchpriority="high"' : '';
 
@@ -291,66 +291,57 @@ while ( have_posts() ) :
 								$neon_initial = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $neon_first, 'UTF-8' ) : strtoupper( $neon_first );
 							}
 							?>
-							<li class="cats-card<?php echo $neon_has_cover ? '' : ' is-monogram'; ?>" data-count="<?php echo esc_attr( (string) $neon_cnt ); ?>">
-								<a class="cats-card-plate" href="<?php echo esc_url( $neon_item['link'] ); ?>" tabindex="-1" aria-hidden="true">
-									<?php if ( $neon_has_cover ) : ?>
-										<?php echo $neon_plate_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
-									<?php else : ?>
-										<span class="cats-card-fallback">
-											<span class="cats-card-monogram"><?php echo esc_html( $neon_initial ); ?></span>
-											<?php if ( '' !== $neon_item['slug'] ) : ?>
-												<span class="cats-card-fallback-slug"><?php echo esc_html( $neon_item['slug'] ); ?></span>
-											<?php endif; ?>
-										</span>
+							<li class="cats-row<?php echo $neon_has_cover ? '' : ' is-monogram'; ?>" data-count="<?php echo esc_attr( (string) $neon_cnt ); ?>">
+								<div class="cats-row-aside">
+									<span class="cats-row-num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $neon_idx + 1 ) ); ?></span>
+									<span class="cats-row-count">
+										<?php
+										printf(
+											/* translators: %s: formatted count of posts in this category */
+											esc_html( _n( '%s entry', '%s entries', $neon_cnt, 'neon' ) ),
+											esc_html( number_format_i18n( $neon_cnt ) )
+										);
+										?>
+									</span>
+									<?php if ( '' !== $neon_item['slug'] ) : ?>
+										<span class="cats-row-slug"><?php echo esc_html( $neon_item['slug'] ); ?></span>
 									<?php endif; ?>
-								</a>
+								</div>
 
-								<div class="cats-card-body">
-									<div class="cats-card-kicker">
-										<span class="cats-card-index">
-											<span class="cats-card-num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $neon_idx + 1 ) ); ?></span>
-											<?php if ( '' !== $neon_item['slug'] ) : ?>
-												<span class="neon-meta-sep" aria-hidden="true">/</span>
-												<span class="cats-card-slug"><?php echo esc_html( $neon_item['slug'] ); ?></span>
-											<?php endif; ?>
-										</span>
-										<span class="cats-card-count">
-											<?php
-											printf(
-												/* translators: %s: formatted count of posts in this category */
-												esc_html( _n( '%s entry', '%s entries', $neon_cnt, 'neon' ) ),
-												esc_html( number_format_i18n( $neon_cnt ) )
-											);
-											?>
-										</span>
-									</div>
-
-									<h2 class="cats-card-title">
+								<div class="cats-row-main">
+									<h2 class="cats-row-title">
 										<a href="<?php echo esc_url( $neon_item['link'] ); ?>">
 											<span><?php echo esc_html( $neon_term->name ); ?></span>
-											<span class="cats-card-arrow" aria-hidden="true"><?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></span>
+											<span class="cats-row-arrow" aria-hidden="true"><?php echo $neon_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></span>
 										</a>
 									</h2>
 
 									<?php if ( '' !== $neon_item['description'] ) : ?>
-										<p class="cats-card-desc"><?php echo esc_html( $neon_item['description'] ); ?></p>
+										<p class="cats-row-desc"><?php echo esc_html( $neon_item['description'] ); ?></p>
 									<?php endif; ?>
 
-									<div class="cats-card-foot">
-										<span class="cats-card-bar" aria-hidden="true">
-											<span class="cats-card-bar-fill" style="width: <?php echo esc_attr( (string) $neon_pct ); ?>%;"></span>
-										</span>
-										<?php if ( $neon_latest instanceof WP_Post ) : ?>
-											<a class="cats-card-latest" href="<?php echo esc_url( get_permalink( $neon_latest ) ?: '' ); ?>">
-												<time datetime="<?php echo esc_attr( (string) get_the_date( 'c', $neon_latest ) ); ?>">
-													<?php echo esc_html( (string) get_the_date( $neon_date_format, $neon_latest ) ); ?>
-												</time>
-												<span class="neon-meta-sep" aria-hidden="true">·</span>
-												<span class="cats-card-latest-title"><?php echo esc_html( neon_get_post_label( $neon_latest ) ); ?></span>
-											</a>
+									<?php if ( $neon_latest instanceof WP_Post ) : ?>
+										<a class="cats-row-latest" href="<?php echo esc_url( get_permalink( $neon_latest ) ?: '' ); ?>">
+											<time datetime="<?php echo esc_attr( (string) get_the_date( 'c', $neon_latest ) ); ?>">
+												<?php echo esc_html( (string) get_the_date( $neon_date_format, $neon_latest ) ); ?>
+											</time>
+											<span class="neon-meta-sep" aria-hidden="true">·</span>
+											<span class="cats-row-latest-title"><?php echo esc_html( neon_get_post_label( $neon_latest ) ); ?></span>
+										</a>
+									<?php endif; ?>
+								</div>
+
+								<?php if ( $neon_any_cover ) : ?>
+									<div class="cats-row-plate" aria-hidden="true">
+										<?php if ( $neon_has_cover ) : ?>
+											<?php echo $neon_plate_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
+										<?php else : ?>
+											<span class="cats-row-fallback">
+												<span class="cats-row-monogram"><?php echo esc_html( $neon_initial ); ?></span>
+											</span>
 										<?php endif; ?>
 									</div>
-								</div>
+								<?php endif; ?>
 							</li>
 						<?php endforeach; ?>
 					</ol>

@@ -17,6 +17,7 @@ $neon_is_home       = is_front_page() && is_home();
 $neon_paper_tone    = neon_sanitize_paper_tone( (string) neon_get_option( 'paper_tone' ) );
 $neon_color_scheme  = neon_sanitize_color_scheme( (string) neon_get_option( 'color_scheme' ) );
 $neon_show_toggle   = (bool) neon_get_option( 'show_theme_toggle' );
+$neon_is_preview    = is_customize_preview();
 $neon_microdata_url = neon_microdata_enabled() ? neon_get_microdata_page_url() : '';
 if ( '' !== $neon_microdata_url ) {
 	$neon_page_type = match ( true ) {
@@ -31,13 +32,25 @@ if ( '' !== $neon_microdata_url ) {
 }
 ?>
 <!DOCTYPE html>
-<html <?php language_attributes(); ?> data-neon-paper="<?php echo esc_attr( $neon_paper_tone ); ?>" data-neon-scheme="<?php echo esc_attr( $neon_color_scheme ); ?>"<?php if ( 'auto' !== $neon_color_scheme ) : ?> data-neon-theme="<?php echo esc_attr( $neon_color_scheme ); ?>"<?php endif; ?>>
+<html
+	<?php language_attributes(); ?>
+	data-neon-paper="<?php echo esc_attr( $neon_paper_tone ); ?>"
+	data-neon-scheme="<?php echo esc_attr( $neon_color_scheme ); ?>"
+	<?php if ( 'auto' !== $neon_color_scheme ) : ?>
+		data-neon-theme="<?php echo esc_attr( $neon_color_scheme ); ?>"
+	<?php endif; ?>
+	<?php if ( $neon_is_preview ) : ?>
+		data-neon-customize-preview="true"
+	<?php endif; ?>
+>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<link rel="preload" as="font" type="font/woff2" href="<?php echo esc_url( NEON_URI . '/assets/fonts/OpenSans-Regular.woff2' ); ?>" crossorigin>
-	<script>(function(){try{var d=document.documentElement,s=d.getAttribute('data-neon-scheme')||'auto',t=localStorage.getItem('neon-theme');if(t==='light'||t==='dark'){d.setAttribute('data-neon-theme',t);}else if(s==='light'||s==='dark'){d.setAttribute('data-neon-theme',s);}}catch(e){}})();</script>
+	<?php if ( ! $neon_is_preview ) : ?>
+		<script>(function(){try{var d=document.documentElement,s=d.getAttribute('data-neon-scheme')||'auto',t=localStorage.getItem('neon-theme');if(t==='light'||t==='dark'){d.setAttribute('data-neon-theme',t);}else if(s==='light'||s==='dark'){d.setAttribute('data-neon-theme',s);}}catch(e){}})();</script>
+	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 <body id="top" <?php body_class(); ?><?php if ( '' !== $neon_microdata_url ) : ?> itemscope itemtype="https://schema.org/<?php echo esc_attr( $neon_page_type ); ?>" itemid="<?php echo esc_url( $neon_microdata_url ); ?>"<?php endif; ?> data-neon-copy="<?php esc_attr_e( 'Copy', 'neon' ); ?>" data-neon-copied="<?php esc_attr_e( 'Copied', 'neon' ); ?>" data-neon-copy-failed="<?php esc_attr_e( 'Copy failed', 'neon' ); ?>" data-neon-close="<?php esc_attr_e( 'Close', 'neon' ); ?>" data-neon-prev="<?php esc_attr_e( 'Previous image', 'neon' ); ?>" data-neon-next="<?php esc_attr_e( 'Next image', 'neon' ); ?>" data-neon-zoom="<?php esc_attr_e( 'View larger image', 'neon' ); ?>">
@@ -90,7 +103,7 @@ if ( '' !== $neon_microdata_url ) {
 					</p>
 				<?php endif; ?>
 
-				<?php if ( '' !== $neon_tagline || is_customize_preview() ) : ?>
+				<?php if ( '' !== $neon_tagline || $neon_is_preview ) : ?>
 					<p class="site-tagline"><?php echo esc_html( $neon_tagline ); ?></p>
 				<?php endif; ?>
 			</div>

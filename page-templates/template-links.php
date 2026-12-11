@@ -296,46 +296,47 @@ while ( have_posts() ) :
 										$neon_has_desc    = '' !== $neon_desc;
 										?>
 										<li class="links-card<?php echo $neon_has_desc ? '' : ' has-no-desc'; ?>">
-											<div class="links-card-top">
-												<span class="links-card-mark" aria-hidden="true">
-													<?php if ( '' !== $neon_img_url ) : ?>
-														<img class="neon-avatar-img" src="<?php echo $neon_img_url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above with esc_url(). ?>" alt="" width="34" height="34" loading="lazy" decoding="async">
-													<?php else : ?>
-														<span class="links-card-monogram"><?php echo esc_html( $neon_initial ); ?></span>
-													<?php endif; ?>
-												</span>
+											<span class="links-card-mark" aria-hidden="true">
+												<?php if ( '' !== $neon_img_url ) : ?>
+													<img class="neon-avatar-img" src="<?php echo $neon_img_url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above with esc_url(). ?>" alt="" width="40" height="40" loading="lazy" decoding="async">
+												<?php else : ?>
+													<span class="links-card-monogram"><?php echo esc_html( $neon_initial ); ?></span>
+												<?php endif; ?>
+											</span>
 
-												<a
-													class="links-card-name"
-													href="<?php echo $neon_url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above with esc_url(). ?>"
-													<?php echo $neon_target_attr . $neon_rel_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above with esc_attr(). ?>
-												><?php echo esc_html( $neon_display ); ?></a>
+											<div class="links-card-body">
+												<div class="links-card-head">
+													<a
+														class="links-card-name"
+														href="<?php echo $neon_url; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above with esc_url(). ?>"
+														<?php echo $neon_target_attr . $neon_rel_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above with esc_attr(). ?>
+													><?php echo esc_html( $neon_display ); ?></a>
 
-												<span class="links-card-arrow" aria-hidden="true"><?php echo $neon_ext_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></span>
-											</div>
-
-											<?php if ( $neon_has_desc ) : ?>
-												<p class="links-card-desc"><?php echo esc_html( $neon_desc ); ?></p>
-											<?php endif; ?>
-
-											<?php if ( '' !== $neon_host || '' !== $neon_rss_url ) : ?>
-												<div class="links-card-foot">
-													<span class="links-card-host"><?php echo esc_html( $neon_host ); ?></span>
-													<?php if ( '' !== $neon_rss_url ) : ?>
-														<a
-															class="links-card-rss"
-															href="<?php echo esc_url( $neon_rss_url ); ?>"
-															type="application/rss+xml"
-															target="_blank"
-															rel="noopener noreferrer"
-															aria-label="<?php echo esc_attr( sprintf( /* translators: %s: linked site name */ __( '%s RSS feed', 'neon' ), $neon_display ) ); ?>"
-															title="<?php esc_attr_e( 'RSS Feed', 'neon' ); ?>"
-														>
-															<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.6" cy="18.4" r="1.4" fill="currentColor" stroke="none"/><path d="M4.6 11.6a7.8 7.8 0 0 1 7.8 7.8"/><path d="M4.6 5a14.4 14.4 0 0 1 14.4 14.4"/></svg>
-														</a>
-													<?php endif; ?>
+													<span class="links-card-tail">
+														<?php if ( '' !== $neon_host ) : ?>
+															<span class="links-card-host"><?php echo esc_html( $neon_host ); ?></span>
+														<?php endif; ?>
+														<?php if ( '' !== $neon_rss_url ) : ?>
+															<a
+																class="links-card-rss"
+																href="<?php echo esc_url( $neon_rss_url ); ?>"
+																type="application/rss+xml"
+																target="_blank"
+																rel="noopener noreferrer"
+																aria-label="<?php echo esc_attr( sprintf( /* translators: %s: linked site name */ __( '%s RSS feed', 'neon' ), $neon_display ) ); ?>"
+																title="<?php esc_attr_e( 'RSS Feed', 'neon' ); ?>"
+															>
+																<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.6" cy="18.4" r="1.4" fill="currentColor" stroke="none"/><path d="M4.6 11.6a7.8 7.8 0 0 1 7.8 7.8"/><path d="M4.6 5a14.4 14.4 0 0 1 14.4 14.4"/></svg>
+															</a>
+														<?php endif; ?>
+														<span class="links-card-arrow" aria-hidden="true"><?php echo $neon_ext_arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG markup from neon_get_icon(). ?></span>
+													</span>
 												</div>
-											<?php endif; ?>
+
+												<?php if ( $neon_has_desc ) : ?>
+													<p class="links-card-desc"><?php echo esc_html( $neon_desc ); ?></p>
+												<?php endif; ?>
+											</div>
 										</li>
 									<?php endforeach; ?>
 								</ul>
