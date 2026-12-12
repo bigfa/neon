@@ -1,6 +1,6 @@
 # Neon WordPress 主题后台配置使用说明
 
-> 适用版本：**Neon 1.0.0**（WordPress 6.4+ / PHP 8.0+）
+> 适用版本：**Neon 1.0.1**（WordPress 6.4+ / PHP 8.0+）
 >
 > 主题无需安装额外依赖或构建工具，全部外观与排版选项均集成在 WordPress 原生后台中。
 

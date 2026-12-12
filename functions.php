@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEON_VERSION', '1.0.0' );
+define( 'NEON_VERSION', '1.0.1' );
 define( 'NEON_DIR', get_template_directory() );
 define( 'NEON_URI', get_template_directory_uri() );
 
