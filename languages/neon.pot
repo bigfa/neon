@@ -1,15 +1,15 @@
-# Copyright (C) 2026 Rich
+# Copyright (C) 2026 bigfa
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Neon 1.0.0\n"
+"Project-Id-Version: Neon 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/Neon\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T15:07:12+00:00\n"
+"POT-Creation-Date: 2026-12-12T01:22:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: neon\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Theme URI of the theme
 #: style.css
-msgid "https://example.com/neon"
+msgid "https://fatesinger.com/106682"
 msgstr ""
 
 #. Description of the theme
@@ -31,7 +31,12 @@ msgstr ""
 
 #. Author of the theme
 #: style.css
-msgid "Rich"
+msgid "bigfa"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://fatesinger.com"
 msgstr ""
 
 #: 404.php:34
@@ -61,16 +66,16 @@ msgstr ""
 
 #. translators: %s: formatted count of matching posts
 #. translators: %s: formatted count of posts in this category
-#: archive.php:43
-#: page-templates/template-categories.php:323
+#: archive.php:44
+#: page-templates/template-categories.php:301
 #, php-format
 msgid "%s entry"
 msgid_plural "%s entries"
 msgstr[0] ""
 msgstr[1] ""
 
-#: archive.php:51
-#: page-templates/template-categories.php:197
+#: archive.php:52
+#: page-templates/template-categories.php:198
 msgid "Browse all archives"
 msgstr ""
 
@@ -145,7 +150,7 @@ msgid "Name"
 msgstr ""
 
 #: comments.php:116
-#: inc/template-tags.php:1090
+#: inc/template-tags.php:1163
 msgid "Email"
 msgstr ""
 
@@ -162,322 +167,388 @@ msgctxt "back to top link"
 msgid "Top"
 msgstr ""
 
-#: functions.php:68
+#: functions.php:70
 msgid "Primary Navigation (Header)"
 msgstr ""
 
-#: functions.php:69
+#: functions.php:71
 msgid "Footer Navigation (Colophon)"
 msgstr ""
 
-#: functions.php:201
-#: functions.php:395
-#: functions.php:414
+#: functions.php:203
+#: functions.php:397
+#: functions.php:416
 #: inc/template-tags.php:180
 #: inc/template-tags.php:270
+#: template-parts/content-status.php:90
 msgctxt "excerpt truncation ellipsis"
 msgid "…"
 msgstr ""
 
-#: functions.php:497
+#: functions.php:499
 msgid "Home"
 msgstr ""
 
-#: header.php:29
+#: header.php:56
+msgid "Copy"
+msgstr ""
+
+#: header.php:56
+msgid "Copied"
+msgstr ""
+
+#: header.php:56
+msgid "Copy failed"
+msgstr ""
+
+#: header.php:56
+#: header.php:159
+msgid "Close"
+msgstr ""
+
+#: header.php:56
+msgid "Previous image"
+msgstr ""
+
+#: header.php:56
+msgid "Next image"
+msgstr ""
+
+#: header.php:56
+msgid "View larger image"
+msgstr ""
+
+#: header.php:57
+msgid "Image could not be loaded."
+msgstr ""
+
+#: header.php:58
+msgid "Open original image"
+msgstr ""
+
+#: header.php:78
 msgid "Skip to content"
 msgstr ""
 
-#: header.php:67
+#: header.php:116
 msgid "Primary navigation"
 msgstr ""
 
-#: header.php:68
+#: header.php:117
 msgctxt "desktop overflow navigation toggle"
 msgid "More"
 msgstr ""
 
-#: header.php:69
+#: header.php:118
 msgid "More navigation items"
 msgstr ""
 
-#: header.php:85
+#: header.php:134
 msgid "Open site search"
 msgstr ""
 
-#: header.php:85
+#: header.php:134
 #: search.php:49
 msgid "Search"
 msgstr ""
 
-#: header.php:94
+#: header.php:147
+msgid "Switch color theme"
+msgstr ""
+
+#: header.php:148
+msgid "Switch to dark mode"
+msgstr ""
+
+#: header.php:149
+msgid "Switch to light mode"
+msgstr ""
+
+#: header.php:158
 msgid "Menu"
 msgstr ""
 
-#: header.php:95
-msgid "Close"
-msgstr ""
-
-#: header.php:98
+#: header.php:162
 msgid "Mobile navigation"
 msgstr ""
 
-#: inc/category-layout.php
-msgid "Cover image"
-msgstr ""
-
-#: inc/category-layout.php
+#: inc/category-layout.php:77
 msgid "Select image"
 msgstr ""
 
-#: inc/category-layout.php
+#: inc/category-layout.php:78
 msgid "Remove"
 msgstr ""
 
-#: inc/category-layout.php
-msgid "Select category cover"
-msgstr ""
-
-#: inc/category-layout.php
-msgid "Use as cover"
-msgstr ""
-
-#: inc/category-layout.php
+#: inc/category-layout.php:80
 msgid "Used on the Categories page. Leave blank to fall back to the latest post image."
 msgstr ""
 
-#: inc/category-layout.php
-msgid "Card list"
-msgstr ""
-
-#: inc/category-layout.php
+#: inc/category-layout.php:92
 msgid "Show posts as cards"
 msgstr ""
 
-#: inc/customizer.php:69
-#: inc/customizer.php:330
+#: inc/category-layout.php:102
+#: inc/category-layout.php:116
+msgid "Cover image"
+msgstr ""
+
+#: inc/category-layout.php:123
+msgid "Card list"
+msgstr ""
+
+#: inc/category-layout.php:158
+msgid "Select category cover"
+msgstr ""
+
+#: inc/category-layout.php:159
+msgid "Use as cover"
+msgstr ""
+
+#: inc/customizer.php:72
+#: inc/customizer.php:374
 msgid "Essay Notes"
 msgstr ""
 
-#: inc/customizer.php:83
+#: inc/customizer.php:86
 msgid "Washi Cream (Default)"
 msgstr ""
 
-#: inc/customizer.php:95
+#: inc/customizer.php:98
 msgid "Shiro White"
 msgstr ""
 
-#: inc/customizer.php:107
+#: inc/customizer.php:110
 msgid "Asagi Mist"
 msgstr ""
 
-#: inc/customizer.php:131
+#: inc/customizer.php:134
 msgid "Standard Sans (Open Sans / PingFang · Default)"
 msgstr ""
 
-#: inc/customizer.php:137
+#: inc/customizer.php:140
 msgid "Standard Sans + Monospace Dates & Index"
 msgstr ""
 
-#: inc/customizer.php:173
+#: inc/customizer.php:180
 msgid "Disabled (use original image URL)"
 msgstr ""
 
-#: inc/customizer.php:174
+#: inc/customizer.php:181
 msgid "Upyun (USS · !/both/…)"
 msgstr ""
 
-#: inc/customizer.php:175
+#: inc/customizer.php:182
 msgid "Qiniu Cloud (imageView2)"
 msgstr ""
 
-#: inc/customizer.php:176
+#: inc/customizer.php:183
 msgid "Alibaba Cloud OSS (x-oss-process)"
 msgstr ""
 
-#: inc/customizer.php:177
+#: inc/customizer.php:184
 msgid "Tencent Cloud COS (imageView2)"
 msgstr ""
 
-#: inc/customizer.php:178
+#: inc/customizer.php:185
 msgid "Custom URL template"
 msgstr ""
 
-#: inc/customizer.php:247
+#: inc/customizer.php:254
 msgid "Neon Editorial Settings"
 msgstr ""
 
-#: inc/customizer.php:248
+#: inc/customizer.php:255
 msgid "Adjust paper tone, accent colour, typography, homepage layout and footer colophon."
 msgstr ""
 
-#: inc/customizer.php:257
+#: inc/customizer.php:264
 msgid "Paper & Typography"
 msgstr ""
 
-#: inc/customizer.php:278
+#: inc/customizer.php:285
 msgid "Paper Tone"
 msgstr ""
 
-#: inc/customizer.php:297
+#: inc/customizer.php:302
+msgid "Color Scheme"
+msgstr ""
+
+#: inc/customizer.php:306
+msgid "Auto (Follow System)"
+msgstr ""
+
+#: inc/customizer.php:307
+msgid "Light Paper"
+msgstr ""
+
+#: inc/customizer.php:308
+msgid "Dark Sumi Ink"
+msgstr ""
+
+#: inc/customizer.php:323
+msgid "Show light/dark theme toggle in header"
+msgstr ""
+
+#: inc/customizer.php:341
 msgid "Accent Colour (Seal / Rules / Links)"
 msgstr ""
 
-#: inc/customizer.php:298
+#: inc/customizer.php:342
 msgid "Suggestions: Vermilion #9e3b33, Indigo #2b4c6f, Moss #465c47, Umber #6b4f3b."
 msgstr ""
 
-#: inc/customizer.php:319
+#: inc/customizer.php:363
 msgid "Font Pairing"
 msgstr ""
 
-#: inc/customizer.php:320
+#: inc/customizer.php:364
 msgid "Uses local web sans-serif stacks with zero external font CDN calls."
 msgstr ""
 
-#: inc/customizer.php:337
+#: inc/customizer.php:381
 msgid "Vertical Margin Mark (Leave empty to hide)"
 msgstr ""
 
-#: inc/customizer.php:338
+#: inc/customizer.php:382
 msgid "Subtle vertical publication text along the outer page margin on wide screens."
 msgstr ""
 
-#: inc/customizer.php:348
+#: inc/customizer.php:392
 msgid "Homepage & Reading Layout"
 msgstr ""
 
-#: inc/customizer.php:364
+#: inc/customizer.php:408
 msgid "Homepage List Style"
 msgstr ""
 
-#: inc/customizer.php:368
+#: inc/customizer.php:412
 msgid "Editorial Stream (dates, issue numbers, excerpts & optional thumbnails)"
 msgstr ""
 
-#: inc/customizer.php:369
+#: inc/customizer.php:413
 msgid "Pure Index Table (single-line catalogue grouped by year)"
 msgstr ""
 
-#: inc/customizer.php:384
+#: inc/customizer.php:428
 msgid "Homepage Opening Note (Optional)"
 msgstr ""
 
-#: inc/customizer.php:385
+#: inc/customizer.php:429
 msgid "A brief one- or two-sentence note displayed at the top of page 1."
 msgstr ""
 
-#: inc/customizer.php:392
+#: inc/customizer.php:436
 msgid "Feature the first post as an opening spread in Editorial Stream mode"
 msgstr ""
 
-#: inc/customizer.php:393
+#: inc/customizer.php:437
 msgid "Show post excerpts in Editorial Stream"
 msgstr ""
 
-#: inc/customizer.php:394
+#: inc/customizer.php:438
 msgid "Show compact featured images in Editorial Stream"
 msgstr ""
 
-#: inc/customizer.php:395
+#: inc/customizer.php:439
 msgid "Use the first post image when no featured image is set"
 msgstr ""
 
-#: inc/customizer.php:396
+#: inc/customizer.php:440
 msgid "Show sequential issue numbers (e.g. No. 012)"
 msgstr ""
 
-#: inc/customizer.php:397
+#: inc/customizer.php:441
 msgid "Generate Table of Contents (TOC) automatically on single posts"
 msgstr ""
 
-#: inc/customizer.php:398
+#: inc/customizer.php:442
 msgid "Show author bio box on single posts"
 msgstr ""
 
-#: inc/customizer.php:399
+#: inc/customizer.php:443
 msgid "Show related essays on single posts"
 msgstr ""
 
-#: inc/customizer.php:413
+#: inc/customizer.php:444
 msgid "Output Schema.org microdata"
 msgstr ""
 
-#: inc/customizer.php:425
+#: inc/customizer.php:470
 msgid "Thumbnail CDN"
 msgstr ""
 
-#: inc/customizer.php:426
+#: inc/customizer.php:471
 msgid "Append dynamic resize, crop and WebP parameters to list thumbnails hosted on matching CDN domains (supports Upyun, Qiniu, Aliyun OSS, Tencent COS and custom templates)."
 msgstr ""
 
-#: inc/customizer.php:444
+#: inc/customizer.php:489
 msgid "CDN Image Provider"
 msgstr ""
 
-#: inc/customizer.php:461
+#: inc/customizer.php:506
 msgid "CDN Domain Allowlist (Required)"
 msgstr ""
 
-#: inc/customizer.php:462
+#: inc/customizer.php:507
 msgid "Enter image hostnames separated by commas or new lines (e.g. static.example.com or *.example.com). Only matching hosts are rewritten so local uploads and other external images stay safe."
 msgstr ""
 
-#: inc/customizer.php:483
+#: inc/customizer.php:528
 msgid "Upyun Delimiter"
 msgstr ""
 
-#: inc/customizer.php:484
+#: inc/customizer.php:529
 msgid "Must match the version delimiter configured in your Upyun bucket (default: !)."
 msgstr ""
 
-#: inc/customizer.php:488
+#: inc/customizer.php:533
 msgid "! (Default)"
 msgstr ""
 
-#: inc/customizer.php:506
+#: inc/customizer.php:551
 msgid "Custom Thumbnail URL Template"
 msgstr ""
 
-#: inc/customizer.php:507
+#: inc/customizer.php:552
 msgid "Must include {url}. Optional placeholders: {w}, {h}, {q}. Example: {url}?w={w}&h={h}&q={q}&format=webp or {url}!thumb"
 msgstr ""
 
-#: inc/customizer.php:527
+#: inc/customizer.php:572
 msgid "Thumbnail Quality (40–100)"
 msgstr ""
 
-#: inc/customizer.php:549
+#: inc/customizer.php:594
 msgid "Convert CDN thumbnails to WebP"
 msgstr ""
 
-#: inc/customizer.php:560
+#: inc/customizer.php:605
 msgid "Footer Colophon"
 msgstr ""
 
-#: inc/customizer.php:576
+#: inc/customizer.php:621
 msgid "Colophon Note / Licence / Imprint"
 msgstr ""
 
-#: inc/customizer.php:577
+#: inc/customizer.php:622
 msgid "Supports basic HTML links (e.g. Creative Commons licence or imprint)."
 msgstr ""
 
-#: inc/customizer.php:593
+#: inc/customizer.php:638
 msgid "Show RSS feed link in footer"
 msgstr ""
 
-#: inc/customizer.php:603
+#: inc/customizer.php:648
 msgid "Social Links"
 msgstr ""
 
-#: inc/customizer.php:604
+#: inc/customizer.php:649
 msgid "Enter full URLs (or an email address for Email). Leave blank to hide an icon in the footer."
 msgstr ""
 
 #. translators: %s: formatted word/character count
 #: inc/template-tags.php:71
-#: page-templates/template-archives.php:325
-#: template-parts/content-index-row.php:29
+#: template-parts/content-index-row.php:32
 #, php-format
 msgid "%s word"
 msgid_plural "%s words"
@@ -519,18 +590,19 @@ msgid "%sk"
 msgstr ""
 
 #: inc/template-tags.php:276
-#: page-templates/template-archives.php:43
-#: single.php:74
-#: single.php:77
-#: template-parts/content-index-row.php:22
-#: template-parts/content-status.php:43
-#: template-parts/content-status.php:48
+#: page-templates/template-archives.php:26
+#: single.php:107
+#: single.php:110
+#: template-parts/content-card.php:41
+#: template-parts/content-index-row.php:25
+#: template-parts/content-status.php:44
+#: template-parts/content-status.php:49
 msgctxt "post format label"
 msgid "Status"
 msgstr ""
 
 #: inc/template-tags.php:277
-#: inc/template-tags.php:1271
+#: inc/template-tags.php:1344
 #: single.php:33
 msgctxt "comment date and time format"
 msgid "Y.m.d H:i"
@@ -543,127 +615,127 @@ msgctxt "post serial number"
 msgid "No. %03d"
 msgstr ""
 
-#: inc/template-tags.php:980
+#: inc/template-tags.php:1051
 msgctxt "previous page"
 msgid "Previous"
 msgstr ""
 
-#: inc/template-tags.php:981
+#: inc/template-tags.php:1052
 msgctxt "next page"
 msgid "Next"
 msgstr ""
 
-#: inc/template-tags.php:989
+#: inc/template-tags.php:1062
 msgid "Posts pagination"
 msgstr ""
 
-#: inc/template-tags.php:1008
+#: inc/template-tags.php:1081
 msgctxt "post format archive eyebrow"
 msgid "Status"
 msgstr ""
 
-#: inc/template-tags.php:1011
+#: inc/template-tags.php:1084
 msgid "Category"
 msgstr ""
 
-#: inc/template-tags.php:1014
+#: inc/template-tags.php:1087
 msgid "Tag"
 msgstr ""
 
-#: inc/template-tags.php:1017
-#: inc/template-tags.php:1256
+#: inc/template-tags.php:1090
+#: inc/template-tags.php:1329
 #: page-templates/template-about.php:67
-#: template-parts/author-card.php:83
+#: template-parts/author-card.php:85
 msgid "Author"
 msgstr ""
 
-#: inc/template-tags.php:1020
+#: inc/template-tags.php:1093
 msgid "Year"
 msgstr ""
 
-#: inc/template-tags.php:1023
+#: inc/template-tags.php:1096
 msgid "Month"
 msgstr ""
 
-#: inc/template-tags.php:1026
+#: inc/template-tags.php:1099
 msgid "Day"
 msgstr ""
 
-#: inc/template-tags.php:1029
+#: inc/template-tags.php:1102
 msgid "Archive"
 msgstr ""
 
-#: inc/template-tags.php:1040
+#: inc/template-tags.php:1113
 msgid "GitHub"
 msgstr ""
 
-#: inc/template-tags.php:1045
+#: inc/template-tags.php:1118
 msgid "X (Twitter)"
 msgstr ""
 
-#: inc/template-tags.php:1050
+#: inc/template-tags.php:1123
 msgid "Instagram"
 msgstr ""
 
-#: inc/template-tags.php:1055
+#: inc/template-tags.php:1128
 msgid "Threads"
 msgstr ""
 
-#: inc/template-tags.php:1060
+#: inc/template-tags.php:1133
 msgid "Telegram"
 msgstr ""
 
-#: inc/template-tags.php:1065
+#: inc/template-tags.php:1138
 msgid "Mastodon"
 msgstr ""
 
-#: inc/template-tags.php:1070
+#: inc/template-tags.php:1143
 msgid "Bluesky"
 msgstr ""
 
-#: inc/template-tags.php:1075
+#: inc/template-tags.php:1148
 msgid "Weibo"
 msgstr ""
 
-#: inc/template-tags.php:1080
+#: inc/template-tags.php:1153
 msgid "Douban"
 msgstr ""
 
-#: inc/template-tags.php:1085
+#: inc/template-tags.php:1158
 msgid "Bilibili"
 msgstr ""
 
 #. translators: %s: linked site name
-#: inc/template-tags.php:1135
-#: page-templates/template-links.php:347
+#: inc/template-tags.php:1208
+#: page-templates/template-links.php:327
 msgid "RSS Feed"
 msgstr ""
 
-#: inc/template-tags.php:1152
+#: inc/template-tags.php:1225
 msgid "Social links"
 msgstr ""
 
-#: inc/template-tags.php:1172
+#: inc/template-tags.php:1245
 msgid "Pingback"
 msgstr ""
 
-#: inc/template-tags.php:1174
-#: inc/template-tags.php:1291
-#: single.php:147
+#: inc/template-tags.php:1247
+#: inc/template-tags.php:1364
+#: single.php:178
 msgid "Edit"
 msgstr ""
 
-#: inc/template-tags.php:1224
+#: inc/template-tags.php:1297
 msgid "Reply"
 msgstr ""
 
 #. translators: %s: parent comment author name
-#: inc/template-tags.php:1262
+#: inc/template-tags.php:1335
 #, php-format
 msgid "In reply to %s"
 msgstr ""
 
-#: inc/template-tags.php:1277
+#: inc/template-tags.php:1350
 msgid "Your comment is awaiting moderation and will appear once approved."
 msgstr ""
 
@@ -739,93 +811,80 @@ msgid "What I’m doing now"
 msgstr ""
 
 #: page-templates/template-about.php:106
-#: page-templates/template-archives.php:430
-#: page-templates/template-categories.php:374
-#: page-templates/template-links.php:376
+#: page-templates/template-archives.php:334
+#: page-templates/template-categories.php:363
+#: page-templates/template-links.php:361
 #: page-templates/template-now.php:79
+#: page-templates/template-wide.php:77
 #: page.php:71
 msgid "Page pagination"
 msgstr ""
 
 #: page-templates/template-about.php:106
-#: page-templates/template-archives.php:430
-#: page-templates/template-categories.php:374
-#: page-templates/template-links.php:376
+#: page-templates/template-archives.php:334
+#: page-templates/template-categories.php:363
+#: page-templates/template-links.php:361
 #: page-templates/template-now.php:79
+#: page-templates/template-wide.php:77
 #: page.php:71
-#: single.php:181
+#: single.php:212
 msgid "Pages:"
 msgstr ""
 
 #. Template Name of the theme
-#: page-templates/template-archives.php:150
+#: page-templates/template-archives.php:125
 msgid "Archives"
 msgstr ""
 
-#: page-templates/template-archives.php:40
+#: page-templates/template-archives.php:25
 #: page-templates/template-categories.php:23
 #: page-templates/template-links.php:23
 #: page-templates/template-now.php:62
 #: single.php:32
+#: template-parts/content-card.php:36
 #: template-parts/content-entry.php:32
 #: template-parts/content-lead.php:33
-#: template-parts/content-status.php:36
+#: template-parts/content-status.php:37
 #: template-parts/related-posts.php:26
 msgctxt "post date format"
 msgid "Y.m.d"
 msgstr ""
 
-#: page-templates/template-archives.php:41
-#: template-parts/content-index-row.php:37
-msgctxt "short month.day format in yearly index"
-msgid "m.d"
-msgstr ""
-
-#: page-templates/template-archives.php:42
-#: template-parts/content-status.php:80
-msgctxt "short time format for status notes"
-msgid "H:i"
-msgstr ""
-
-#: page-templates/template-archives.php:161
+#: page-templates/template-archives.php:136
 msgid "Browse all categories"
 msgstr ""
 
-#: page-templates/template-archives.php:168
+#: page-templates/template-archives.php:143
 msgid "Site statistics"
 msgstr ""
 
-#: page-templates/template-archives.php:170
-#: page-templates/template-categories.php:162
+#: page-templates/template-archives.php:145
+#: page-templates/template-categories.php:163
 msgid "Essays"
 msgstr ""
 
-#: page-templates/template-archives.php:174
+#: page-templates/template-archives.php:149
 msgid "Total words"
 msgstr ""
 
 #. Template Name of the theme
-#: page-templates/template-archives.php:178
-#: page-templates/template-archives.php:246
-#: page-templates/template-categories.php:158
-#: page-templates/template-categories.php:186
+#: page-templates/template-archives.php:153
+#: page-templates/template-archives.php:204
+#: page-templates/template-categories.php:159
+#: page-templates/template-categories.php:187
 msgid "Categories"
 msgstr ""
 
-#: page-templates/template-archives.php:182
+#: page-templates/template-archives.php:157
 msgid "Span"
 msgstr ""
 
-#: page-templates/template-archives.php:195
-msgid "Jump to year"
-msgstr ""
-
-#: page-templates/template-archives.php:214
+#: page-templates/template-archives.php:172
 msgid "Category and tag index"
 msgstr ""
 
 #. translators: %s: formatted category count
-#: page-templates/template-archives.php:221
+#: page-templates/template-archives.php:179
 #, php-format
 msgid "%s category"
 msgid_plural "%s categories"
@@ -833,77 +892,60 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: formatted tag count
-#: page-templates/template-archives.php:235
+#: page-templates/template-archives.php:193
 #, php-format
 msgid "%s tag"
 msgid_plural "%s tags"
 msgstr[0] ""
 msgstr[1] ""
 
-#: page-templates/template-archives.php:272
-#: page-templates/template-categories.php:167
-#: single.php:209
+#: page-templates/template-archives.php:230
+#: page-templates/template-categories.php:168
+#: single.php:240
 msgid "Tags"
 msgstr ""
 
-#. translators: %d: post count in this year
-#: page-templates/template-archives.php:318
-#: template-parts/loop-index.php:35
-#, php-format
-msgid "%d essay"
-msgid_plural "%d essays"
-msgstr[0] ""
-msgstr[1] ""
-
-#: page-templates/template-archives.php:363
-#: single.php:90
-msgid "Essay"
+#: page-templates/template-archives.php:247
+msgid "Jump to year"
 msgstr ""
 
-#. translators: %d: compact reading duration in minutes
-#: page-templates/template-archives.php:391
-#, php-format
-msgctxt "compact reading time in archives card"
-msgid "%d min"
-msgstr ""
-
-#: page-templates/template-categories.php:173
-#: page-templates/template-links.php:160
+#: page-templates/template-categories.php:174
+#: page-templates/template-links.php:152
 msgid "Updated"
 msgstr ""
 
-#: page-templates/template-categories.php:204
+#: page-templates/template-categories.php:205
 msgid "Category overview"
 msgstr ""
 
 #. Template Name of the theme
-#: page-templates/template-links.php:172
+#: page-templates/template-links.php:164
 msgid "Links"
 msgstr ""
 
-#: page-templates/template-links.php:119
+#: page-templates/template-links.php:118
 msgctxt "uncategorized link group heading"
 msgid "Other"
 msgstr ""
 
-#: page-templates/template-links.php:143
+#: page-templates/template-links.php:135
 msgid "Sites"
 msgstr ""
 
-#: page-templates/template-links.php:148
+#: page-templates/template-links.php:140
 msgid "Groups"
 msgstr ""
 
-#: page-templates/template-links.php:154
+#: page-templates/template-links.php:146
 msgid "Feeds"
 msgstr ""
 
-#: page-templates/template-links.php:199
+#: page-templates/template-links.php:191
 msgid "Link groups"
 msgstr ""
 
 #. translators: %s: formatted count of sites in this link group
-#: page-templates/template-links.php:246
+#: page-templates/template-links.php:233
 #, php-format
 msgid "%s site"
 msgid_plural "%s sites"
@@ -911,12 +953,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: linked site name
-#: page-templates/template-links.php:346
+#: page-templates/template-links.php:326
 #, php-format
 msgid "%s RSS feed"
 msgstr ""
 
-#: page-templates/template-links.php:369
+#: page-templates/template-links.php:354
 msgid "Add headings and ordinary unordered lists in the page editor (each item written as “Site Link — short note”) to render a clean directory with no extra plugins."
 msgstr ""
 
@@ -965,10 +1007,16 @@ msgstr ""
 msgid "This is a <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">/now</a> page: unlike a static “About” page, it captures only what currently holds my focus, revised casually as seasons change."
 msgstr ""
 
+#. Template Name of the theme
+msgid "Full Width"
+msgstr ""
+
+#: page-templates/template-wide.php:25
 #: page.php:24
 msgid "Page"
 msgstr ""
 
+#: page-templates/template-wide.php:38
 #: page.php:37
 msgid "Edit page"
 msgstr ""
@@ -1004,93 +1052,103 @@ msgstr ""
 msgid "Type keywords…"
 msgstr ""
 
-#: searchform.php:35
+#: searchform.php:32
 msgctxt "compact search submit button"
 msgid "Go"
 msgstr ""
 
-#. translators: %s: formatted modified date
 #: single.php:123
+msgid "Essay"
+msgstr ""
+
+#. translators: %s: formatted modified date
+#: single.php:154
 #, php-format
 msgid "Updated %s"
 msgstr ""
 
 #. translators: %s: formatted comment count
-#: single.php:139
+#: single.php:170
 #: template-parts/content-entry.php:88
-#: template-parts/content-status.php:96
+#: template-parts/content-status.php:110
 #, php-format
 msgid "%s comment"
 msgid_plural "%s comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: single.php:181
+#: single.php:212
 msgid "Post pages"
 msgstr ""
 
-#: single.php:192
+#: single.php:223
 msgctxt "single-word end of article colophon mark"
 msgid "Fin"
 msgstr ""
 
-#: single.php:222
+#: single.php:253
 msgid "Link copied"
 msgstr ""
 
-#: single.php:223
+#: single.php:254
 msgid "Could not copy link"
 msgstr ""
 
-#: single.php:224
+#: single.php:255
 msgid "Copy link"
 msgstr ""
 
-#: single.php:237
+#: single.php:268
 msgid "Adjacent posts navigation"
 msgstr ""
 
-#: single.php:242
+#: single.php:273
 msgctxt "previous post"
 msgid "Previous"
 msgstr ""
 
-#: single.php:249
+#: single.php:280
 msgid "First essay in archive"
 msgstr ""
 
-#: single.php:259
+#: single.php:290
 msgctxt "next post"
 msgid "Next"
 msgstr ""
 
-#: single.php:264
+#: single.php:295
 msgid "Latest essay"
 msgstr ""
 
-#: template-parts/author-card.php:66
+#: template-parts/author-card.php:68
 msgid "About the author"
 msgstr ""
 
 #. translators: %s: formatted published post count by this author
-#: template-parts/author-card.php:91
+#: template-parts/author-card.php:93
 #, php-format
 msgid "%s essay"
 msgid_plural "%s essays"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/author-card.php:107
+#: template-parts/author-card.php:109
 msgid "More essays"
 msgstr ""
 
-#: template-parts/author-card.php:113
+#: template-parts/author-card.php:115
 msgid "Website"
 msgstr ""
 
 #: template-parts/content-entry.php:48
-#: template-parts/content-status.php:59
+#: template-parts/content-status.php:60
+#: template-parts/loop-index.php:42
 msgid "Pinned"
+msgstr ""
+
+#: template-parts/content-index-row.php:44
+msgctxt "short month.day format in yearly index"
+msgid "m.d"
 msgstr ""
 
 #: template-parts/content-lead.php:19
@@ -1125,15 +1183,26 @@ msgstr ""
 msgid "There are currently no published essays available to read."
 msgstr ""
 
-#: template-parts/content-status.php:87
-msgid "Read more"
+#: template-parts/content-status.php:81
+msgctxt "short time format for status notes"
+msgid "H:i"
 msgstr ""
 
-#. translators: %s: title of the linked status post.
-#: template-parts/content-status.php
+#. translators: %s: the status post's title or a short preview of its text.
+#: template-parts/content-status.php:98
 #, php-format
 msgid "Read more: %s"
 msgstr ""
+
+#. translators: %d: pinned post count
+#. translators: %d: post count in this year
+#: template-parts/loop-index.php:48
+#: template-parts/loop-index.php:82
+#, php-format
+msgid "%d essay"
+msgid_plural "%d essays"
+msgstr[0] ""
+msgstr[1] ""
 
 #: template-parts/related-posts.php:24
 msgid "Further Reading"
@@ -1142,72 +1211,4 @@ msgstr ""
 #: template-parts/related-posts.php:25
 msgctxt "subtle uppercase decorative label on related posts header"
 msgid "FURTHER READING"
-msgstr ""
-
-#: inc/customizer.php:297
-msgid "Color Scheme"
-msgstr ""
-
-#: inc/customizer.php:301
-msgid "Auto (Follow System)"
-msgstr ""
-
-#: inc/customizer.php:302
-msgid "Light Paper"
-msgstr ""
-
-#: inc/customizer.php:303
-msgid "Dark Sumi Ink"
-msgstr ""
-
-#: inc/customizer.php:316
-msgid "Show light/dark theme toggle in header"
-msgstr ""
-
-#: header.php:43
-msgid "Copy"
-msgstr ""
-
-#: header.php:43
-msgid "Copied"
-msgstr ""
-
-#: header.php:43
-msgid "Copy failed"
-msgstr ""
-
-#: header.php:43
-msgid "Previous image"
-msgstr ""
-
-#: header.php:43
-msgid "Next image"
-msgstr ""
-
-#: header.php:129
-msgid "Switch color theme"
-msgstr ""
-
-#: header.php:130
-msgid "Switch to dark mode"
-msgstr ""
-
-#: header.php:131
-msgid "Switch to light mode"
-msgstr ""
-
-#: header.php:42
-msgid "View larger image"
-msgstr ""
-
-#. Template Name of the theme
-msgid "Full Width"
-msgstr ""
-
-#: header.php:57
-msgid "Image could not be loaded."
-msgstr ""
-
-#: header.php:58
-msgid "Open original image"
 msgstr ""
