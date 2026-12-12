@@ -112,11 +112,29 @@
 
 .single-plate figcaption,
 .neon-prose figcaption,
-.neon-prose .wp-caption-text {
+.neon-prose .wp-caption-text,
+.neon-prose .wp-block-gallery > figcaption.blocks-gallery-caption {
 	padding-left: 0;
 	padding-right: 0.75rem;
 	border-left: 0;
 	border-right: 1px solid var(--neon-rule);
+	text-align: right;
+}
+
+.neon-prose .wp-block-gallery.has-nested-images figure.wp-block-image figcaption,
+.neon-prose .wp-block-gallery .blocks-gallery-item figcaption,
+.neon-prose .wp-block-gallery .blocks-gallery-image figcaption {
+	padding: 1.5rem 0.65rem 0.55rem;
+	border-left: 0;
+	border-right: 0;
+	text-align: center;
+}
+
+.neon-prose .gallery-caption {
+	padding-left: 0;
+	padding-right: 0;
+	border-left: 0;
+	border-right: 0;
 	text-align: right;
 }
 

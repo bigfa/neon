@@ -2403,6 +2403,12 @@ body.neon-font-mono-meta .category-post-card-meta time {
 	margin: 2.5em 0;
 }
 
+.neon-prose a:has(> img),
+.neon-prose a:has(> picture) {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
 .neon-prose figure img,
 .neon-prose .wp-block-image img {
 	border: 1px solid var(--neon-rule-soft);
@@ -2410,9 +2416,9 @@ body.neon-font-mono-meta .category-post-card-meta time {
 }
 
 /* Reserve fallback 3:2 box while unsized figure images load; auto switches to intrinsic ratio once decoded. */
-.neon-prose figure > img:not([width]):not([height]),
+.neon-prose figure:not(.gallery-item) > img:not([width]):not([height]),
 .neon-prose .wp-block-image > img:not([width]):not([height]),
-.neon-prose figure > .neon-zoom-trigger > img:not([width]):not([height]),
+.neon-prose figure:not(.gallery-item) > .neon-zoom-trigger > img:not([width]):not([height]),
 .neon-prose .wp-block-image > .neon-zoom-trigger > img:not([width]):not([height]) {
 	width: 100%;
 	aspect-ratio: auto 3 / 2;
@@ -2445,10 +2451,222 @@ body.neon-font-mono-meta .category-post-card-meta time {
 	text-align: center;
 }
 
+/* Gutenberg Block Gallery (WP 5.9+ nested flex gallery & legacy ul.blocks-gallery-grid) */
 .neon-prose .wp-block-gallery {
-	display: grid;
-	gap: 0.85rem;
+	--wp--style--unstable-gallery-gap: 0.75rem;
 	margin: 2.5em 0;
+}
+
+.neon-prose .wp-block-gallery.has-nested-images {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--style--unstable-gallery-gap, 0.75rem);
+}
+
+.neon-prose .wp-block-gallery.has-nested-images figure.wp-block-image {
+	margin: 0;
+}
+
+.neon-prose .wp-block-gallery.has-nested-images:not(.is-cropped) figure.wp-block-image:not(#individual-image) {
+	margin-bottom: auto;
+}
+
+/* Keep Neon's lightbox <button> trigger compatible with WP Core gallery flex/crop rules */
+.neon-prose .wp-block-gallery.has-nested-images figure.wp-block-image > .neon-zoom-trigger,
+.neon-prose .wp-block-gallery:not(.has-nested-images) .blocks-gallery-item figure > .neon-zoom-trigger,
+.neon-prose .wp-block-gallery:not(.has-nested-images) .blocks-gallery-image figure > .neon-zoom-trigger {
+	display: flex;
+	flex-direction: column;
+	flex: 1 0 auto;
+	width: 100%;
+	margin: 0;
+}
+
+.neon-prose .wp-block-gallery.has-nested-images figure.wp-block-image > .neon-zoom-trigger > img,
+.neon-prose .wp-block-gallery:not(.has-nested-images) .blocks-gallery-item figure > .neon-zoom-trigger > img,
+.neon-prose .wp-block-gallery:not(.has-nested-images) .blocks-gallery-image figure > .neon-zoom-trigger > img {
+	width: 100%;
+}
+
+.neon-prose .wp-block-gallery.is-cropped figure.wp-block-image > .neon-zoom-trigger,
+.neon-prose .wp-block-gallery.is-cropped .blocks-gallery-item figure > .neon-zoom-trigger,
+.neon-prose .wp-block-gallery.is-cropped .blocks-gallery-image figure > .neon-zoom-trigger {
+	flex: 1 0 0%;
+	height: 100%;
+}
+
+.neon-prose .wp-block-gallery.is-cropped figure.wp-block-image img,
+.neon-prose .wp-block-gallery.is-cropped .blocks-gallery-item img,
+.neon-prose .wp-block-gallery.is-cropped .blocks-gallery-image img {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: auto;
+	flex: 1 0 0%;
+	object-fit: cover;
+}
+
+/* Restore crisp readable overlay captions on gallery tiles while keeping editorial outer caption */
+.neon-prose .wp-block-gallery.has-nested-images figure.wp-block-image figcaption,
+.neon-prose .wp-block-gallery .blocks-gallery-item figcaption,
+.neon-prose .wp-block-gallery .blocks-gallery-image figcaption {
+	margin-top: 0;
+	padding: 1.5rem 0.65rem 0.55rem;
+	border-left: 0;
+	border-right: 0;
+	color: #fff;
+	text-align: center;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+	line-height: 1.45;
+}
+
+.neon-prose .wp-block-gallery.has-nested-images figure.wp-block-image figcaption a,
+.neon-prose .wp-block-gallery .blocks-gallery-item figcaption a,
+.neon-prose .wp-block-gallery .blocks-gallery-image figcaption a {
+	color: #fff;
+	border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+
+.neon-prose .wp-block-gallery > figcaption.blocks-gallery-caption {
+	flex-basis: 100%;
+	width: 100%;
+	margin-top: 0.2rem;
+	padding-left: 0.75rem;
+	border-left: 1px solid var(--neon-rule);
+	color: var(--neon-faint);
+	text-align: left;
+}
+
+/* Legacy WP 5.0–5.8 block gallery reset against prose list margins */
+.neon-prose .wp-block-gallery ul.blocks-gallery-grid {
+	list-style: none;
+	margin: 0;
+	padding-left: 0;
+	padding-right: 0;
+	width: 100%;
+}
+
+.neon-prose .wp-block-gallery .blocks-gallery-item,
+.neon-prose .wp-block-gallery .blocks-gallery-image {
+	margin-top: 0;
+}
+
+.neon-prose .wp-block-gallery .blocks-gallery-item figure,
+.neon-prose .wp-block-gallery .blocks-gallery-image figure {
+	margin: 0;
+}
+
+/* Classic Editor [gallery] shortcode (HTML5 gallery support disables WP default inline CSS) */
+.neon-prose .gallery {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin: 2.5em 0;
+}
+
+.neon-prose .gallery-columns-1 {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.neon-prose .gallery-columns-2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.neon-prose .gallery-columns-3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.neon-prose .gallery-columns-4 {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.neon-prose .gallery-columns-5 {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.neon-prose .gallery-columns-6 {
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.neon-prose .gallery-columns-7 {
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.neon-prose .gallery-columns-8 {
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.neon-prose .gallery-columns-9 {
+	grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.neon-prose .gallery-item {
+	margin: 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.neon-prose .gallery-icon {
+	width: 100%;
+}
+
+.neon-prose .gallery-icon a,
+.neon-prose .gallery-icon .neon-zoom-trigger {
+	display: block;
+	width: 100%;
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.neon-prose .gallery-icon img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--neon-rule-soft);
+	background-color: var(--neon-paper-alt);
+}
+
+.neon-prose .gallery:not(.gallery-columns-1) .gallery-icon img {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.neon-prose .gallery-caption {
+	margin-top: 0.45rem;
+	padding-left: 0;
+	padding-right: 0;
+	border-left: 0;
+	border-right: 0;
+	font-size: 0.72rem;
+	line-height: 1.5;
+	color: var(--neon-faint);
+	text-align: left;
+}
+
+@media (max-width: 780px) {
+	.neon-prose .gallery-columns-4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.neon-prose .gallery-columns-5,
+	.neon-prose .gallery-columns-6,
+	.neon-prose .gallery-columns-7,
+	.neon-prose .gallery-columns-8,
+	.neon-prose .gallery-columns-9 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.neon-prose .gallery-columns-3,
+	.neon-prose .gallery-columns-4,
+	.neon-prose .gallery-columns-5,
+	.neon-prose .gallery-columns-6,
+	.neon-prose .gallery-columns-7,
+	.neon-prose .gallery-columns-8,
+	.neon-prose .gallery-columns-9 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 /* Code & preformatted text (calm paper tint, zero terminal chrome) */
